@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin sidebar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<nav class="wf col" style="font-family:Inter,'Hind Siliguri',system-ui,sans-serif;background:#0f1c17;color:#d3e0da;min-height:820px;padding:18px 12px;gap:16px" aria-label="Admin">
+  <a class="logo" href="AdminDashboard.dc.html" style="color:#fff;padding:4px 10px"><i></i>LOGO<span class="xs" style="font-weight:600;letter-spacing:0;color:#8fa79b">Admin</span></a>
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+    <div class="side-nav col" style="gap:2px">
+      <span class="xs" style="padding:0 12px 4px;color:#7f978b;font-weight:700;letter-spacing:.08em;text-transform:uppercase">{{g.title}}</span>
+      <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+        <a class="{{i.cls}}" href="{{i.href}}"><span class="ico">{{i.icon}}</span><span class="grow">{{i.label}}</span><sc-if value="{{i.count}}" hint-placeholder-val="{{false}}"><span class="badge" style="background:#2c3d35;color:#fff">{{i.count}}</span></sc-if></a>
+      </sc-for>
+    </div>
+  </sc-for>
+  <div class="row nowrap" style="margin-top:auto;padding:12px 10px 0;border-top:1px solid rgba(255,255,255,.12);gap:10px">
+    <span class="avatar" style="background:#1d3a2f;border-color:#2c5444;color:#fff">AD</span>
+    <span class="col grow" style="gap:0"><span class="sm b" style="color:#fff">[Admin name]</span><span class="xs" style="color:#8fa79b">Owner</span></span>
+    <a class="xs b" href="Login.dc.html" style="color:#bfcdc6">Log out</a>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","schedule","bookings","customers","messages","services","areas","promotions","cleaners","reviews","reports","settings"],"default":"dashboard"},"$preview":{"width":232,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'dashboard';
+    const groups = [
+      ['Overview', [['dashboard', 'D', 'Dashboard', 'AdminDashboard.dc.html'], ['schedule', 'S', 'Schedule', 'AdminSchedule.dc.html']]],
+      ['Bookings', [['bookings', 'B', 'Bookings', 'AdminBookings.dc.html', 3], ['customers', 'C', 'Customers', 'AdminCustomers.dc.html'], ['messages', 'M', 'Messages', 'AdminMessages.dc.html', 5]]],
+      ['Catalogue', [['services', '৳', 'Services & pricing', 'AdminServices.dc.html'], ['areas', 'A', 'Service areas', 'AdminAreas.dc.html'], ['promotions', '%', 'Promotions', 'AdminPromotions.dc.html']]],
+      ['Team & feedback', [['cleaners', 'T', 'Cleaners', 'AdminCleaners.dc.html'], ['reviews', '★', 'Reviews', 'AdminReviews.dc.html', 4]]],
+      ['Insights', [['reports', 'R', 'Reports', 'AdminReports.dc.html'], ['settings', '⚙', 'Settings', 'AdminSettings.dc.html']]]
+    ];
+    return {
+      groups: groups.map(([title, items]) => ({
+        title,
+        items: items.map(([key, icon, label, href, count]) => ({ icon, label, href, count: count || 0, cls: key === active ? 'on' : '' }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

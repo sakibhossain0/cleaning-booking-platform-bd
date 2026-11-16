@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking confirmed</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="9" hint-size="100%,76px"></dc-import>
+  <div class="hero-band">
+    <div class="container col" style="padding-block:40px 36px;max-width:780px;gap:12px;align-items:center;text-align:center">
+      <span class="ico round" style="width:68px;height:68px;background:var(--acc);color:#fff;font-size:30px;box-shadow:0 0 0 8px var(--acc2)">✓</span>
+      <h1 class="h2">You're booked!</h1>
+      <span class="badge" style="font-size:13px;height:28px;padding:0 12px;background:#fff;border:1px solid var(--line)">Reference BK-7KQ2-9MX4</span>
+      <p class="muted" style="max-width:540px">We've sent the details by SMS to +880 1XXX-XXXXXX. Your cleaners' names and photos arrive the evening before.</p>
+    </div>
+  </div>
+  <div class="container col" style="padding-block:28px 56px;max-width:780px;gap:20px">
+    <section class="card col" style="padding:8px 24px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="row between nowrap" style="padding:12px 0;border-bottom:1px solid var(--line2);gap:16px"><span class="sm muted" style="flex:none">{{r.label}}</span><span class="sm b" style="text-align:right">{{r.value}}</span></div>
+      </sc-for>
+      <div class="row between nowrap" style="padding:14px 0"><span class="col" style="gap:2px"><span class="sm muted">Paid</span><span class="xs muted">Card · Stripe test payment · VAT included</span></span><span class="row nowrap" style="gap:12px"><a class="sm b accent" href="#">Receipt</a><span style="font-size:20px;font-weight:800;color:var(--accd)">৳2,340</span></span></div>
+    </section>
+
+    <section class="card col" style="padding:20px 24px;gap:16px">
+      <h2 class="h4">What happens next</h2>
+      <ol class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px">
+        <sc-for list="{{next}}" as="n" hint-placeholder-count="4">
+          <li class="col" style="gap:6px"><span class="ico sm round" style="background:{{n.bg}};color:{{n.fg}}">{{n.i}}</span><span class="sm b">{{n.when}}</span><span class="xs muted">{{n.what}}</span></li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <div class="row" style="gap:10px;justify-content:center"><a class="btn ghost" href="#">Add to calendar</a><a class="btn pri" href="MyBookings.dc.html">Manage booking</a><a class="btn wa" href="#">WhatsApp</a><a class="btn ms" href="#">Messenger</a></div>
+
+    <section class="card row between" style="padding:18px 20px;gap:16px">
+      <span class="col" style="gap:2px"><span class="b">Your account is ready</span><span class="sm muted">Log in any time with your mobile number and an SMS code to reschedule, pay or rebook.</span></span>
+      <a class="btn ghost" href="MyBookings.dc.html">Go to my bookings</a>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = { bg: 'var(--acc)', fg: '#fff' };
+    const todo = { bg: 'var(--acc2)', fg: 'var(--acc)' };
+    return {
+      rows: [
+        { label: 'Service', value: 'Home cleaning · weekly plan, visit 1' },
+        { label: 'When', value: 'Saturday 21 November, 10:00 AM to 1:30 PM' },
+        { label: 'Where', value: 'House 12, Road 45, Flat 7B, Gulshan 2' },
+        { label: 'Team', value: '2 female cleaners · names sent the evening before' },
+        { label: 'Extras', value: '3 ceiling fans · cleaning supplies' }
+      ],
+      next: [
+        { i: '✓', when: 'Now', what: 'Confirmation SMS and receipt', ...done },
+        { i: '2', when: 'Fri 20 Nov, evening', what: 'Cleaner names and photos', ...todo },
+        { i: '3', when: 'Sat 21 Nov, 8:00 AM', what: 'Reminder 2 hours before', ...todo },
+        { i: '4', when: 'After the clean', what: 'Rate your cleaners', ...todo }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

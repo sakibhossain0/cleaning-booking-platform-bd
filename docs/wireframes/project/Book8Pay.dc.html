@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 8: review and pay</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="8" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 8 of 8</span><h1 class="h2">Review and pay</h1><p class="lead">Check everything, add a promo code and choose how to pay.</p></div>
+
+        <section class="card col" style="padding:8px 24px">
+          <sc-for list="{{review}}" as="r" hint-placeholder-count="7">
+            <div class="row between nowrap" style="padding:12px 0;border-bottom:1px solid var(--line2);gap:16px">
+              <span class="sm muted" style="width:96px;flex:none">{{r.label}}</span>
+              <span class="sm b grow">{{r.value}}</span>
+              <a class="sm b accent" href="{{r.href}}">Edit</a>
+            </div>
+          </sc-for>
+        </section>
+
+        <section class="card col" style="padding:20px 24px;gap:10px">
+          <label class="field"><span class="label">Promo code</span>
+            <div class="row nowrap" style="gap:8px;max-width:420px"><input class="input" value="WELCOME10"><button class="btn ghost" type="button">Apply</button></div>
+          </label>
+          <span class="badge ok" style="align-self:flex-start">✓ WELCOME10: 10% off your first booking (−৳260)</span>
+          <span class="xs muted">One offer per booking. WELCOME10 saves more than the weekly 5% this time; the 5% starts from your next visit.</span>
+        </section>
+
+        <section class="card col" style="padding:24px;gap:14px">
+          <div class="row between"><h2 class="h4">How would you like to pay?</h2><span class="badge warn">Sandbox · test mode</span></div>
+          <div class="col" style="gap:12px" role="radiogroup" aria-label="Payment method">
+            <div class="opt on" style="gap:14px">
+              <label class="row nowrap" style="gap:12px;width:100%;cursor:pointer"><input type="radio" name="pay" class="chk" checked><span class="col grow" style="gap:2px"><span class="b">Credit or debit card</span><span class="xs muted">Secure payment by Stripe. Bangladeshi and international cards.</span></span><span class="row nowrap" style="gap:4px"><span class="pm">VISA</span><span class="pm">Mastercard</span><span class="pm">Amex</span></span></label>
+              <div class="col" style="gap:10px;width:100%;padding:14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line)">
+                <label class="field"><span class="label">Card number</span><input class="input" value="4242 4242 4242 4242"></label>
+                <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span class="label">Expiry</span><input class="input" value="12 / 30"></label><label class="field"><span class="label">CVC</span><input class="input" value="123"></label></div>
+                <span class="xs muted">These fields are Stripe's Payment Element. Our server never sees your card number.</span>
+              </div>
+            </div>
+            <label class="opt" style="flex-direction:row;align-items:center;gap:12px"><input type="radio" name="pay" class="chk"><span class="pm bk">bKash</span><span class="col grow" style="gap:2px"><span class="b">bKash</span><span class="xs muted">You approve the payment with your bKash PIN and an OTP</span></span></label>
+            <label class="opt" style="flex-direction:row;align-items:center;gap:12px"><input type="radio" name="pay" class="chk"><span class="pm ng">Nagad</span><span class="col grow" style="gap:2px"><span class="b">Nagad</span><span class="xs muted">You approve the payment with your Nagad PIN</span></span></label>
+            <label class="opt" style="flex-direction:row;align-items:center;gap:12px"><input type="radio" name="pay" class="chk"><span class="pm lt">৳ Cash</span><span class="col grow" style="gap:2px"><span class="b">Cash after the job</span><span class="xs muted">Pay your cleaner when the work is done. Needs a verified mobile number.</span></span><span class="badge ok">✓ Verified</span></label>
+          </div>
+          <div class="row nowrap" style="gap:12px;padding:12px 14px;border-radius:11px;border:1.5px dashed var(--warn);background:var(--warn2)"><span class="ico" style="background:#fff;color:var(--warn)">!</span><span class="sm"><b>Test mode:</b> no real money moves. Try Stripe's test card 4242 4242 4242 4242 with any future date and any CVC. This banner goes away when payments go live.</span></div>
+        </section>
+
+        <label class="row nowrap sm" style="gap:10px"><input class="chk" type="checkbox" checked><span>I accept the <a href="#" class="accent" style="text-decoration:underline">terms</a>, <a href="#" class="accent" style="text-decoration:underline">privacy policy</a> and <a href="#" class="accent" style="text-decoration:underline">refund policy</a>. Free cancellation up to 12 hours before.</span></label>
+
+        <div class="row between"><a class="btn ghost" href="Book7Details.dc.html">← Back</a><a class="btn pri lg" href="BookDone.dc.html">Pay ৳2,340</a></div>
+        <p class="xs muted" style="text-align:right">Cards are processed by Stripe; bKash and Nagad payments happen on their own secure pages. We never see your card number or PIN.</p>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="8" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      review: [
+        { label: 'Service', value: 'Home cleaning · weekly', href: 'Book2Service.dc.html' },
+        { label: 'Home', value: 'Flat · 3 bed · 1,600 sq ft · 3 bathrooms · 7th floor, lift', href: 'Book3Property.dc.html' },
+        { label: 'Team', value: '2 female cleaners for 3 hours', href: 'Book4Team.dc.html' },
+        { label: 'When', value: 'Saturday 21 November, 10:00 AM to 1:30 PM', href: 'Book5Time.dc.html' },
+        { label: 'Extras', value: '3 ceiling fans · cleaning supplies', href: 'Book6Extras.dc.html' },
+        { label: 'Address', value: 'House 12, Road 45, Flat 7B, Gulshan 2, Dhaka 1212', href: 'Book7Details.dc.html' },
+        { label: 'Contact', value: '[Customer name] · +880 1XXX-XXXXXX (verified)', href: 'Book7Details.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

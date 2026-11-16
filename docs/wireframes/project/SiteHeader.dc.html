@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header class="wf" style="font-family:Inter,'Hind Siliguri',system-ui,sans-serif;color:#13201a;border-bottom:1.5px solid var(--line2)">
+  <div style="background:var(--dark);color:#d6e4dd">
+    <div class="container row between" style="min-height:36px;font-size:12.5px;gap:16px">
+      <div class="row" style="gap:18px"><span>Hotline <b style="color:#fff">16XXX</b></span><span class="hide-sm">hello@[brand].com.bd</span><span class="hide-sm">Open every day, 8 AM–8 PM</span></div>
+      <div class="row" style="gap:16px"><span><span style="color:#f2c94c">★</span> [4.8] on Google</span><span class="hide-sm">Pay by card, bKash, Nagad or cash</span></div>
+    </div>
+  </div>
+  <div class="container row between" style="min-height:76px;gap:20px">
+    <a class="logo" href="Main.dc.html"><i></i>LOGO</a>
+    <nav class="row hide-sm" style="gap:2px" aria-label="Main">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+        <a class="{{n.cls}}" href="{{n.href}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+    <div class="row nowrap" style="gap:10px">
+      <div class="lang" role="group" aria-label="Language"><a class="on" href="#">EN</a><a class="bn" href="#">বাংলা</a></div>
+      <a class="btn ghost sm hide-sm" href="Login.dc.html">Log in</a>
+      <a class="btn pri" href="Book1Location.dc.html">Book now</a>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","prices","areas","reviews","contact","none"],"default":"home"},"$preview":{"width":1280,"height":112}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const items = [
+      ['home', 'Home', 'Main.dc.html'],
+      ['services', 'Services ▾', 'Services.dc.html'],
+      ['prices', 'Prices', 'Services.dc.html'],
+      ['areas', 'Areas', 'Contact.dc.html'],
+      ['reviews', 'Reviews', 'Main.dc.html'],
+      ['contact', 'Contact', 'Contact.dc.html']
+    ];
+    return {
+      nav: items.map(([key, label, href]) => ({ label, href, cls: key === active ? 'navlink on' : 'navlink' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

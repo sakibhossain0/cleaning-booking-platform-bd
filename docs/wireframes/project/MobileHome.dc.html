@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Mobile home in Bangla</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf bn" style="width:390px;height:2000px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:'Hind Siliguri',Inter,sans-serif">
+  <header class="row between nowrap" style="height:60px;padding:0 16px;border-bottom:1.5px solid var(--line2);flex:none">
+    <a class="logo" href="Main.dc.html" style="font-family:Inter,sans-serif"><i></i>LOGO</a>
+    <div class="row nowrap" style="gap:8px">
+      <div class="lang" role="group" aria-label="ভাষা"><a href="#" style="font-family:Inter,sans-serif">EN</a><a class="on" href="#">বাংলা</a></div>
+      <button class="ico" type="button" aria-label="মেনু খুলুন" style="border:0;font-size:16px">☰</button>
+    </div>
+  </header>
+
+  <section class="col hero-band" style="padding:22px 16px 26px;gap:12px;flex:none">
+    <span class="badge acc" style="align-self:flex-start">প্রথম বুকিংয়ে ১০% ছাড়</span>
+    <h1 style="font-size:28px;line-height:1.3;font-weight:700">ঢাকায় বিশ্বস্ত বাসা পরিষ্কার সেবা, এক মিনিটেই বুকিং</h1>
+    <p style="font-size:15px;color:var(--ink2)">এনআইডি ও পুলিশ ভেরিফায়েড ক্লিনার। দাম আগেই জানুন, কার্ড, বিকাশ, নগদ বা কাজ শেষে ক্যাশে পরিশোধ করুন।</p>
+    <form class="card raise col" style="padding:14px;gap:10px">
+      <label class="field"><span class="label">সেবা</span><select class="input"><option>বাসা পরিষ্কার</option><option>ডিপ ক্লিনিং</option></select></label>
+      <label class="field"><span class="label">আপনার এলাকা</span><select class="input"><option>গুলশান ২</option><option>বনানী</option><option>ধানমন্ডি</option></select></label>
+      <a class="btn pri block" href="MobileBooking.dc.html">দাম ও সময় দেখুন</a>
+    </form>
+    <div class="row sm muted" style="gap:14px"><span>✓ নির্দিষ্ট দাম, দরদাম নেই</span><span>✓ মহিলা ক্লিনার চাইলে পাবেন</span></div>
+  </section>
+
+  <section style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1.5px solid var(--line2);flex:none">
+    <div class="card row nowrap" style="padding:10px;gap:8px"><span class="ico sm">G</span><span class="xs b">গুগলে ★ [৪.৮]</span></div>
+    <div class="card row nowrap" style="padding:10px;gap:8px"><span class="ico sm">✓</span><span class="xs b">এনআইডি যাচাইকৃত</span></div>
+    <div class="card row nowrap" style="padding:10px;gap:8px"><span class="ico sm">৳</span><span class="xs b">কার্ড · বিকাশ · ক্যাশ</span></div>
+    <div class="card row nowrap" style="padding:10px;gap:8px"><span class="ico sm">♀</span><span class="xs b">মহিলা ক্লিনার</span></div>
+  </section>
+
+  <section class="col" style="padding:22px 16px;gap:12px;flex:none">
+    <h2 style="font-size:22px;font-weight:700">আমাদের সেবা</h2>
+    <sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+      <a class="card row nowrap" href="ServiceDetail.dc.html" style="padding:12px;gap:12px"><span class="ico">{{s.icon}}</span><span class="col grow" style="gap:0"><span class="b">{{s.name}}</span><span class="xs muted">{{s.price}}</span></span><span class="muted" style="font-size:18px">›</span></a>
+    </sc-for>
+    <a class="btn ghost block" href="Services.dc.html">সব ১০টি সেবা দেখুন</a>
+  </section>
+
+  <section class="col band" style="padding:22px 16px;gap:12px;flex:none">
+    <h2 style="font-size:22px;font-weight:700">গ্রাহকদের মতামত</h2>
+    <div class="card row nowrap" style="padding:12px;gap:10px"><span class="ico">G</span><span class="col grow" style="gap:0"><span class="b">[৪.৮] <span class="stars">★★★★★</span></span><span class="xs muted">[৩০০+] গুগল রিভিউ</span></span><a class="btn ghost sm" href="#">পড়ুন</a></div>
+    <article class="card col" style="padding:16px;gap:10px"><span class="stars">★★★★★</span><span class="ln" style="width:95%"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:62%"></span><span class="xs b">[গ্রাহকের নাম] · ডিপ ক্লিনিং</span></article>
+    <div class="row" style="gap:6px;justify-content:center"><span class="dot"></span><span class="dot" style="background:var(--line)"></span><span class="dot" style="background:var(--line)"></span></div>
+  </section>
+
+  <footer style="flex:1 0 auto;background:#0f1c17;color:#bccbc4;padding:24px 16px 100px" class="col">
+    <a class="logo" href="Main.dc.html" style="color:#fff;font-family:Inter,sans-serif"><i></i>LOGO</a>
+    <div class="row sm" style="gap:14px"><a href="Services.dc.html">সেবা</a><a href="Services.dc.html">মূল্য</a><a href="Contact.dc.html">যোগাযোগ</a><a href="Login.dc.html">লগইন</a></div>
+    <div class="row xs" style="gap:12px"><a href="#">শর্তাবলি</a><a href="#">গোপনীয়তা নীতি</a><a href="#">রিফান্ড নীতি</a></div>
+    <div class="row" style="gap:6px"><span class="pm lt">Visa</span><span class="pm bk">বিকাশ</span><span class="pm ng">নগদ</span><span class="xs">হটলাইন ১৬XXX</span></div>
+  </footer>
+
+  <div class="row nowrap" style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:#fff;border-top:1.5px solid var(--line);gap:10px;box-shadow:0 -6px 16px rgba(0,0,0,.06)">
+    <a class="btn pri" href="MobileBooking.dc.html" style="flex:1">এখনই বুক করুন</a>
+    <a class="btn wa" href="#">WhatsApp</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      services: [
+        { icon: 'ঘ', name: 'বাসা পরিষ্কার', price: 'ঘণ্টায় ৳৩৫০ থেকে' },
+        { icon: 'ডি', name: 'ডিপ ক্লিনিং', price: '৳৩,৫০০ থেকে' },
+        { icon: 'র', name: 'রান্নাঘর পরিষ্কার', price: '৳১,৮০০ থেকে' },
+        { icon: 'বা', name: 'বাথরুম পরিষ্কার', price: 'প্রতি বাথরুম ৳৮০০ থেকে' },
+        { icon: 'সো', name: 'সোফা ও কার্পেট শ্যাম্পু', price: 'প্রতি সিট ৳৩০০ থেকে' },
+        { icon: 'পা', name: 'পানির ট্যাংক পরিষ্কার', price: 'প্রতি ট্যাংক ৳১,৫০০ থেকে' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

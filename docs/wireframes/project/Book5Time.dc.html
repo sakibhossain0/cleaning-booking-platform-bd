@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 5: date and time</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="5" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 5 of 8</span><h1 class="h2">Pick a date and time</h1><p class="lead">We only show start times when 2 trained cleaners are free for 3 hours in Gulshan 2.</p></div>
+
+        <div class="card grid" style="padding:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
+          <div class="col" style="gap:12px">
+            <div class="row between nowrap"><button class="btn ghost sm" type="button" aria-label="Previous month">‹</button><span class="b">November 2026</span><button class="btn ghost sm" type="button" aria-label="Next month">›</button></div>
+            <div class="grid xs muted b" style="grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="grid" style="grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+              <sc-for list="{{days}}" as="d" hint-placeholder-count="35">
+                <button class="{{d.cls}}" type="button" disabled="{{d.disabled}}">{{d.label}}</button>
+              </sc-for>
+            </div>
+            <div class="row xs muted" style="gap:14px"><span class="row nowrap" style="gap:6px"><span class="dot"></span>Selected</span><span>Struck through = fully booked</span><span class="row nowrap" style="gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--warn2);display:inline-block"></span>Friday prayer break</span></div>
+          </div>
+
+          <div class="col" style="gap:14px">
+            <span class="b">Saturday 21 November</span>
+            <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+              <div class="col" style="gap:8px">
+                <span class="label">{{g.title}}</span>
+                <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+                  <sc-for list="{{g.slots}}" as="s" hint-placeholder-count="8">
+                    <button class="{{s.cls}}" type="button" disabled="{{s.disabled}}">{{s.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <span class="hint">Dhaka time. On Fridays there are no starts from 12:30 to 2:30 PM, for Jumu'ah prayer.</span>
+          </div>
+        </div>
+
+        <div class="row between"><a class="btn ghost" href="Book4Team.dc.html">← Back</a><a class="btn pri lg" href="Book6Extras.dc.html">Continue</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="5" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [];
+    const start = Date.UTC(2026, 9, 31); // Saturday 31 October 2026; the grid starts on Saturday
+    for (let i = 0; i < 35; i += 1) {
+      const d = new Date(start + i * 86400000);
+      const day = d.getUTCDate();
+      const inMonth = d.getUTCMonth() === 10;
+      const friday = d.getUTCDay() === 5;
+      let cls = 'cal';
+      if (!inMonth || day < 17) cls = 'cal off';
+      else if (day === 19 || day === 26) cls = 'cal full';
+      else if (day === 21) cls = 'cal on';
+      else if (friday) cls = 'cal fri';
+      days.push({ label: String(day), cls, disabled: cls === 'cal off' || cls === 'cal full' });
+    }
+    const taken = ['11:00 AM', '12:00 PM', '3:30 PM'];
+    const slot = (t) => ({ label: t, cls: t === '10:00 AM' ? 'chip on' : 'chip', disabled: taken.includes(t) });
+    return {
+      days,
+      groups: [
+        { title: 'Morning', slots: ['8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM'].map(slot) },
+        { title: 'Afternoon', slots: ['12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM'].map(slot) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin bookings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="bookings" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <h1 class="h3 grow">Bookings</h1>
+      <label class="field" style="width:280px"><span class="label" style="position:absolute;left:-9999px">Search bookings</span><input class="input" style="height:38px" placeholder="Reference, name or mobile"></label>
+      <button class="btn ghost sm" type="button">Export CSV</button>
+      <a class="btn pri sm" href="AdminBookingDetail.dc.html">+ New booking</a>
+    </header>
+    <div class="content">
+      <div class="tabs" role="tablist"><button class="on" type="button">Upcoming (48)</button><button type="button">Today (14)</button><button type="button">No cleaner (3)</button><button type="button">Payment pending (2)</button><button type="button">Cash to collect (6)</button><button type="button">Completed</button><button type="button">Cancelled</button></div>
+
+      <div class="card grid" style="padding:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end">
+        <label class="field"><span class="label">Dates</span><select class="input"><option>21 – 27 Nov</option></select></label>
+        <label class="field"><span class="label">Service</span><select class="input"><option>All services</option></select></label>
+        <label class="field"><span class="label">Area</span><select class="input"><option>All Dhaka areas</option></select></label>
+        <label class="field"><span class="label">Cleaner</span><select class="input"><option>Anyone</option></select></label>
+        <label class="field"><span class="label">Payment</span><select class="input"><option>Card, bKash, Nagad, cash</option></select></label>
+        <a class="btn ghost" href="AdminSchedule.dc.html">Calendar view</a>
+      </div>
+
+      <section class="card" style="overflow:hidden">
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th><input class="chk" type="checkbox" aria-label="Select all"></th><th>Reference</th><th>When</th><th>Customer</th><th>Service</th><th>Area</th><th>Team</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                <tr>
+                  <td><input class="chk" type="checkbox" aria-label="Select booking"></td>
+                  <td><a class="b accent" href="AdminBookingDetail.dc.html">{{r.ref}}</a></td>
+                  <td>{{r.when}}</td><td>{{r.customer}}</td><td>{{r.service}}</td><td>{{r.area}}</td>
+                  <td><span class="{{r.teamCls}}">{{r.team}}</span></td>
+                  <td class="b">{{r.total}}</td>
+                  <td><span class="row nowrap" style="gap:6px"><span class="{{r.pmCls}}">{{r.method}}</span><span class="xs muted">{{r.payState}}</span></span></td>
+                  <td><span class="{{r.badge}}">{{r.status}}</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div class="row between sm" style="padding:12px 16px;border-top:1.5px solid var(--line2)"><span class="muted">Showing 1–10 of 48</span><div class="row" style="gap:6px"><button class="btn ghost sm" type="button">‹</button><button class="btn pri sm" type="button">1</button><button class="btn ghost sm" type="button">2</button><button class="btn ghost sm" type="button">3</button><button class="btn ghost sm" type="button">›</button></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pm = { card: ['pm', 'Card'], bkash: ['pm bk', 'bKash'], nagad: ['pm ng', 'Nagad'], cash: ['pm lt', 'Cash'] };
+    const raw = [
+      ['BK-7KQ2-9MX4', 'Sat 21 Nov, 10:00 AM', 'Nadia S.', 'Home · weekly', 'Gulshan 2', '0 of 2', '৳2,340', 'card', 'paid', 'Confirmed'],
+      ['BK-3HT8-2QW1', 'Sat 21 Nov, 11:00 AM', 'Rafiq I.', 'Deep cleaning · 3 bed', 'Banani', '3 of 3', '৳6,000', 'bkash', 'paid', 'Confirmed'],
+      ['BK-9PLM-4XC7', 'Sat 21 Nov, 3:00 PM', 'Farhana K.', 'Sofa & carpet', 'Dhanmondi', '1 of 2', '৳2,400', 'nagad', 'not finished', 'Pending'],
+      ['BK-2DFR-8NVB', 'Sun 22 Nov, 9:00 AM', 'Arif M.', 'Office cleaning', 'Motijheel', '0 of 3', '৳4,800', 'cash', 'after the job', 'Confirmed'],
+      ['BK-6YTE-3RKA', 'Sun 22 Nov, 10:00 AM', 'Sabrina R.', 'Water tank · 2 tanks', 'Uttara', '2 of 2', '৳3,000', 'card', 'paid', 'Confirmed'],
+      ['BK-5QWS-7ZXC', 'Sun 22 Nov, 2:00 PM', 'Tanvir H.', 'Home · every 2 weeks', 'Gulshan 1', '1 of 1', '৳1,400', 'cash', 'after the job', 'Confirmed'],
+      ['BK-8UJM-1HGB', 'Mon 23 Nov, 9:00 AM', 'Imran C.', 'Move-out · 2 bed', 'Mirpur DOHS', '0 of 2', '৳4,000', 'bkash', 'not finished', 'Pending'],
+      ['BK-4RFV-6TGB', 'Mon 23 Nov, 11:00 AM', 'Nusrat J.', 'Kitchen cleaning', 'Bashundhara R/A', '1 of 1', '৳1,800', 'card', 'paid', 'Confirmed'],
+      ['BK-1QAZ-5WSX', 'Tue 24 Nov, 9:00 AM', 'Kamrul A.', 'Post-construction · 1,800 sq ft', 'Baridhara', '4 of 4', '৳21,600', 'card', 'paid', 'Confirmed'],
+      ['BK-7EDC-2RFV', 'Tue 24 Nov, 4:00 PM', 'Lubna Q.', 'Bathroom cleaning · 3', 'Mohammadpur', '1 of 1', '৳2,400', 'nagad', 'paid', 'Confirmed']
+    ];
+    return {
+      rows: raw.map(([ref, when, customer, service, area, team, total, method, payState, status]) => ({
+        ref, when, customer, service, area, team, total, payState, status,
+        pmCls: pm[method][0],
+        method: pm[method][1],
+        teamCls: team.startsWith('0') ? 'badge warn' : 'sm',
+        badge: status === 'Pending' ? 'badge warn' : 'badge ok'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

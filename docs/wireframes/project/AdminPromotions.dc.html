@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin promotions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="promotions" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Promotions</h1><button class="btn pri sm" type="button">+ New promotion</button></header>
+    <div class="content">
+      <div class="tabs" role="tablist"><button class="on" type="button">Running (3)</button><button type="button">Scheduled (2)</button><button type="button">Ended</button></div>
+      <section class="card" style="overflow:hidden">
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Code</th><th>Type</th><th>Discount</th><th>Conditions</th><th>Used</th><th>Valid</th><th>Banner</th><th>On</th></tr></thead>
+            <tbody>
+              <sc-for list="{{promos}}" as="p" hint-placeholder-count="5">
+                <tr><td class="b">{{p.name}}</td><td><span class="badge">{{p.code}}</span></td><td>{{p.kind}}</td><td class="b">{{p.discount}}</td><td class="sm">{{p.rules}}</td><td>{{p.used}}</td><td class="sm">{{p.valid}}</td><td>{{p.banner}}</td><td><input class="switch" type="checkbox" checked="{{p.on}}" aria-label="Promotion on"></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div class="row nowrap xs muted" style="padding:10px 16px;border-top:1.5px solid var(--line2);gap:8px"><span class="b accent">i</span>One offer per booking: the website applies whichever saves the customer most.</div>
+      </section>
+
+      <section class="card col" style="padding:22px;gap:18px">
+        <div class="row between"><h2 class="h4">New promotion</h2><div class="seg"><button class="on" type="button">Coupon (needs a code)</button><button type="button">Automatic offer</button></div></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+          <label class="field"><span class="label">Name · EN</span><input class="input" value="Pre-Eid deep clean"></label>
+          <label class="field"><span class="label">Name · বাংলা</span><input class="input bn" value="ঈদের আগে ডিপ ক্লিন"></label>
+          <label class="field"><span class="label">Code</span><input class="input" value="EID15"></label>
+          <div class="field"><span class="label">Discount</span><div class="row nowrap" style="gap:8px"><div class="seg"><button class="on" type="button">%</button><button type="button">৳</button></div><input class="input" value="15"></div></div>
+          <label class="field"><span class="label">Maximum discount (৳)</span><input class="input" value="1,000"></label>
+          <label class="field"><span class="label">Minimum order (৳)</span><input class="input" value="3,000"></label>
+          <label class="field"><span class="label">Starts</span><input class="input" value="20 Feb 2027"></label>
+          <label class="field"><span class="label">Ends</span><input class="input" value="8 Mar 2027"></label>
+          <label class="field"><span class="label">Total uses</span><input class="input" placeholder="Unlimited"></label>
+          <label class="field"><span class="label">Uses per customer</span><input class="input" value="1"></label>
+        </div>
+        <div class="col" style="gap:8px"><span class="label">Only for these services (none = all)</span><div class="row" style="gap:8px"><span class="chip on">Deep cleaning ✕</span><span class="chip on">Sofa &amp; carpet shampoo ✕</span><span class="chip">+ Add service</span></div></div>
+        <div class="col" style="gap:8px"><span class="label">Only in these areas (none = all)</span><div class="row" style="gap:8px"><span class="chip">+ Add area</span></div></div>
+        <div class="col" style="gap:8px"><span class="label">Only for these plans (none = any)</span><div class="row" style="gap:8px"><span class="chip">Just once</span><span class="chip">Weekly</span><span class="chip">Every 2 weeks</span><span class="chip">Monthly</span><span class="chip">Daily</span></div></div>
+        <div class="row" style="gap:24px">
+          <label class="row nowrap sm" style="gap:10px"><input class="switch" type="checkbox"><span>First booking only</span></label>
+          <label class="row nowrap sm" style="gap:10px"><input class="switch" type="checkbox" checked><span>Show a banner on the website</span></label>
+        </div>
+        <div class="row" style="gap:14px;align-items:stretch"><div class="img" style="width:280px;height:90px"><span>Banner image</span></div><div class="col" style="gap:6px;justify-content:center"><button class="btn ghost sm" type="button">Upload image</button><span class="hint">Shown on the home page and on the pages of the services it applies to.</span></div></div>
+        <div class="row" style="gap:8px"><button class="btn pri" type="button">Create promotion</button><button class="btn ghost" type="button">Cancel</button></div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      promos: [
+        { name: 'Welcome 10%', code: 'WELCOME10', kind: 'Coupon', discount: '10% (max ৳500)', rules: 'First booking only', used: '132', valid: 'Until 31 Dec', banner: 'Home', on: true },
+        { name: 'Regular plan 5%', code: 'automatic', kind: 'Automatic', discount: '5%', rules: 'Weekly and every-2-weeks plans', used: '58', valid: 'Always', banner: '—', on: true },
+        { name: 'Uttara launch', code: 'UTTARA200', kind: 'Coupon', discount: '৳200', rules: 'Uttara · min ৳1,500', used: '12 / 100', valid: '1–30 Nov', banner: 'Home, area page', on: true },
+        { name: 'Victory Day', code: 'DEC16', kind: 'Coupon', discount: '16% (max ৳800)', rules: 'All services', used: '0', valid: '14–16 Dec', banner: 'Home', on: false },
+        { name: 'Pre-Eid deep clean', code: 'EID15', kind: 'Coupon', discount: '15% (max ৳1,000)', rules: 'Deep, sofa · min ৳3,000', used: '0', valid: '20 Feb–8 Mar', banner: 'Home', on: false }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

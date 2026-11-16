@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service page: deep cleaning</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf">
+  <dc-import name="SiteHeader" active="services" hint-size="100%,112px"></dc-import>
+
+  <div class="container" style="padding-block:24px 64px">
+    <nav class="sm muted" aria-label="Breadcrumb" style="margin-bottom:16px"><a href="Main.dc.html">Home</a> / <a href="Services.dc.html">Services</a> / Deep cleaning</nav>
+    <div class="split" style="gap:32px">
+      <main class="main" style="gap:40px">
+        <section class="col" style="gap:14px">
+          <span class="badge acc" style="align-self:flex-start">Home · fixed price by home size</span>
+          <h1 class="h1">Deep cleaning</h1>
+          <div class="row sm" style="gap:8px"><span class="stars">★★★★★</span><span class="muted">[4.9] from [120] reviews</span></div>
+          <p class="lead">A top-to-bottom clean for flats that need more than the weekly routine: window grills, ceiling fans, kitchen grease, bathroom scale and behind the furniture.</p>
+          <div class="img" style="height:320px"><span>Photo gallery (4 photos)</span></div>
+        </section>
+
+        <section class="col" style="gap:14px">
+          <h2 class="h3">What's included</h2>
+          <div class="tabs" role="tablist"><button class="on" type="button">Kitchen</button><button type="button">Bathrooms</button><button type="button">Bedrooms</button><button type="button">Living &amp; balcony</button></div>
+          <ul class="grid g2" style="gap:10px 24px">
+            <li class="row nowrap"><span class="b accent">✓</span>Degrease the hood and stove</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Cabinet fronts and handles</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Tiles and backsplash</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Sink and taps</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Outside of fridge and microwave</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Window grills in every room</li>
+            <li class="row nowrap"><span class="b accent">✓</span>Mop and disinfect the floor</li>
+            <li class="row nowrap"><span class="muted">+</span><span class="muted">Inside the fridge and oven are extras</span></li>
+          </ul>
+        </section>
+
+        <section class="col" style="gap:14px">
+          <div class="row between"><h2 class="h3">Prices</h2><span class="sm muted">VAT included · team and time included</span></div>
+          <div class="card scroll-x">
+            <table class="tbl">
+              <thead><tr><th>Home size</th><th>Team</th><th>About</th><th>Price</th></tr></thead>
+              <tbody>
+                <sc-for list="{{prices}}" as="p" hint-placeholder-count="5">
+                  <tr><td class="b">{{p.size}}</td><td>{{p.team}}</td><td>{{p.time}}</td><td class="b accent">{{p.total}}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <p class="xs muted">Not sure of the size? Pick the number of bedrooms; the team confirms on arrival.</p>
+        </section>
+
+        <section class="col" style="gap:14px">
+          <h2 class="h3">Popular extras</h2>
+          <div class="grid g3">
+            <sc-for list="{{extras}}" as="e" hint-placeholder-count="6">
+              <div class="card row nowrap" style="padding:12px;gap:10px"><span class="ico">+</span><span class="col grow" style="gap:0"><span class="sm b">{{e.name}}</span><span class="xs muted">{{e.note}}</span></span><span class="sm b">{{e.price}}</span></div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="col" style="gap:14px">
+          <div class="row between"><h2 class="h3">Reviews of this service</h2><a class="sm b accent" href="#">See all</a></div>
+          <div class="grid g2">
+            <article class="card col" style="padding:18px;gap:10px"><span class="stars">★★★★★</span><span class="ln" style="width:94%"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:55%"></span><span class="xs b">[Customer name] · Gulshan</span></article>
+            <article class="card col" style="padding:18px;gap:10px"><span class="stars">★★★★★</span><span class="ln" style="width:90%"></span><span class="ln" style="width:96%"></span><span class="ln" style="width:48%"></span><span class="xs b">[Customer name] · Dhanmondi</span></article>
+          </div>
+        </section>
+
+        <section class="col" style="gap:10px">
+          <h2 class="h3">Deep cleaning FAQ</h2>
+          <details class="card" style="padding:14px 16px" open><summary class="h4">How long does a deep clean take?</summary><div class="col" style="gap:8px;margin-top:10px"><span class="ln" style="width:92%"></span><span class="ln" style="width:66%"></span></div></details>
+          <details class="card" style="padding:14px 16px"><summary class="h4">Do I need to be at home?</summary></details>
+          <details class="card" style="padding:14px 16px"><summary class="h4">Can I ask for female cleaners?</summary></details>
+          <details class="card" style="padding:14px 16px"><summary class="h4">What if something isn't cleaned properly?</summary></details>
+        </section>
+      </main>
+
+      <aside class="side">
+        <div class="card raise col" style="padding:20px;gap:14px">
+          <div class="row between"><h2 class="h4">Book deep cleaning</h2><span class="b accent">from ৳3,500</span></div>
+          <label class="field"><span class="label">Your area</span><select class="input"><option>Gulshan 2</option><option>Banani</option><option>Dhanmondi</option></select></label>
+          <label class="field"><span class="label">Home size</span><select class="input"><option>3 bed · 1,200–1,800 sq ft</option><option>2 bed · 800–1,200 sq ft</option><option>Duplex</option></select></label>
+          <label class="row between nowrap"><span class="sm b">Female cleaners only</span><input class="switch" type="checkbox"></label>
+          <div class="panel row between" style="padding:12px"><span class="sm">Team of 3, about 5 hours</span><span class="b accent">৳6,000</span></div>
+          <a class="btn pri lg block" href="Book3Property.dc.html">Continue booking</a>
+          <a class="btn wa block" href="#">Ask on WhatsApp</a>
+          <p class="xs muted">Takes you to the booking form with this service and area filled in.</p>
+        </div>
+        <div class="card col" style="padding:16px;gap:8px">
+          <span class="sm"><b class="accent">✓</b> NID and police-verified cleaners</span>
+          <span class="sm"><b class="accent">✓</b> Fixed price, VAT included</span>
+          <span class="sm"><b class="accent">✓</b> Free changes up to 12 hours before</span>
+          <span class="sm"><b class="accent">✓</b> Card, bKash, Nagad or cash</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="container col" style="padding-block:48px;gap:18px">
+      <h2 class="h3">Related services</h2>
+      <div class="grid g4">
+        <sc-for list="{{related}}" as="r" hint-placeholder-count="4">
+          <a class="card" href="ServiceDetail.dc.html" style="overflow:hidden;display:flex;flex-direction:column"><div class="img" style="height:110px;border:0;border-radius:0;border-bottom:1.5px solid var(--line)"><span>Photo</span></div><div class="col" style="padding:14px;gap:4px"><span class="h4">{{r.name}}</span><span class="sm accent b">{{r.price}}</span></div></a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      prices: [
+        { size: '1 bed · up to 800 sq ft', team: '2 cleaners', time: '4 h', total: '৳3,500' },
+        { size: '2 bed · 800–1,200 sq ft', team: '2 cleaners', time: '5 h', total: '৳4,500' },
+        { size: '3 bed · 1,200–1,800 sq ft', team: '3 cleaners', time: '5 h', total: '৳6,000' },
+        { size: '4 bed · 1,800–2,500 sq ft', team: '3 cleaners', time: '6 h', total: '৳8,000' },
+        { size: 'Duplex or over 2,500 sq ft', team: '4 cleaners', time: '6 h +', total: 'from ৳10,000' }
+      ],
+      extras: [
+        { name: 'Ceiling fans', note: '+10 min each', price: '৳100 each' },
+        { name: 'Window & grill', note: 'per window', price: '৳80' },
+        { name: 'Inside the fridge', note: '+20 min', price: '৳300' },
+        { name: 'Kitchen hood (chimney)', note: '+30 min', price: '৳500' },
+        { name: 'Balcony', note: '+30 min', price: '৳300' },
+        { name: 'Cleaning supplies', note: 'we bring everything', price: '৳200' }
+      ],
+      related: [
+        { name: 'Home cleaning', price: 'from ৳350/h' },
+        { name: 'Kitchen cleaning', price: 'from ৳1,800' },
+        { name: 'Sofa & carpet shampoo', price: 'from ৳300/seat' },
+        { name: 'Water tank cleaning', price: 'from ৳1,500' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

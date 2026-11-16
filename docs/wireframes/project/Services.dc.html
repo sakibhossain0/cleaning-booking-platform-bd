@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf">
+  <dc-import name="SiteHeader" active="services" hint-size="100%,112px"></dc-import>
+
+  <section class="hero-band">
+    <div class="container col" style="padding-block:36px 30px;gap:10px">
+      <nav class="sm muted" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a> / Services</nav>
+      <h1 class="h1" style="font-size:40px">Cleaning services and prices</h1>
+      <p class="lead" style="max-width:640px">Ten services for homes and offices in Dhaka. Prices include VAT; your exact price is worked out as you book.</p>
+      <div class="row between" style="margin-top:10px">
+        <div class="row" style="gap:8px"><button class="chip on" type="button">All (10)</button><button class="chip" type="button">Home</button><button class="chip" type="button">Office</button><button class="chip" type="button">Specialised</button></div>
+        <label class="field" style="width:280px"><span class="label" style="position:absolute;left:-9999px">Search services</span><input class="input" placeholder="Search services"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block:36px 48px">
+    <div class="grid g5">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="10">
+        <article class="card" style="overflow:hidden;display:flex;flex-direction:column">
+          <div class="img" style="height:120px;border:0;border-radius:0;border-bottom:1.5px solid var(--line)"><span>Photo</span></div>
+          <div class="col" style="padding:14px;gap:8px;flex:1">
+            <h2 class="h4">{{s.name}}</h2>
+            <p class="sm muted" style="flex:1">{{s.desc}}</p>
+            <div class="row between nowrap" style="gap:6px"><span class="sm b accent">{{s.price}}</span><span class="badge">{{s.model}}</span></div>
+            <div class="row nowrap" style="gap:8px"><a class="btn ghost sm" href="ServiceDetail.dc.html" style="flex:1">Details</a><a class="btn pri sm" href="{{s.book}}" style="flex:1">Book</a></div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container row between" style="padding-block:36px;gap:20px">
+      <div class="col" style="gap:4px"><h2 class="h3">A big office, a factory floor or a building handover?</h2><p class="muted">Tell us the size and we will send a quote within one working day.</p></div>
+      <div class="row" style="gap:10px"><a class="btn pri" href="Contact.dc.html">Request a quote</a><a class="btn wa" href="#">WhatsApp</a><a class="btn ms" href="#">Messenger</a></div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const book = 'Book1Location.dc.html';
+    return {
+      services: [
+        { name: 'Home cleaning', desc: 'Regular upkeep of rooms, kitchen and bathrooms.', price: 'from ৳350/h', model: 'Hourly', book },
+        { name: 'Deep cleaning', desc: 'Top to bottom, including grills, fans and behind furniture.', price: 'from ৳3,500', model: 'By home size', book },
+        { name: 'Kitchen cleaning', desc: 'Degreasing the hood, stove, tiles and cabinets.', price: 'from ৳1,800', model: 'Per kitchen', book },
+        { name: 'Bathroom cleaning', desc: 'Descaling tiles, fittings and floors.', price: 'from ৳800', model: 'Per bathroom', book },
+        { name: 'Sofa & carpet shampoo', desc: 'Machine shampoo for sofas, carpets and mattresses.', price: 'from ৳300/seat', model: 'Per item', book },
+        { name: 'Water tank cleaning', desc: 'Rooftop and underground tanks, cleaned and disinfected.', price: 'from ৳1,500', model: 'Per tank', book },
+        { name: 'Office cleaning', desc: 'Desks, pantry and washrooms, before or after hours.', price: 'from ৳400/h', model: 'Hourly', book },
+        { name: 'Move-in / move-out', desc: 'An empty-flat clean when you shift home.', price: 'from ৳4,000', model: 'By home size', book },
+        { name: 'Post-construction', desc: 'Dust, paint and cement marks after renovation.', price: 'from ৳12/sq ft', model: 'Per sq ft', book },
+        { name: 'Part-time maid', desc: 'A regular helper, 2 hours a day, six days a week.', price: 'from ৳3,500/mo', model: 'Monthly plan', book }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

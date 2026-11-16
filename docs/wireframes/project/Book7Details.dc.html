@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 7: your details</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="7" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 7 of 8</span><h1 class="h2">Your details</h1><p class="lead">No password needed. We confirm your mobile number with a one-time SMS code.</p></div>
+
+        <div class="card row between" style="padding:14px 18px"><span class="sm">Booked with us before?</span><a class="btn ghost sm" href="Login.dc.html">Log in with your mobile</a></div>
+
+        <section class="card col" style="padding:24px;gap:14px">
+          <h2 class="h4">Contact</h2>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+            <label class="field"><span class="label">Full name *</span><input class="input" value="[Customer name]"></label>
+            <label class="field"><span class="label">Email (optional)</span><input class="input" type="email" placeholder="you@example.com"><span class="hint">For a copy of your receipt.</span></label>
+          </div>
+          <div class="field">
+            <span class="label">Mobile number *</span>
+            <div class="row nowrap" style="gap:8px">
+              <span class="input" style="width:auto;flex:none;display:flex;align-items:center;background:var(--bg);font-weight:700">BD +880</span>
+              <input class="input ok" value="1XXX-XXXXXX" aria-label="Mobile number">
+              <span class="badge ok" style="height:44px;border-radius:11px;padding:0 14px;flex:none">✓ Verified</span>
+            </div>
+            <span class="hint">Booking updates come by SMS. Grameenphone, Robi, Banglalink and Teletalk numbers all work.</span>
+          </div>
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox" checked><span class="sm">Also send updates on WhatsApp</span></label>
+        </section>
+
+        <section class="card col" style="padding:24px;gap:14px">
+          <div class="row between"><h2 class="h4">Address</h2><span class="badge ok">Map pin set in step 1</span></div>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px">
+            <label class="field"><span class="label">House *</span><input class="input" value="House 12"></label>
+            <label class="field"><span class="label">Road</span><input class="input" value="Road 45"></label>
+            <label class="field"><span class="label">Block or sector</span><input class="input" placeholder="e.g. Block C"></label>
+            <label class="field"><span class="label">Flat and floor</span><input class="input" value="Flat 7B, 7th floor"></label>
+          </div>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+            <label class="field"><span class="label">Area</span><input class="input ok" value="Gulshan 2, Dhaka" readonly><span class="hint">From step 1. Go back to change it.</span></label>
+            <label class="field"><span class="label">Post code</span><input class="input" value="1212"></label>
+            <label class="field"><span class="label">Nearby landmark</span><input class="input" placeholder="e.g. near Gulshan 2 circle"></label>
+          </div>
+          <label class="field"><span class="label">How do we get in?</span><textarea class="input">Tell the guard: Flat 7B. The lift is on the left of the lobby.</textarea><span class="hint">Guard, gate, parking, which lift to take.</span></label>
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox" checked><span class="sm">Save this address to my account</span></label>
+        </section>
+
+        <section class="card col" style="padding:24px;gap:14px">
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox"><span class="sm"><b>Need a VAT invoice for a company?</b> <span class="muted">Add your BIN</span></span></label>
+          <label class="field" style="max-width:300px"><span class="label">BIN (Business Identification Number)</span><input class="input" placeholder="9 or 13 digits"></label>
+          <hr class="divider">
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox" checked><span class="sm"><b>Create my account</b> <span class="muted">· log in later with your mobile and an SMS code</span></span></label>
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox"><span class="sm">Send me offers by SMS (optional)</span></label>
+        </section>
+
+        <div class="row between"><a class="btn ghost" href="Book6Extras.dc.html">← Back</a><a class="btn pri lg" href="Book8Pay.dc.html">Continue to payment</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="7" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

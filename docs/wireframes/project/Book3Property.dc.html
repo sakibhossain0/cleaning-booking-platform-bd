@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 3: property</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="3" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 3 of 8</span><h1 class="h2">Tell us about your home</h1><p class="lead">This sets the suggested team and time. You can change them in the next step.</p></div>
+
+        <div class="card col" style="padding:24px;gap:22px">
+          <div class="col" style="gap:10px">
+            <span class="label">Property type</span>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px" role="radiogroup" aria-label="Property type">
+              <button class="opt on" type="button"><span class="ico">F</span><span class="b">Flat</span><span class="xs muted">Apartment in a building</span></button>
+              <button class="opt" type="button"><span class="ico">D</span><span class="b">Duplex or house</span><span class="xs muted">Two floors or more</span></button>
+              <button class="opt" type="button"><span class="ico">O</span><span class="b">Office</span><span class="xs muted">Priced by sq ft</span></button>
+              <button class="opt" type="button"><span class="ico">C</span><span class="b">Shop or showroom</span><span class="xs muted">Commercial space</span></button>
+            </div>
+          </div>
+
+          <div class="col" style="gap:10px">
+            <span class="label">Bedrooms</span>
+            <div class="row" style="gap:8px" role="radiogroup" aria-label="Bedrooms"><button class="chip" type="button">1 bed</button><button class="chip" type="button">2 bed</button><button class="chip on" type="button">3 bed</button><button class="chip" type="button">4 bed</button><button class="chip" type="button">5 bed or more</button></div>
+          </div>
+
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;align-items:end">
+            <label class="field"><span class="label">Size (sq ft)</span><input class="input" value="1,600"><span class="hint">Rough is fine</span></label>
+            <div class="field"><span class="label">Bathrooms</span><div class="stepper"><button type="button" aria-label="Fewer bathrooms">−</button><span>3</span><button type="button" aria-label="More bathrooms">+</button></div></div>
+            <label class="field"><span class="label">Floor</span><input class="input" value="7th"></label>
+            <label class="row nowrap" style="gap:10px;min-height:44px"><input class="switch" type="checkbox" checked><span class="sm b">Lift in the building</span></label>
+          </div>
+
+          <div class="panel row nowrap" style="padding:14px 16px;gap:12px"><span class="ico">i</span><span class="sm">Suggested for a 3-bed flat: <b>2 cleaners for 3 hours</b>. You can change it in the next step.</span></div>
+        </div>
+
+        <div class="row between"><a class="btn ghost" href="Book2Service.dc.html">← Back</a><a class="btn pri lg" href="Book4Team.dc.html">Continue</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="3" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

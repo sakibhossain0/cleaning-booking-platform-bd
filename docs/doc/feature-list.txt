@@ -1,0 +1,263 @@
+CLEANING SERVICES BOOKING PLATFORM - FEATURE LIST
+==================================================
+
+Project   : CSE391 course project
+Stack     : MERN (MongoDB, Express, React, Node.js)
+Market    : Dhaka, Bangladesh
+Languages : English (default) and Bangla (বাংলা)
+Payments  : Card through Stripe (sandbox / test mode), bKash, Nagad, cash after the job
+Updated   : 16 November 2026
+
+Status
+- Done: database schema (12 MongoDB collections), Mongoose models in server/models (40 checks
+  pass on MongoDB 8.2), wireframes for 30 screens in docs/images/wireframes.
+- Not built yet: Express API, React frontend, live payment and SMS integrations.
+
+Every feature below is drawn in the wireframes and backed by the schema
+(docs/schema.html and docs/database-schema.md).
+
+
+1. PUBLIC WEBSITE
+-----------------
+1.1 Home page
+    - Hero with a quick-booking box (service + area) that opens the booking flow pre-filled
+    - Trust strip: Google rating and Facebook recommendations (read live), NID and
+      police-checked cleaners, "pay your way" (card, bKash, Nagad, cash)
+    - Cards for the 10 services with "from" prices in Taka (BDT)
+    - How it works (3 steps), why choose us, featured customer reviews
+    - Dhaka service areas as chips and on a map
+    - FAQ and a closing band with Book now, WhatsApp and Messenger
+    - Floating WhatsApp and Messenger buttons on every page
+
+1.2 Services page
+    - All 10 services: home cleaning, deep cleaning, kitchen, bathroom, sofa and carpet
+      shampoo, water tank, office, move-in / move-out, post-construction, part-time maid
+    - Filter by Home / Office / Specialised
+    - Each card shows its pricing model: per hour, fixed by home size, or per item
+    - Quote request for large jobs
+
+1.3 Service page (one template for every service)
+    - Checklist by room, price table by home size (1-4 bed flats, duplex), extras,
+      reviews and FAQ
+    - Side card (area, home size, female cleaners only) that pre-fills the booking
+
+1.4 Contact page
+    - Form: name, mobile (+880), optional email, area, service, message
+    - Preferred way to reply: phone call, WhatsApp, Messenger or email
+    - Consent checkbox (time of consent is saved)
+    - Hotline, WhatsApp, Messenger link, office address and map
+
+1.5 Header, footer and mobile
+    - Header: EN | বাংলা switch, hotline, rating strip, log in, Book now
+    - Footer: services, Dhaka areas, company links, terms, privacy and refund policies,
+      payment badges (Visa, Mastercard, Amex, bKash, Nagad, "Cards by Stripe")
+    - Responsive layout; a Bangla mobile home page and a Bangla mobile booking step
+      are drawn as examples
+
+
+2. ENGLISH AND BANGLA
+---------------------
+    - English is the default; Bangla pages live under /bn/...
+    - Every translatable field stores both languages {en, bn}; English is required and
+      Bangla falls back to English until it is translated
+    - Bangla font (Hind Siliguri) and Bangla digits on Bangla pages
+    - The customer's language is saved on the account and on each booking, so SMS and
+      emails go out in that language
+
+
+3. BOOKING FLOW (8 STEPS + CONFIRMATION)
+----------------------------------------
+    A live summary panel on every step shows the choices and the price (VAT included).
+
+    Step 1 - Location
+    - Search an area in English, Bangla or by post code, or drop a pin on the map
+    - The pin is matched to the area's boundary polygon; the travel fee is shown
+    - Areas we don't cover yet are sent to WhatsApp or Messenger
+
+    Step 2 - Service
+    - Only services offered in that area
+    - How often: just once, weekly, every 2 weeks, monthly, daily (part-time maid)
+
+    Step 3 - Your home
+    - Flat, duplex or house, office, shop or showroom
+    - Bedrooms, size in sq ft, bathrooms, floor, lift
+    - Suggested team and hours for that size
+
+    Step 4 - Team and duration
+    - Number of cleaners and hours, with a live price (cleaners x hours x hourly rate)
+    - Quantity pickers for per-item services; fixed-price services skip this step
+
+    Step 5 - Date and time
+    - Calendar weeks start on Saturday
+    - Only real free times: cleaners trained for the service, working in the area,
+      matching the gender preference, inside their working hours, not on leave, with a
+      60-minute travel buffer between jobs (Dhaka traffic)
+    - No start times on Fridays from 12:30 to 2:30 PM (Jumu'ah prayer)
+    - Eid days closed, earliest start 12 hours ahead, bookings up to 30 days ahead
+
+    Step 6 - Extras and preferences
+    - Extras with price and added time: ceiling fans, window and grill, inside the fridge,
+      kitchen hood, balcony, inside cabinets, bed sheets, cleaning supplies
+    - Cleaner preference: any, female only, male only
+    - Special requests; same cleaner as last time
+
+    Step 7 - Your details
+    - Name and mobile number, confirmed with a 6-digit SMS code; email optional
+    - Bangladeshi address: house, road, block, flat, area, post code, landmark
+    - Access notes for the guard or gate
+    - Optional BIN for a company VAT invoice
+    - Create an account (log in later with the mobile number); SMS offers opt-in
+
+    Step 8 - Review and pay
+    - Summary with edit links, promo code
+    - Pay by card (Stripe), bKash, Nagad, or cash after the job
+    - Accept terms, privacy and refund policy (free cancellation up to 12 hours before)
+    - The server recalculates the price and re-checks the slot before saving
+    - The slot is held for 15 minutes while the customer pays
+
+    Confirmation
+    - Booking reference (BK-XXXX-XXXX), amount paid and receipt
+    - SMS confirmation and a "what happens next" timeline
+    - Add to calendar, manage booking, WhatsApp and Messenger
+
+
+4. PAYMENTS
+-----------
+    - Card payments through Stripe's Payment Element, in sandbox (test) mode for this
+      project; admins switch between Test and Live; checkout shows a test-mode banner
+    - Amounts are sent to Stripe in poisha (Tk x 100); each payment records whether it
+      was a test or a live payment
+    - bKash and Nagad checkout (sandbox credentials)
+    - Cash after the job, only for customers with a verified mobile number; the cash is
+      tracked until the cleaner deposits it
+    - Webhooks confirm online payments; each gateway reference is stored once, so a
+      repeated webhook cannot double-count a payment
+    - Full or partial refunds, recorded with a reason
+    - All prices in whole Taka; 15% VAT included and shown on receipts
+    - Promotions: coupon codes and automatic offers; only the best single offer applies
+      to a booking
+
+
+5. CUSTOMER ACCOUNT
+-------------------
+    - Log in with the mobile number and a 6-digit SMS code (sign-up and login are the
+      same step, no password)
+    - Earlier guest bookings appear once the same number is verified
+    - My bookings: upcoming, past and cancelled
+    - Pay, reschedule, skip a week of a plan, or cancel (free until 12 hours before)
+    - Receipts, saved addresses, profile and language
+    - Rate and review completed cleanings, in English or Bangla
+
+
+6. NOTIFICATIONS
+----------------
+    - SMS: login codes, booking received and confirmed, receipt, payment failed,
+      rescheduled, cancelled, reminders (the evening before with the cleaners' names,
+      and 2 hours before), review request
+    - SMS to cleaners when they are assigned to a job
+    - Optional email receipts and an auto-reply to contact messages
+    - WhatsApp click-to-chat and Messenger links
+    - Every message is logged and kept for one year
+
+
+7. ADMIN PANEL
+--------------
+    Roles: customer, cleaner, admin.
+
+7.1  Dashboard - bookings today, revenue this month, jobs without cleaners, cash held
+     by cleaners, revenue chart, payment-method mix, today's jobs, next 7 days,
+     a "needs attention" list, team today
+7.2  Bookings - tabs (upcoming, today, no cleaner, payment pending, cash to collect,
+     completed, cancelled), filters (date, service, area, cleaner, payment), CSV export
+7.3  Booking detail - customer, home and access notes, schedule, extras, price
+     breakdown, payment record, assign cleaners (free, trained, in the area, matching
+     gender), status history, messages sent, internal notes, price adjustment,
+     record cash, refund, cancel
+7.4  Schedule - day and week view per cleaner, drag a job onto a cleaner to assign it,
+     Friday prayer break and leave shown, colours by payment state
+7.5  Services and pricing - add, edit or hide services; pricing model (per hour, fixed
+     by home size, per item); "from" price; cleaner and hour limits; plans; home-size
+     price table; extras; names and web address in English and Bangla
+7.6  Service areas - Dhaka areas drawn as polygons (Google Maps or Barikoi), names in
+     both languages, zone, post codes, travel fee, minimum order, services offered,
+     area page text
+7.7  Promotions - coupons and automatic offers, % or Taka off, maximum discount,
+     minimum order, dates, usage limits, conditions by service, area and plan,
+     first booking only, website banner
+7.8  Customers - search by name, mobile, email or BIN; bookings and total spent;
+     saved addresses; internal notes; WhatsApp, call and SMS
+7.9  Cleaners - profile (gender, languages, employee or contract, hourly cost),
+     checks (last 4 digits of the NID, police clearance, training date), working hours
+     Saturday to Friday, time off (leave, Eid, sick), services trained for, areas,
+     this week's workload
+7.10 Reviews - approve, reject, feature on the home page, reply; Google and Facebook
+     ratings shown read-only
+7.11 Messages - contact and quote requests; assign and set status; reply by SMS, email,
+     WhatsApp or Messenger; turn a quote into a booking; internal notes
+7.12 Reports - revenue, bookings, average booking, cancellations; revenue by week,
+     service and area; payment mix; cash held by cleaners (mark as deposited);
+     cleaner utilisation; CSV export
+7.13 Settings - business details (trade licence, BIN, hotline, WhatsApp, Messenger,
+     opening hours); booking rules (slot grid, lead time, booking window, travel
+     buffer, working hours and days, breaks, closed dates); payments (Test / Live,
+     card, bKash, Nagad, cash, VAT); languages; SMS gateway and email; integrations
+     (Google Analytics 4, Meta Pixel, Google Place ID, Facebook page, map provider)
+
+
+8. SEO, ANALYTICS AND MARKETING
+-------------------------------
+    - Page title and description for every service and area page, in both languages
+    - Clean web addresses and a landing page for each Dhaka area
+    - Google Analytics 4 and Meta Pixel load only after cookie consent
+    - Google reviews and Facebook page rating shown live
+    - Promotion banners on the home and service pages
+
+
+9. SECURITY AND PRIVACY
+-----------------------
+    - Card details are handled only by Stripe; bKash and Nagad PINs are never seen
+    - Only the last 4 digits of a cleaner's NID are stored
+    - SMS codes are stored hashed, with an expiry time and an attempt counter
+    - Staff passwords are stored hashed
+    - Secret keys stay in server environment variables, never in the database
+    - The time of consent is saved for contact forms and marketing opt-ins
+    - Prices and free slots are always re-checked on the server
+
+
+10. DATA MODEL (MONGODB, 12 COLLECTIONS)
+---------------------------------------
+    users, cleaners, services, addons, serviceAreas, bookings, payments, promotions,
+    reviews, contactMessages, notifications, settings
+
+    Rules kept across the schema:
+    - Money in whole Taka (integers)
+    - Text in both languages as {en, bn}
+    - Times stored in UTC, shown in Dhaka time (Asia/Dhaka)
+    - Mobile numbers in the format +8801[3-9]XXXXXXXX
+    - Service areas as GeoJSON polygons with a 2dsphere index
+    - Optional unique fields (email, gateway references) use partial indexes
+    - Notifications expire after one year (TTL index)
+
+
+11. PROJECT BRIEF -> WHERE EACH REQUIREMENT IS COVERED
+-----------------------------------------------------
+    Online booking system ........ booking flow (section 3)
+    Admin dashboard .............. admin panel (section 7)
+    WhatsApp integration ......... floating button, contact page, admin replies (1, 6, 7.11)
+    Online payments .............. Stripe (test mode), bKash, Nagad, cash (section 4)
+    Automatic notifications ...... SMS and email (section 6)
+    Reviews and Google reviews ... account reviews, admin moderation, live rating (5, 7.10, 8)
+    Google Maps .................. area search and pin, areas admin (1, 3, 7.6)
+    Contact forms ................ contact page and admin messages (1.4, 7.11)
+    SEO and Google Analytics ..... section 8
+    Two languages ................ English and Bangla (section 2)
+    10 services .................. services catalogue (1.2, 7.5)
+
+
+12. NEXT STEPS
+--------------
+    - Express REST API: SMS login, bookings, free-slot search, payments and webhooks,
+      admin endpoints
+    - React frontend: public site, booking wizard, customer account, admin panel
+    - Stripe sandbox, bKash and Nagad sandbox, and an SMS gateway
+    - Deployment

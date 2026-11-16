@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="position:relative">
+  <dc-import name="SiteHeader" active="home" hint-size="100%,112px"></dc-import>
+
+  <section class="hero-band">
+    <div class="container grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px;align-items:center;padding-block:60px">
+      <div class="col" style="gap:18px">
+        <span class="badge acc" style="align-self:flex-start">New here? 10% off your first booking · WELCOME10</span>
+        <h1 class="h1">Trusted home cleaning in Dhaka, booked in a minute</h1>
+        <p class="lead">NID and police-verified cleaners for flats, duplexes and offices. See the price up front, then pay by card, bKash, Nagad or cash after the job.</p>
+        <form class="card raise" style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end">
+          <label class="field"><span class="label">Service</span><select class="input"><option>Home cleaning</option><option>Deep cleaning</option><option>Water tank cleaning</option></select></label>
+          <label class="field"><span class="label">Your area</span><select class="input"><option>Gulshan 2</option><option>Banani</option><option>Dhanmondi</option><option>Uttara</option></select></label>
+          <a class="btn pri" href="Book1Location.dc.html">See prices &amp; times</a>
+        </form>
+        <div class="row sm muted" style="gap:20px"><span>✓ Fixed price, no haggling</span><span>✓ Female cleaners on request</span><span>✓ Free changes up to 12 h</span></div>
+      </div>
+      <div style="position:relative">
+        <div class="img" style="height:440px"><span>Hero photo: cleaner in a Dhaka flat</span></div>
+        <div class="card raise row nowrap" style="position:absolute;right:-12px;top:24px;padding:10px 14px;gap:8px"><span class="stars">★★★★★</span><span class="sm b">[4.8] on Google</span></div>
+        <div class="card raise row nowrap" style="position:absolute;left:-24px;bottom:28px;padding:12px 14px;gap:10px"><span class="ico">✓</span><span class="col" style="gap:0"><span class="sm b">NID &amp; police verified</span><span class="xs muted">Every cleaner, before their first job</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1.5px solid var(--line2)">
+    <div class="container grid g4" style="padding-block:22px">
+      <div class="row nowrap"><span class="ico">G</span><div class="col" style="gap:0"><span class="b">[4.8] ★ on Google</span><span class="xs muted">[300+] reviews, shown live</span></div></div>
+      <div class="row nowrap"><span class="ico">f</span><div class="col" style="gap:0"><span class="b">[96%] recommend us</span><span class="xs muted">On our Facebook page</span></div></div>
+      <div class="row nowrap"><span class="ico">✓</span><div class="col" style="gap:0"><span class="b">Verified cleaners</span><span class="xs muted">NID and police checks</span></div></div>
+      <div class="row nowrap"><span class="ico">৳</span><div class="col" style="gap:0"><span class="b">Pay your way</span><span class="xs muted">Card, bKash, Nagad or cash</span></div></div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block:64px">
+    <div class="row between" style="align-items:flex-end;margin-bottom:24px">
+      <div class="col" style="gap:8px"><span class="eyebrow">Our services</span><h2 class="h2">What do you need cleaned?</h2></div>
+      <a class="btn ghost sm" href="Services.dc.html">All services and prices →</a>
+    </div>
+    <div class="grid g5">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="10">
+        <a class="card" href="ServiceDetail.dc.html" style="overflow:hidden;display:flex;flex-direction:column">
+          <div class="img" style="height:110px;border:0;border-radius:0;border-bottom:1.5px solid var(--line)"><span>Photo</span></div>
+          <div class="col" style="padding:14px;gap:6px"><span class="h4">{{s.name}}</span><span class="sm"><span class="muted">from </span><b class="accent">{{s.price}}</b><span class="muted">{{s.unit}}</span></span></div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container" style="padding-block:64px">
+      <div class="col" style="gap:8px;margin-bottom:28px"><span class="eyebrow">How it works</span><h2 class="h2">A clean home in four steps</h2></div>
+      <ol class="grid g4">
+        <li class="card col" style="padding:20px;gap:10px"><span class="ico round" style="background:var(--acc);color:#fff">1</span><span class="h4">Pick your area and service</span><span class="sm muted">Gulshan, Banani, Dhanmondi, Uttara and more.</span></li>
+        <li class="card col" style="padding:20px;gap:10px"><span class="ico round" style="background:var(--acc);color:#fff">2</span><span class="h4">Choose a time</span><span class="sm muted">We only show times when a cleaner is really free.</span></li>
+        <li class="card col" style="padding:20px;gap:10px"><span class="ico round" style="background:var(--acc);color:#fff">3</span><span class="h4">We clean</span><span class="sm muted">A verified team arrives on time with the equipment.</span></li>
+        <li class="card col" style="padding:20px;gap:10px"><span class="ico round" style="background:var(--acc);color:#fff">4</span><span class="h4">Pay and review</span><span class="sm muted">Card, bKash, Nagad, or cash when the job is done.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block:64px">
+    <div class="col" style="gap:8px;margin-bottom:28px"><span class="eyebrow">Why choose us</span><h2 class="h2">Cleaning you can trust in your home</h2></div>
+    <div class="grid g4">
+      <div class="col" style="gap:10px"><span class="ico lg">✓</span><span class="h4">Verified cleaners</span><span class="sm muted">NID and police checks, plus in-house training, before anyone visits your home.</span></div>
+      <div class="col" style="gap:10px"><span class="ico lg">♀</span><span class="h4">Female cleaners on request</span><span class="sm muted">Ask for a women-only team when you book. We match it automatically.</span></div>
+      <div class="col" style="gap:10px"><span class="ico lg">৳</span><span class="h4">Fixed price, no haggling</span><span class="sm muted">The price you see is the price you pay, VAT included.</span></div>
+      <div class="col" style="gap:10px"><span class="ico lg">⏱</span><span class="h4">On time, every time</span><span class="sm muted">We plan an hour between jobs for Dhaka traffic, so your team isn't late.</span></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container" style="padding-block:64px">
+      <div class="row between" style="align-items:flex-end;margin-bottom:24px;gap:24px">
+        <div class="col" style="gap:8px"><span class="eyebrow">Reviews</span><h2 class="h2">What our customers say</h2></div>
+        <div class="row" style="gap:10px">
+          <div class="card row nowrap" style="padding:10px 14px;gap:10px"><span class="ico">G</span><span class="col" style="gap:0"><span class="sm b">[4.8] ★★★★★</span><span class="xs muted">Google, live</span></span></div>
+          <div class="card row nowrap" style="padding:10px 14px;gap:10px"><span class="ico">f</span><span class="col" style="gap:0"><span class="sm b">[96%] recommend</span><span class="xs muted">Facebook, live</span></span></div>
+        </div>
+      </div>
+      <div class="grid g3">
+        <article class="card col" style="padding:20px;gap:12px"><span class="stars">★★★★★</span><span class="ln" style="width:96%"></span><span class="ln" style="width:88%"></span><span class="ln" style="width:70%"></span><div class="row nowrap" style="margin-top:6px"><span class="avatar">NJ</span><div class="col" style="gap:0"><span class="sm b">[Customer name]</span><span class="xs muted">Deep cleaning · Gulshan</span></div></div></article>
+        <article class="card col" style="padding:20px;gap:12px"><span class="stars">★★★★★</span><span class="ln" style="width:92%"></span><span class="ln" style="width:97%"></span><span class="ln" style="width:58%"></span><div class="row nowrap" style="margin-top:6px"><span class="avatar">TA</span><div class="col" style="gap:0"><span class="sm b">[Customer name]</span><span class="xs muted">Water tank cleaning · Uttara</span></div></div></article>
+        <article class="card col" style="padding:20px;gap:12px"><span class="stars">★★★★☆</span><span class="ln" style="width:90%"></span><span class="ln" style="width:84%"></span><span class="ln" style="width:76%"></span><div class="row nowrap" style="margin-top:6px"><span class="avatar">FR</span><div class="col" style="gap:0"><span class="sm b">[Customer name]</span><span class="xs muted">Office cleaning · Banani</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container grid g2" style="padding-block:64px;gap:40px;align-items:center">
+    <div class="col" style="gap:14px">
+      <span class="eyebrow">Where we work</span>
+      <h2 class="h2">We clean across Dhaka</h2>
+      <p class="lead">Pick your area or drop a pin when you book, and we match you with the nearest team.</p>
+      <div class="row" style="gap:8px"><span class="chip">Gulshan 1</span><span class="chip">Gulshan 2</span><span class="chip">Banani</span><span class="chip">Baridhara</span><span class="chip">Bashundhara R/A</span><span class="chip">Dhanmondi</span><span class="chip">Mohammadpur</span><span class="chip">Uttara</span><span class="chip">Mirpur</span><span class="chip">Mohakhali</span></div>
+      <label class="field" style="max-width:380px;margin-top:6px"><span class="label">Do you cover my area?</span>
+        <div class="row nowrap" style="gap:8px"><input class="input" placeholder="Type your area, e.g. Banani"><a class="btn pri" href="Book1Location.dc.html">Check</a></div>
+      </label>
+    </div>
+    <div class="img" style="height:360px"><span>Map of service areas (Google Maps or Barikoi)</span></div>
+  </section>
+
+  <section class="band">
+    <div class="container" style="padding-block:64px;max-width:860px">
+      <div class="col" style="gap:8px;margin-bottom:24px;align-items:center;text-align:center"><span class="eyebrow">FAQ</span><h2 class="h2">Questions, answered</h2></div>
+      <div class="col" style="gap:10px">
+        <details class="card" style="padding:16px 18px" open><summary class="h4">Do cleaners bring their own supplies?</summary><div class="col" style="gap:8px;margin-top:12px"><span class="ln" style="width:94%"></span><span class="ln" style="width:72%"></span></div></details>
+        <details class="card" style="padding:16px 18px"><summary class="h4">Can I ask for female cleaners only?</summary></details>
+        <details class="card" style="padding:16px 18px"><summary class="h4">How do I pay: card, bKash, Nagad or cash?</summary></details>
+        <details class="card" style="padding:16px 18px"><summary class="h4">Do you work on Fridays and holidays?</summary></details>
+        <details class="card" style="padding:16px 18px"><summary class="h4">How are your cleaners verified?</summary></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--acc);color:#fff">
+    <div class="container row between" style="padding-block:44px;gap:20px">
+      <div class="col" style="gap:6px"><h2 class="h2" style="color:#fff">Ready for a spotless home?</h2><p style="color:#d9f2e6">Book online in a minute, or call 16XXX. We also answer on WhatsApp and Messenger.</p></div>
+      <div class="row" style="gap:10px"><a class="btn lg" href="Book1Location.dc.html" style="background:#fff;border-color:#fff;color:var(--accd)">Book a cleaning</a><a class="btn wa lg" href="#" style="border-color:#fff">WhatsApp</a><a class="btn ms lg" href="#" style="border-color:#fff">Messenger</a></div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+  <div class="col" style="position:absolute;right:24px;top:660px;gap:10px;align-items:flex-end">
+    <a class="fab ms" href="#"><i></i>Messenger</a>
+    <a class="fab" href="#"><i></i>WhatsApp</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      services: [
+        { name: 'Home cleaning', price: '৳350', unit: ' / hour' },
+        { name: 'Deep cleaning', price: '৳3,500', unit: '' },
+        { name: 'Kitchen cleaning', price: '৳1,800', unit: '' },
+        { name: 'Bathroom cleaning', price: '৳800', unit: ' / bathroom' },
+        { name: 'Sofa & carpet shampoo', price: '৳300', unit: ' / seat' },
+        { name: 'Water tank cleaning', price: '৳1,500', unit: ' / tank' },
+        { name: 'Office cleaning', price: '৳400', unit: ' / hour' },
+        { name: 'Move-in / move-out', price: '৳4,000', unit: '' },
+        { name: 'Post-construction', price: '৳12', unit: ' / sq ft' },
+        { name: 'Part-time maid', price: '৳3,500', unit: ' / month' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="reports" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <h1 class="h3 grow">Reports</h1>
+      <label class="field" style="width:190px"><span class="label" style="position:absolute;left:-9999px">Period</span><select class="input" style="height:36px"><option>1–30 Nov 2026</option><option>Last 30 days</option><option>This year</option></select></label>
+      <label class="row nowrap sm" style="gap:8px"><input class="switch" type="checkbox" checked>Compare with October</label>
+      <button class="btn ghost sm" type="button">Export CSV</button>
+    </header>
+    <div class="content">
+      <div class="grid g4">
+        <div class="card kpi"><span class="sm muted">Revenue (paid)</span><span class="v">৳3,84,500</span><span class="xs" style="color:var(--ok)">▲ 12% vs October</span></div>
+        <div class="card kpi"><span class="sm muted">Bookings</span><span class="v">186</span><span class="xs" style="color:var(--ok)">▲ 9%</span></div>
+        <div class="card kpi"><span class="sm muted">Average booking</span><span class="v">৳2,067</span><span class="xs muted">▬ about the same as October</span></div>
+        <div class="card kpi"><span class="sm muted">Cancelled</span><span class="v">4.3%</span><span class="xs" style="color:var(--bad)">▲ 0.8 points</span></div>
+      </div>
+
+      <section class="card col" style="padding:18px;gap:12px">
+        <div class="row between"><h2 class="h4">Revenue by week</h2><span class="xs muted">VAT included · light = October</span></div>
+        <div class="row nowrap" style="align-items:flex-end;gap:14px;height:200px;border-bottom:1.5px solid var(--line2);padding:0 8px">
+          <sc-for list="{{weeks}}" as="w" hint-placeholder-count="9">
+            <div class="row nowrap" style="flex:1;align-items:flex-end;gap:3px;height:100%"><span class="bar" style="flex:1;height:{{w.prev}}"></span><span class="bar on" style="flex:1;height:{{w.cur}}"></span></div>
+          </sc-for>
+        </div>
+        <div class="row between xs muted" style="padding:0 8px"><span>Week 1</span><span>Week 5</span><span>Week 9</span></div>
+      </section>
+
+      <div class="grid g2">
+        <section class="card col" style="padding:18px;gap:10px">
+          <h2 class="h4">Bookings by service</h2>
+          <sc-for list="{{services}}" as="s" hint-placeholder-count="7">
+            <div class="row nowrap sm" style="gap:10px"><span style="width:150px;flex:none">{{s.name}}</span><span class="track grow"><span class="hbar" style="width:{{s.pct}}"></span></span><span class="b" style="width:34px;text-align:right">{{s.n}}</span></div>
+          </sc-for>
+        </section>
+        <section class="card" style="overflow:hidden">
+          <h2 class="h4" style="padding:18px 18px 8px">Revenue by area</h2>
+          <table class="tbl">
+            <thead><tr><th>Area</th><th>Bookings</th><th>Revenue</th><th>Avg</th></tr></thead>
+            <tbody>
+              <sc-for list="{{areas}}" as="a" hint-placeholder-count="5"><tr><td class="b">{{a.name}}</td><td>{{a.n}}</td><td>{{a.rev}}</td><td>{{a.avg}}</td></tr></sc-for>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="grid g2">
+        <section class="card col" style="padding:18px;gap:12px">
+          <h2 class="h4">How customers paid</h2>
+          <div class="row nowrap" style="gap:0;height:22px;border-radius:6px;overflow:hidden">
+            <span style="width:41%;height:100%;background:#2b3a33"></span><span style="width:33%;height:100%;background:var(--bk)"></span><span style="width:15%;height:100%;background:var(--fill2)"></span><span style="width:11%;height:100%;background:var(--ng)"></span>
+          </div>
+          <div class="grid sm" style="grid-template-columns:1fr 1fr;gap:8px">
+            <span class="row nowrap" style="gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:#2b3a33"></span>Card (Stripe) · 41%</span>
+            <span class="row nowrap" style="gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--bk)"></span>bKash · 33%</span>
+            <span class="row nowrap" style="gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--fill2)"></span>Cash after the job · 15%</span>
+            <span class="row nowrap" style="gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--ng)"></span>Nagad · 11%</span>
+          </div>
+          <span class="xs muted">Card figures are Stripe sandbox payments until live mode is switched on.</span>
+        </section>
+        <section class="card" style="overflow:hidden">
+          <div class="row between" style="padding:18px 18px 8px"><h2 class="h4">Cash held by cleaners</h2><span class="badge warn">৳18,600</span></div>
+          <table class="tbl">
+            <thead><tr><th>Cleaner</th><th>Jobs</th><th>Holding since</th><th>Amount</th><th></th></tr></thead>
+            <tbody>
+              <sc-for list="{{cash}}" as="c" hint-placeholder-count="4"><tr><td class="b">{{c.name}}</td><td>{{c.jobs}}</td><td class="sm">{{c.since}}</td><td class="b">{{c.amount}}</td><td><button class="btn ghost sm" type="button">Mark deposited</button></td></tr></sc-for>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="card" style="overflow:hidden">
+        <h2 class="h4" style="padding:18px 18px 8px">Cleaner utilisation</h2>
+        <table class="tbl">
+          <thead><tr><th>Cleaner</th><th>Booked</th><th>Available</th><th style="width:45%">Load</th></tr></thead>
+          <tbody>
+            <sc-for list="{{cleaners}}" as="c" hint-placeholder-count="5"><tr><td class="b">{{c.name}}</td><td>{{c.booked}}</td><td>{{c.avail}}</td><td><span class="track"><span class="hbar" style="width:{{c.pct}}"></span></span></td></tr></sc-for>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const prev = [48, 55, 52, 60, 58, 62, 57, 64, 61];
+    const cur = [54, 60, 63, 66, 70, 72, 69, 78, 85];
+    return {
+      weeks: cur.map((c, i) => ({ cur: `${c}%`, prev: `${prev[i]}%` })),
+      services: [
+        { name: 'Home cleaning', n: 64, pct: '100%' },
+        { name: 'Deep cleaning', n: 38, pct: '59%' },
+        { name: 'Sofa & carpet', n: 22, pct: '34%' },
+        { name: 'Water tank', n: 18, pct: '28%' },
+        { name: 'Kitchen & bathroom', n: 17, pct: '27%' },
+        { name: 'Office cleaning', n: 15, pct: '23%' },
+        { name: 'Other', n: 12, pct: '19%' }
+      ],
+      areas: [
+        { name: 'Gulshan 1 & 2', n: 58, rev: '৳1,32,400', avg: '৳2,283' },
+        { name: 'Banani', n: 31, rev: '৳71,200', avg: '৳2,297' },
+        { name: 'Dhanmondi', n: 34, rev: '৳64,800', avg: '৳1,906' },
+        { name: 'Uttara', n: 27, rev: '৳52,300', avg: '৳1,937' },
+        { name: 'Bashundhara R/A', n: 20, rev: '৳38,900', avg: '৳1,945' }
+      ],
+      cash: [
+        { name: 'Kamal U.', jobs: 3, since: 'Thu 12 Nov', amount: '৳6,400' },
+        { name: 'Jamal H.', jobs: 2, since: 'Fri 13 Nov', amount: '৳5,200' },
+        { name: 'Rubel S.', jobs: 2, since: 'Sat 14 Nov', amount: '৳4,600' },
+        { name: 'Mitu R.', jobs: 1, since: 'Sun 15 Nov', amount: '৳2,400' }
+      ],
+      cleaners: [
+        { name: 'Rina A.', booked: '128 h', avail: '160 h', pct: '80%' },
+        { name: 'Shathi K.', booked: '112 h', avail: '160 h', pct: '70%' },
+        { name: 'Mitu R.', booked: '121 h', avail: '150 h', pct: '81%' },
+        { name: 'Kamal U.', booked: '84 h', avail: '140 h', pct: '60%' },
+        { name: 'Jamal H.', booked: '96 h', avail: '120 h', pct: '80%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

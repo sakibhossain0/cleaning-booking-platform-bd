@@ -1,0 +1,1248 @@
+<title>Cleaning Platform Schema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Hind+Siliguri:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column (max 1120px) for a reference doc — a wide diagram, then long field tables, then the mechanisms. */
+:root{
+  --bg:#f3f7f5; --surface:#ffffff; --surface-2:#e9f1ed; --fg:#122019; --muted:#4c5f56;
+  --line:#d6e2dc; --line-strong:#b2c6bc; --link:#879b91;
+  --accent:#0b6e4f; --accent-soft:#ddf1e7; --accent-ink:#08553d;
+  --ok:#16703d; --ok-soft:#e0f2e7; --bad:#b0261d; --bad-soft:#fae6e4;
+  --tile:#9fcfb7; --tile-dot:#d9534f;
+  --sans:"Inter","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1411; --surface:#121c18; --surface-2:#192620; --fg:#e3eee8; --muted:#9cb2a7;
+    --line:#24342c; --line-strong:#375045; --link:#62786d;
+    --accent:#5fd3a5; --accent-soft:#12352a; --accent-ink:#9ce8c7;
+    --ok:#63d496; --ok-soft:#13301f; --bad:#ff8c81; --bad-soft:#3a1b19;
+    --tile:#24523f; --tile-dot:#e0726d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1411; --surface:#121c18; --surface-2:#192620; --fg:#e3eee8; --muted:#9cb2a7;
+  --line:#24342c; --line-strong:#375045; --link:#62786d;
+  --accent:#5fd3a5; --accent-soft:#12352a; --accent-ink:#9ce8c7;
+  --ok:#63d496; --ok-soft:#13301f; --bad:#ff8c81; --bad-soft:#3a1b19;
+  --tile:#24523f; --tile-dot:#e0726d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.86em}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.01em;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin-bottom:10px}
+h3{font-size:18px;line-height:1.25}
+p{margin:0 0 12px;max-width:72ch}
+.small{font-size:13.5px;color:var(--muted)}
+.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.bn{font-family:"Hind Siliguri",var(--sans)}
+
+.hero{background:var(--surface);border-bottom:1px solid var(--line);padding-block:44px 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:40px;align-items:end}
+.lead{font-size:17px;color:var(--muted);margin:16px 0 0;max-width:64ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;list-style:none;padding:0;margin:24px 0 0;font-size:13.5px;color:var(--muted)}
+.stats b{display:block;font:700 28px/1.1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+/* Jamdani-style lattice: the diamond grid woven into Dhaka's muslin saris, with a red dot for the flag. */
+.tiles{height:208px;border-radius:12px;border:1px solid var(--line);background-color:var(--surface-2);
+  background-image:
+    radial-gradient(circle, var(--tile-dot) 0 3px, transparent 3.5px),
+    radial-gradient(circle, var(--tile) 0 4px, transparent 4.5px),
+    linear-gradient(45deg, transparent calc(50% - 1px), var(--tile) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), var(--tile) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  background-size:44px 44px;
+  background-position:22px 22px,0 0,0 0,0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 20px;padding-block:18px;margin-top:30px;font-size:14px;font-weight:500;border-top:1px solid var(--line)}
+.toc a{color:var(--fg);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.toc a:hover{border-color:var(--accent)}
+.toc a.out{color:var(--accent)}
+
+main section{padding-block:52px 4px}
+.scroll{overflow-x:auto}
+.fig{margin:20px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig .scroll{padding:16px}
+.fig figcaption{padding:12px 18px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted);margin:12px 0 0}
+.legend b{color:var(--fg);font-family:var(--mono);font-weight:600}
+
+/* ER diagram */
+.er{display:block;width:100%;min-width:980px;height:auto}
+.er-link{fill:none;stroke:var(--link);stroke-width:1.5}
+.er-body{fill:var(--surface)}
+.er-head{fill:var(--surface-2)}
+.er-frame{fill:none;stroke:var(--line-strong);stroke-width:1.25}
+.er-box.hub .er-head{fill:var(--accent-soft)}
+.er-box.hub .er-frame{stroke:var(--accent);stroke-width:2}
+.er-box:hover .er-frame,.er-box:focus .er-frame{stroke:var(--accent)}
+.er-title{font:600 13px var(--sans);fill:var(--fg)}
+.er-f{font:500 11px var(--mono);fill:var(--fg)}
+.er-t{font:400 10.5px var(--sans);fill:var(--muted)}
+.er-t.ref{fill:var(--accent);font-weight:600}
+.er-lbl{font:500 11px var(--sans);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.er-m{font:700 10.5px var(--sans);fill:var(--muted)}
+
+/* collection cards */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chips a{text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;color:var(--fg)}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+.coll{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+.coll-head{padding:18px 20px 14px}
+.coll-head h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.coll-head h3 code{font-family:var(--mono);font-size:19px;font-weight:600}
+.model{font:500 12.5px var(--mono);color:var(--muted)}
+.purpose{margin:6px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:0}
+.refs{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:none;line-height:1.9}
+.refs .lbl{font-weight:600;margin-right:6px;color:var(--fg)}
+.refs a{margin-right:10px;text-decoration:none;white-space:nowrap}
+table.fields{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px}
+.fields th{text-align:left;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);padding:8px 12px;border-block:1px solid var(--line)}
+.fields td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.fields tr:last-child td{border-bottom:0}
+.fields td.f{white-space:nowrap}
+.fields td.f code{font-size:12.5px;font-weight:500}
+.fields tr.d1 td.f{padding-left:30px}
+.fields tr.d2 td.f{padding-left:48px}
+.fields tr.d3 td.f{padding-left:66px}
+.fields tr.d1 td.f code::before,.fields tr.d2 td.f code::before,.fields tr.d3 td.f code::before{content:"└ ";color:var(--line-strong)}
+.fields tr.grp td{background:var(--bg)}
+.fields td.t{white-space:nowrap}
+.fields .dim{color:var(--muted);font-size:12px}
+.fields .ref{font-weight:600;text-decoration:none}
+.fields td.r{min-width:190px;line-height:1.9}
+.fields td.n{color:var(--muted);min-width:230px}
+.pill{display:inline-block;font:600 11px/1.65 var(--sans);padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.pill.req{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.uq{background:var(--ok-soft);color:var(--ok)}
+.enum code{display:inline-block;background:var(--surface-2);border-radius:4px;padding:0 5px;font-size:11.5px;line-height:1.7}
+.rule{white-space:nowrap;font-size:12.5px;color:var(--muted)}
+.rule code{font-size:11.5px;color:var(--fg)}
+.idx{list-style:none;margin:0;padding:12px 20px 16px;display:grid;gap:5px;font-size:13px;border-top:1px solid var(--line);background:var(--bg)}
+.idx code{font-size:12px}
+.idx-note{color:var(--muted)}
+
+/* other sections */
+table.plain{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plain th{text-align:left;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);padding:9px 14px}
+.plain td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.plain code{font-size:12.5px}
+.flow{min-width:820px}
+.flow td:first-child{white-space:nowrap}
+.cover{min-width:820px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.formula{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;font:13px/1.75 var(--mono);color:var(--fg)}
+.formula .k{color:var(--accent);font-weight:600}
+.formula .c{color:var(--muted)}
+.receipt caption{caption-side:top;text-align:left;font-weight:600;padding:0 0 8px}
+.receipt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.receipt tr.sub td{font-weight:600;border-top:1px solid var(--line-strong)}
+.receipt tr.total td{font-weight:700;font-size:16px;border-top:2px solid var(--fg)}
+.steps{margin:18px 0 0;padding-left:22px;display:grid;gap:8px;max-width:80ch}
+.steps li::marker{font-weight:700;color:var(--accent)}
+.tl{display:block;width:100%;min-width:760px;height:auto}
+.tl text{font:500 12px var(--sans);fill:var(--fg)}
+.tl .tick{stroke:var(--line-strong)}
+.tl .hour{fill:var(--muted);font-size:11px}
+.tl .avail{fill:var(--accent-soft)}
+.tl .job{fill:var(--accent)}
+.tl .jobtxt{fill:var(--surface);font-weight:600}
+.tl .hatch-bg{fill:var(--surface-2)}
+.tl .hatch{stroke:var(--muted);stroke-width:1.6}
+.tl .buf{stroke:var(--line-strong);fill:url(#hatch)}
+.tl .bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4}
+.tl .ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+.tl .badtxt{fill:var(--bad);font-weight:600}
+.tl .oktxt{fill:var(--ok);font-weight:600}
+.tl .guide{stroke:var(--muted);stroke-dasharray:3 4}
+.tl .note{fill:var(--muted);font-size:11px}
+.lc{display:block;width:100%;min-width:900px;height:auto;color:var(--link)}
+.lc text{font:500 11.5px var(--sans);fill:var(--muted)}
+.lc .st{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+.lc .st.live{fill:var(--accent-soft);stroke:var(--accent)}
+.lc .st.done{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.5}
+.lc .st.stop{fill:var(--bad-soft);stroke:var(--bad);stroke-width:2.5}
+.lc .name{font:600 13px var(--mono);fill:var(--fg)}
+.lc .edge{fill:none;stroke:var(--link);stroke-width:1.6}
+.lc .head{fill:var(--link)}
+.lc .dot{fill:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.shared{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.files{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.files li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.files code{font-weight:600}
+.foot{padding-block:40px 56px;color:var(--muted);font-size:13px}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .tiles{display:none}
+  .grid2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">CSE391 project · MERN stack · Bangladesh · MongoDB + Mongoose 9.12.1</p>
+      <h1>Cleaning Platform Schema</h1>
+      <p class="lead">The data model for a cleaning-services booking platform in Bangladesh, in English and <span class="bn">বাংলা</span>: 12 collections, how they connect, and how booking, payments (Stripe sandbox, bKash, Nagad, cash) and the admin panel use them.</p>
+      <ul class="stats">
+        <li><b>12</b>collections</li>
+        <li><b>336</b>documented fields</li>
+        <li><b>36</b>indexes</li>
+        <li><b>40/40</b>checks pass on MongoDB 8.2.6</li>
+      </ul>
+    </div>
+    <div class="tiles" aria-hidden="true"></div>
+  </div>
+  <nav class="wrap toc" aria-label="On this page">
+    <a href="#er">Diagram</a>
+    <a href="#collections">Collections</a>
+    <a href="#flow">Booking flow</a>
+    <a href="#price">Price</a>
+    <a href="#slots">Time slots</a>
+    <a href="#lifecycle">Status</a>
+    <a href="#coverage">Requirements</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#files">Files</a>
+    <a class="out" href="images/wireframes/">Wireframes ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<section id="er">
+  <h2>How the collections connect</h2>
+  <p>Everything revolves around <code>bookings</code>. A booking points to the customer, the service, the Dhaka area and any promotion, plus the cleaners assigned to it. Payments, reviews and notifications point back to the booking. Below the diagram, each box has a card listing every field.</p>
+  <figure class="fig">
+    <div class="scroll">
+<svg class="er" viewBox="0 0 1270 812" role="img" aria-label="Entity-relationship diagram of the 12 collections. bookings is the hub: each booking references one user, one service, one service area, an optional promotion and the cleaners assigned to it; payments, reviews and notifications reference the booking. services connect to addons, serviceAreas and cleaners; settings stands alone.">
+<polyline class="er-link" points="260,100 305,100 305,320 350,320"/>
+<polyline class="er-link" points="470,188 470,288"/>
+<polyline class="er-link" points="720,188 720,238 565,238 565,288"/>
+<polyline class="er-link" points="680,340 590,340"/>
+<polyline class="er-link" points="1130,436 1130,480 590,480"/>
+<polyline class="er-link" points="350,360 260,360"/>
+<polyline class="er-link" points="350,520 140,520 140,644"/>
+<polyline class="er-link" points="470,544 470,644"/>
+<polyline class="er-link" points="1010,100 920,100"/>
+<polyline class="er-link" points="800,288 800,188"/>
+<polyline class="er-link" points="1045,288 1045,238 885,238 885,188"/>
+<polyline class="er-link" points="1010,340 920,340"/>
+<a href="#c-users" class="er-box">
+<rect class="er-body" x="20" y="40" width="240" height="130" rx="8"/>
+<path class="er-head" d="M20,48 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="20" y="40" width="240" height="130" rx="8"/>
+<text class="er-title" x="32" y="60">users</text>
+<text class="er-f" x="32" y="83">phone</text>
+<text class="er-t" x="248" y="83" text-anchor="end">String · unique</text>
+<text class="er-f" x="32" y="101">email</text>
+<text class="er-t" x="248" y="101" text-anchor="end">String · optional</text>
+<text class="er-f" x="32" y="119">role</text>
+<text class="er-t" x="248" y="119" text-anchor="end">customer · admin · cleaner</text>
+<text class="er-f" x="32" y="137">isGuest</text>
+<text class="er-t" x="248" y="137" text-anchor="end">Boolean</text>
+<text class="er-f" x="32" y="155">addresses</text>
+<text class="er-t" x="248" y="155" text-anchor="end">Address[]</text>
+</a>
+<a href="#c-promotions" class="er-box">
+<rect class="er-body" x="350" y="40" width="240" height="148" rx="8"/>
+<path class="er-head" d="M350,48 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="350" y="40" width="240" height="148" rx="8"/>
+<text class="er-title" x="362" y="60">promotions</text>
+<text class="er-f" x="362" y="83">code</text>
+<text class="er-t" x="578" y="83" text-anchor="end">String · unique</text>
+<text class="er-f" x="362" y="101">kind</text>
+<text class="er-t" x="578" y="101" text-anchor="end">coupon · automatic</text>
+<text class="er-f" x="362" y="119">percentOff</text>
+<text class="er-t" x="578" y="119" text-anchor="end">Number</text>
+<text class="er-f" x="362" y="137">amountOff</text>
+<text class="er-t" x="578" y="137" text-anchor="end">Number (৳)</text>
+<text class="er-f" x="362" y="155">services</text>
+<text class="er-t ref" x="578" y="155" text-anchor="end">→ services[]</text>
+<text class="er-f" x="362" y="173">serviceAreas</text>
+<text class="er-t ref" x="578" y="173" text-anchor="end">→ serviceAreas[]</text>
+</a>
+<a href="#c-services" class="er-box">
+<rect class="er-body" x="680" y="40" width="240" height="148" rx="8"/>
+<path class="er-head" d="M680,48 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="680" y="40" width="240" height="148" rx="8"/>
+<text class="er-title" x="692" y="60">services</text>
+<text class="er-f" x="692" y="83">slug</text>
+<text class="er-t" x="908" y="83" text-anchor="end">String · unique</text>
+<text class="er-f" x="692" y="101">name</text>
+<text class="er-t" x="908" y="101" text-anchor="end">{en, bn}</text>
+<text class="er-f" x="692" y="119">pricing</text>
+<text class="er-t" x="908" y="119" text-anchor="end">hourly · fixed · per_unit</text>
+<text class="er-f" x="692" y="137">sizeOptions</text>
+<text class="er-t" x="908" y="137" text-anchor="end">beds · sq ft</text>
+<text class="er-f" x="692" y="155">unitOptions</text>
+<text class="er-t" x="908" y="155" text-anchor="end">Object[]</text>
+<text class="er-f" x="692" y="173">isActive</text>
+<text class="er-t" x="908" y="173" text-anchor="end">Boolean</text>
+</a>
+<a href="#c-addons" class="er-box">
+<rect class="er-body" x="1010" y="40" width="240" height="112" rx="8"/>
+<path class="er-head" d="M1010,48 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="1010" y="40" width="240" height="112" rx="8"/>
+<text class="er-title" x="1022" y="60">addons</text>
+<text class="er-f" x="1022" y="83">code</text>
+<text class="er-t" x="1238" y="83" text-anchor="end">String · unique</text>
+<text class="er-f" x="1022" y="101">priceType</text>
+<text class="er-t" x="1238" y="101" text-anchor="end">fixed · per_hour · per_unit</text>
+<text class="er-f" x="1022" y="119">price</text>
+<text class="er-t" x="1238" y="119" text-anchor="end">Number (৳)</text>
+<text class="er-f" x="1022" y="137">services</text>
+<text class="er-t ref" x="1238" y="137" text-anchor="end">→ services[]</text>
+</a>
+<a href="#c-notifications" class="er-box">
+<rect class="er-body" x="20" y="288" width="240" height="112" rx="8"/>
+<path class="er-head" d="M20,296 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="20" y="288" width="240" height="112" rx="8"/>
+<text class="er-title" x="32" y="308">notifications</text>
+<text class="er-f" x="32" y="331">booking</text>
+<text class="er-t ref" x="248" y="331" text-anchor="end">→ bookings</text>
+<text class="er-f" x="32" y="349">template</text>
+<text class="er-t" x="248" y="349" text-anchor="end">12 templates</text>
+<text class="er-f" x="32" y="367">channel</text>
+<text class="er-t" x="248" y="367" text-anchor="end">sms · email · whatsapp</text>
+<text class="er-f" x="32" y="385">status</text>
+<text class="er-t" x="248" y="385" text-anchor="end">queued · sent · failed</text>
+</a>
+<a href="#c-bookings" class="er-box hub">
+<rect class="er-body" x="350" y="288" width="240" height="256" rx="8"/>
+<path class="er-head" d="M350,296 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="350" y="288" width="240" height="256" rx="8"/>
+<text class="er-title" x="362" y="308">bookings</text>
+<text class="er-f" x="362" y="331">reference</text>
+<text class="er-t" x="578" y="331" text-anchor="end">String · unique</text>
+<text class="er-f" x="362" y="349">customer</text>
+<text class="er-t ref" x="578" y="349" text-anchor="end">→ users</text>
+<text class="er-f" x="362" y="367">service</text>
+<text class="er-t ref" x="578" y="367" text-anchor="end">→ services</text>
+<text class="er-f" x="362" y="385">serviceArea</text>
+<text class="er-t ref" x="578" y="385" text-anchor="end">→ serviceAreas</text>
+<text class="er-f" x="362" y="403">assignedCleaners</text>
+<text class="er-t ref" x="578" y="403" text-anchor="end">→ cleaners[]</text>
+<text class="er-f" x="362" y="421">promotion</text>
+<text class="er-t ref" x="578" y="421" text-anchor="end">→ promotions</text>
+<text class="er-f" x="362" y="439">startAt · endAt</text>
+<text class="er-t" x="578" y="439" text-anchor="end">Date (UTC)</text>
+<text class="er-f" x="362" y="457">property</text>
+<text class="er-t" x="578" y="457" text-anchor="end">beds · sq ft · floor</text>
+<text class="er-f" x="362" y="475">price</text>
+<text class="er-t" x="578" y="475" text-anchor="end">Object (copied, ৳)</text>
+<text class="er-f" x="362" y="493">cleanerGender</text>
+<text class="er-t" x="578" y="493" text-anchor="end">any · female · male</text>
+<text class="er-f" x="362" y="511">paymentMethod</text>
+<text class="er-t" x="578" y="511" text-anchor="end">card · bkash · nagad…</text>
+<text class="er-f" x="362" y="529">status</text>
+<text class="er-t" x="578" y="529" text-anchor="end">pending · confirmed · …</text>
+</a>
+<a href="#c-serviceAreas" class="er-box">
+<rect class="er-body" x="680" y="288" width="240" height="130" rx="8"/>
+<path class="er-head" d="M680,296 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="680" y="288" width="240" height="130" rx="8"/>
+<text class="er-title" x="692" y="308">serviceAreas</text>
+<text class="er-f" x="692" y="331">slug</text>
+<text class="er-t" x="908" y="331" text-anchor="end">String · unique</text>
+<text class="er-f" x="692" y="349">boundary</text>
+<text class="er-t" x="908" y="349" text-anchor="end">GeoJSON Polygon</text>
+<text class="er-f" x="692" y="367">postCodes</text>
+<text class="er-t" x="908" y="367" text-anchor="end">String[]</text>
+<text class="er-f" x="692" y="385">travelFee</text>
+<text class="er-t" x="908" y="385" text-anchor="end">Number (৳)</text>
+<text class="er-f" x="692" y="403">services</text>
+<text class="er-t ref" x="908" y="403" text-anchor="end">→ services[]</text>
+</a>
+<a href="#c-cleaners" class="er-box">
+<rect class="er-body" x="1010" y="288" width="240" height="148" rx="8"/>
+<path class="er-head" d="M1010,296 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="1010" y="288" width="240" height="148" rx="8"/>
+<text class="er-title" x="1022" y="308">cleaners</text>
+<text class="er-f" x="1022" y="331">user</text>
+<text class="er-t ref" x="1238" y="331" text-anchor="end">→ users (optional)</text>
+<text class="er-f" x="1022" y="349">gender</text>
+<text class="er-t" x="1238" y="349" text-anchor="end">female · male</text>
+<text class="er-f" x="1022" y="367">services</text>
+<text class="er-t ref" x="1238" y="367" text-anchor="end">→ services[]</text>
+<text class="er-f" x="1022" y="385">serviceAreas</text>
+<text class="er-t ref" x="1238" y="385" text-anchor="end">→ serviceAreas[]</text>
+<text class="er-f" x="1022" y="403">weeklyAvailability</text>
+<text class="er-t" x="1238" y="403" text-anchor="end">Object[]</text>
+<text class="er-f" x="1022" y="421">verification</text>
+<text class="er-t" x="1238" y="421" text-anchor="end">NID · police check</text>
+</a>
+<a href="#c-payments" class="er-box">
+<rect class="er-body" x="20" y="644" width="240" height="148" rx="8"/>
+<path class="er-head" d="M20,652 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="20" y="644" width="240" height="148" rx="8"/>
+<text class="er-title" x="32" y="664">payments</text>
+<text class="er-f" x="32" y="687">booking</text>
+<text class="er-t ref" x="248" y="687" text-anchor="end">→ bookings</text>
+<text class="er-f" x="32" y="705">amount</text>
+<text class="er-t" x="248" y="705" text-anchor="end">Number (৳)</text>
+<text class="er-f" x="32" y="723">method</text>
+<text class="er-t" x="248" y="723" text-anchor="end">card · bkash · cash…</text>
+<text class="er-f" x="32" y="741">provider</text>
+<text class="er-t" x="248" y="741" text-anchor="end">stripe · bkash · …</text>
+<text class="er-f" x="32" y="759">livemode</text>
+<text class="er-t" x="248" y="759" text-anchor="end">false = sandbox</text>
+<text class="er-f" x="32" y="777">cashCollection</text>
+<text class="er-t" x="248" y="777" text-anchor="end">Object</text>
+</a>
+<a href="#c-reviews" class="er-box">
+<rect class="er-body" x="350" y="644" width="240" height="148" rx="8"/>
+<path class="er-head" d="M350,652 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="350" y="644" width="240" height="148" rx="8"/>
+<text class="er-title" x="362" y="664">reviews</text>
+<text class="er-f" x="362" y="687">booking</text>
+<text class="er-t ref" x="578" y="687" text-anchor="end">→ bookings · unique</text>
+<text class="er-f" x="362" y="705">service</text>
+<text class="er-t ref" x="578" y="705" text-anchor="end">→ services</text>
+<text class="er-f" x="362" y="723">cleaners</text>
+<text class="er-t ref" x="578" y="723" text-anchor="end">→ cleaners[]</text>
+<text class="er-f" x="362" y="741">rating</text>
+<text class="er-t" x="578" y="741" text-anchor="end">1–5</text>
+<text class="er-f" x="362" y="759">status</text>
+<text class="er-t" x="578" y="759" text-anchor="end">pending · approved · rejected</text>
+<text class="er-f" x="362" y="777">isFeatured</text>
+<text class="er-t" x="578" y="777" text-anchor="end">Boolean</text>
+</a>
+<a href="#c-contactMessages" class="er-box">
+<rect class="er-body" x="680" y="644" width="240" height="112" rx="8"/>
+<path class="er-head" d="M680,652 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="680" y="644" width="240" height="112" rx="8"/>
+<text class="er-title" x="692" y="664">contactMessages</text>
+<text class="er-f" x="692" y="687">kind</text>
+<text class="er-t" x="908" y="687" text-anchor="end">contact · quote</text>
+<text class="er-f" x="692" y="705">service</text>
+<text class="er-t ref" x="908" y="705" text-anchor="end">→ services</text>
+<text class="er-f" x="692" y="723">area</text>
+<text class="er-t ref" x="908" y="723" text-anchor="end">→ serviceAreas</text>
+<text class="er-f" x="692" y="741">consentAt</text>
+<text class="er-t" x="908" y="741" text-anchor="end">Date</text>
+</a>
+<a href="#c-settings" class="er-box">
+<rect class="er-body" x="1010" y="644" width="240" height="112" rx="8"/>
+<path class="er-head" d="M1010,652 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v22 h-240 z"/>
+<rect class="er-frame" x="1010" y="644" width="240" height="112" rx="8"/>
+<text class="er-title" x="1022" y="664">settings</text>
+<text class="er-f" x="1022" y="687">_id</text>
+<text class="er-t" x="1238" y="687" text-anchor="end">'site' (one document)</text>
+<text class="er-f" x="1022" y="705">booking</text>
+<text class="er-t" x="1238" y="705" text-anchor="end">slots · buffer · breaks</text>
+<text class="er-f" x="1022" y="723">payments</text>
+<text class="er-t" x="1238" y="723" text-anchor="end">methods · sandbox</text>
+<text class="er-f" x="1022" y="741">integrations</text>
+<text class="er-t" x="1238" y="741" text-anchor="end">GA4 · Pixel · Place ID</text>
+</a>
+<text class="er-lbl" x="311" y="240" text-anchor="start">places</text>
+<text class="er-m" x="268" y="94" text-anchor="start">1</text>
+<text class="er-m" x="344" y="314" text-anchor="end">N</text>
+<text class="er-lbl" x="478" y="242" text-anchor="start">discounts</text>
+<text class="er-m" x="478" y="204" text-anchor="start">0..1</text>
+<text class="er-m" x="478" y="282" text-anchor="start">N</text>
+<text class="er-lbl" x="642" y="232" text-anchor="middle">booked as</text>
+<text class="er-m" x="728" y="204" text-anchor="start">1</text>
+<text class="er-m" x="573" y="282" text-anchor="start">N</text>
+<text class="er-lbl" x="635" y="334" text-anchor="middle">located in</text>
+<text class="er-m" x="672" y="356" text-anchor="end">1</text>
+<text class="er-m" x="598" y="356" text-anchor="start">N</text>
+<text class="er-lbl" x="850" y="474" text-anchor="middle">assigned to</text>
+<text class="er-m" x="1138" y="454" text-anchor="start">N</text>
+<text class="er-m" x="598" y="474" text-anchor="start">M</text>
+<text class="er-lbl" x="305" y="354" text-anchor="middle">triggers</text>
+<text class="er-m" x="342" y="376" text-anchor="end">1</text>
+<text class="er-m" x="268" y="376" text-anchor="start">N</text>
+<text class="er-lbl" x="245" y="514" text-anchor="middle">paid by</text>
+<text class="er-m" x="342" y="536" text-anchor="end">1</text>
+<text class="er-m" x="148" y="636" text-anchor="start">N</text>
+<text class="er-lbl" x="478" y="598" text-anchor="start">reviewed in</text>
+<text class="er-m" x="478" y="560" text-anchor="start">1</text>
+<text class="er-m" x="478" y="638" text-anchor="start">0..1</text>
+<text class="er-lbl" x="965" y="94" text-anchor="middle">offered with</text>
+<text class="er-m" x="1002" y="116" text-anchor="end">N</text>
+<text class="er-m" x="928" y="116" text-anchor="start">M</text>
+<text class="er-lbl" x="808" y="242" text-anchor="start">offers</text>
+<text class="er-m" x="808" y="282" text-anchor="start">N</text>
+<text class="er-m" x="808" y="204" text-anchor="start">M</text>
+<text class="er-lbl" x="965" y="232" text-anchor="middle">trained for</text>
+<text class="er-m" x="1053" y="282" text-anchor="start">N</text>
+<text class="er-m" x="893" y="204" text-anchor="start">M</text>
+<text class="er-lbl" x="965" y="334" text-anchor="middle">works in</text>
+<text class="er-m" x="1002" y="356" text-anchor="end">N</text>
+<text class="er-m" x="928" y="356" text-anchor="start">M</text>
+</svg>
+    </div>
+    <figcaption>Each line is a stored reference (an ObjectId field) and is labelled with what it means. 1, N, M and 0..1 say how many documents sit on each side, so <em>users 1 — N bookings</em> means one customer can have many bookings. Click a box to jump to its fields.</figcaption>
+  </figure>
+  <p class="legend"><span><b>→ name</b> reference to that collection</span><span><b>[ ]</b> list</span><span><b>{en, bn}</b> English and Bangla text</span><span><b>৳</b> whole Taka</span><span><b>(copied)</b> snapshot taken at booking time</span></p>
+</section>
+
+<section id="collections">
+  <h2>Collections</h2>
+  <p>Generated from the Mongoose models in <code>server/models</code>, so the tables match the code. Every document also has an <code>_id</code>. Money is whole Taka and dates are stored in UTC (see <a href="#decisions">Decisions</a>).</p>
+  <nav class="chips" aria-label="Collections"><a href="#c-bookings"><code>bookings</code></a><a href="#c-services"><code>services</code></a><a href="#c-addons"><code>addons</code></a><a href="#c-serviceAreas"><code>serviceAreas</code></a><a href="#c-users"><code>users</code></a><a href="#c-cleaners"><code>cleaners</code></a><a href="#c-payments"><code>payments</code></a><a href="#c-promotions"><code>promotions</code></a><a href="#c-reviews"><code>reviews</code></a><a href="#c-contactMessages"><code>contactMessages</code></a><a href="#c-notifications"><code>notifications</code></a><a href="#c-settings"><code>settings</code></a></nav>
+<article class="coll" id="c-bookings">
+<header class="coll-head">
+<h3><code>bookings</code><span class="model">Booking.js</span></h3>
+<p class="purpose">The core record: what is cleaned, where in Dhaka, when, by whom, the agreed price and where it is in its lifecycle.</p>
+<p class="meta"><span>73 fields</span><span>8 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-bookings"><code>bookings.series</code></a> <a href="#c-payments"><code>payments.booking</code></a> <a href="#c-reviews"><code>reviews.booking</code></a> <a href="#c-notifications"><code>notifications.booking</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>reference</code></td><td class="t">String</td><td class="r"><span class="pill uq">unique</span></td><td class="n">Code shown to customers, e.g. BK-7KQ2-9MX4</td></tr>
+<tr class="d0"><td class="f"><code>customer</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"><span class="pill req">required</span></td><td class="n">Guest or registered user</td></tr>
+<tr class="d0 grp"><td class="f"><code>contact</code></td><td class="t">Object</td><td class="r"></td><td class="n">Who to contact for this booking (copied)</td></tr>
+<tr class="d1"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 100 chars</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>phone</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">+8801XXXXXXXXX</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>email</code></td><td class="t">String</td><td class="r"><span class="rule">email</span> <span class="rule">lowercase</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>language</code></td><td class="t">String</td><td class="r"><span class="enum"><code>en</code> <code>bn</code></span> <span class="rule">default <code>'en'</code></span></td><td class="n">Language of its SMS and emails</td></tr>
+<tr class="d0"><td class="f"><code>timezone</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'Asia/Dhaka'</code></span></td><td class="n">Asia/Dhaka (UTC+6)</td></tr>
+<tr class="d0"><td class="f"><code>serviceArea</code></td><td class="t"><a class="ref" href="#c-serviceAreas">→ serviceAreas</a></td><td class="r"><span class="pill req">required</span></td><td class="n">Step 1: picked from the list or matched from the map pin</td></tr>
+<tr class="d0"><td class="f"><code>service</code></td><td class="t"><a class="ref" href="#c-services">→ services</a></td><td class="r"><span class="pill req">required</span></td><td class="n">Step 2</td></tr>
+<tr class="d0"><td class="f"><code>serviceName</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n">Copied service name</td></tr>
+<tr class="d0"><td class="f"><code>pricingModel</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>hourly</code> <code>fixed</code> <code>per_unit</code></span></td><td class="n">Copied pricing model</td></tr>
+<tr class="d0"><td class="f"><code>frequency</code></td><td class="t">String</td><td class="r"><span class="enum"><code>once</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></span> <span class="rule">default <code>'once'</code></span></td><td class="n">Step 2: one-off or a recurring plan</td></tr>
+<tr class="d0"><td class="f"><code>series</code></td><td class="t"><a class="ref" href="#c-bookings">→ bookings</a></td><td class="r"></td><td class="n">First visit of a recurring plan; links its visits</td></tr>
+<tr class="d0 grp"><td class="f"><code>property</code></td><td class="t">Object</td><td class="r"></td><td class="n">Step 3</td></tr>
+<tr class="d1"><td class="f"><code>type</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>apartment</code> <code>duplex</code> <code>office</code> <code>commercial</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>sizeCode</code></td><td class="t">String</td><td class="r"></td><td class="n">'3bed', 'upto-1000sqft'</td></tr>
+<tr class="d1"><td class="f"><code>bedrooms</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>bathrooms</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>areaSqft</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n">Floor area in square feet</td></tr>
+<tr class="d1"><td class="f"><code>floor</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>hasLift</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n">The team carries equipment up</td></tr>
+<tr class="d0"><td class="f"><code>cleanersCount</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 1</span> <span class="rule">≤ 10</span></td><td class="n">Step 4</td></tr>
+<tr class="d0"><td class="f"><code>durationHours</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 0.5</span> <span class="rule">≤ 24</span></td><td class="n">Step 4: time on site</td></tr>
+<tr class="d0"><td class="f"><code>units</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Step 4 for per-unit services</td></tr>
+<tr class="d1"><td class="f"><code>code</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>label</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>quantity</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>unitPrice</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>startAt</code></td><td class="t">Date</td><td class="r"><span class="pill req">required</span></td><td class="n">Step 5. Stored in UTC, shown in Dhaka time</td></tr>
+<tr class="d0"><td class="f"><code>endAt</code></td><td class="t">Date</td><td class="r"><span class="pill req">required</span></td><td class="n">startAt + duration + add-on minutes</td></tr>
+<tr class="d0"><td class="f"><code>addons</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Step 6. Names and prices copied at booking time</td></tr>
+<tr class="d1"><td class="f"><code>addon</code></td><td class="t"><a class="ref" href="#c-addons">→ addons</a></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>priceType</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>fixed</code> <code>per_hour</code> <code>per_unit</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>unitPrice</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>quantity</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>1</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>total</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>extraMinutes</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>specialRequests</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 1000 chars</span></td><td class="n">Step 6</td></tr>
+<tr class="d0"><td class="f"><code>preferredCleaner</code></td><td class="t"><a class="ref" href="#c-cleaners">→ cleaners</a></td><td class="r"></td><td class="n">&quot;Same cleaner as last time&quot;</td></tr>
+<tr class="d0"><td class="f"><code>cleanerGender</code></td><td class="t">String</td><td class="r"><span class="enum"><code>any</code> <code>female</code> <code>male</code></span> <span class="rule">default <code>'any'</code></span></td><td class="n">Step 6: &quot;female cleaners only&quot;</td></tr>
+<tr class="d0"><td class="f"><code>address</code></td><td class="t"><a href="#shared">Address</a></td><td class="r"><span class="pill req">required</span></td><td class="n">Step 7</td></tr>
+<tr class="d0"><td class="f"><code>accessNotes</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 500 chars</span></td><td class="n">What to tell the guard, parking</td></tr>
+<tr class="d0"><td class="f"><code>promotion</code></td><td class="t"><a class="ref" href="#c-promotions">→ promotions</a></td><td class="r"></td><td class="n">Coupon or automatic offer applied</td></tr>
+<tr class="d0"><td class="f"><code>promoCode</code></td><td class="t">String</td><td class="r"><span class="rule">uppercase</span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>price</code></td><td class="t">Object</td><td class="r"></td><td class="n">Calculated on the server, never taken from the browser</td></tr>
+<tr class="d1"><td class="f"><code>currency</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'BDT'</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>hourlyRate</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>base</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>addonsTotal</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>travelFee</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>discount</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>adjustment</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n">Admin change after the visit; can be negative</td></tr>
+<tr class="d1"><td class="f"><code>adjustmentReason</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>total</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>vatRate</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0.15</code></span> <span class="rule">≥ 0</span> <span class="rule">≤ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>vat</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n">VAT included in total</td></tr>
+<tr class="d0"><td class="f"><code>paymentMethod</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>card</code> <code>bkash</code> <code>nagad</code> <code>cash</code></span></td><td class="n">Step 8</td></tr>
+<tr class="d0"><td class="f"><code>paymentStatus</code></td><td class="t">String</td><td class="r"><span class="enum"><code>unpaid</code> <code>pending</code> <code>paid</code> <code>partially_refunded</code> <code>refunded</code> <code>failed</code></span> <span class="rule">default <code>'unpaid'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>pending</code> <code>confirmed</code> <code>in_progress</code> <code>completed</code> <code>cancelled</code> <code>no_show</code></span> <span class="rule">default <code>'pending'</code></span></td><td class="n">See the status lifecycle</td></tr>
+<tr class="d0"><td class="f"><code>holdExpiresAt</code></td><td class="t">Date</td><td class="r"></td><td class="n">Unpaid online booking: slot released after this</td></tr>
+<tr class="d0"><td class="f"><code>assignedCleaners</code></td><td class="t"><a class="ref" href="#c-cleaners">→ cleaners</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Set by an admin; at most cleanersCount</td></tr>
+<tr class="d0"><td class="f"><code>statusHistory</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Appended on every status change</td></tr>
+<tr class="d1"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>pending</code> <code>confirmed</code> <code>in_progress</code> <code>completed</code> <code>cancelled</code> <code>no_show</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>at</code></td><td class="t">Date</td><td class="r"><span class="rule">default <code>now</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>by</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>note</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 300 chars</span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>cancellation</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>at</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>by</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>reason</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>refund</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>source</code></td><td class="t">String</td><td class="r"><span class="enum"><code>website</code> <code>admin</code> <code>phone</code> <code>whatsapp</code> <code>messenger</code></span> <span class="rule">default <code>'website'</code></span></td><td class="n">Where the booking came from</td></tr>
+<tr class="d0"><td class="f"><code>adminNotes</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 2000 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>completedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>reviewRequestedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ reference: 1 }</code> <span class="pill">unique</span> <span class="idx-note">Look up by booking code</span></li><li><code>{ startAt: 1, status: 1 }</code> <span class="idx-note">Upcoming and completed lists, calendar</span></li><li><code>{ assignedCleaners: 1, startAt: 1 }</code> <span class="idx-note">Cleaner schedule and clash checks</span></li><li><code>{ customer: 1, startAt: -1 }</code> <span class="idx-note">&quot;My bookings&quot;</span></li><li><code>{ status: 1, holdExpiresAt: 1 }</code> <span class="idx-note">Job that releases unpaid holds</span></li><li><code>{ series: 1, startAt: 1 }</code> <span class="idx-note">Visits of a recurring plan</span></li><li><code>{ promotion: 1, customer: 1 }</code> <span class="idx-note">Per-customer promotion limits</span></li><li><code>{ serviceArea: 1, startAt: 1 }</code> <span class="idx-note">Reports by area</span></li></ul>
+</article>
+<article class="coll" id="c-services">
+<header class="coll-head">
+<h3><code>services</code><span class="model">Service.js</span></h3>
+<p class="purpose">The ten cleaning services, their text in English and Bangla, the pricing model and the options shown in the booking flow.</p>
+<p class="meta"><span>44 fields</span><span>2 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-cleaners"><code>cleaners.services</code></a> <a href="#c-addons"><code>addons.services</code></a> <a href="#c-serviceAreas"><code>serviceAreas.services</code></a> <a href="#c-bookings"><code>bookings.service</code></a> <a href="#c-promotions"><code>promotions.services</code></a> <a href="#c-reviews"><code>reviews.service</code></a> <a href="#c-contactMessages"><code>contactMessages.service</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>slug</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="pill uq">unique</span> <span class="rule">url-slug</span> <span class="rule">lowercase</span></td><td class="n">Same in both languages: /services/deep-cleaning, /bn/services/deep-cleaning</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>category</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>home</code> <code>office</code> <code>specialised</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>shortDescription</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 200 chars</span></td><td class="n">Text on service cards</td></tr>
+<tr class="d0"><td class="f"><code>description</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n">Service page body (sanitised rich text)</td></tr>
+<tr class="d0"><td class="f"><code>included</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">&quot;What's included&quot; checklist</td></tr>
+<tr class="d1"><td class="f"><code>text</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>images</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>hero</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>thumbnail</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>gallery</code></td><td class="t">String <span class="dim">list</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>propertyTypes</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="enum"><code>apartment</code> <code>duplex</code> <code>office</code> <code>commercial</code></span></td><td class="n">Choices in booking step 3</td></tr>
+<tr class="d0"><td class="f"><code>frequencies</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="enum"><code>once</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></span> <span class="rule">default <code>['once']</code></span></td><td class="n">One-off, or a plan (daily = part-time maid)</td></tr>
+<tr class="d0 grp"><td class="f"><code>pricing</code></td><td class="t">Object</td><td class="r"></td><td class="n">Inputs of the price formula</td></tr>
+<tr class="d1"><td class="f"><code>model</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>hourly</code> <code>fixed</code> <code>per_unit</code></span></td><td class="n">hourly = rate × hours × cleaners · fixed = price per size · per_unit = price × quantity</td></tr>
+<tr class="d1"><td class="f"><code>hourlyRate</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n">Per cleaner per hour</td></tr>
+<tr class="d1"><td class="f"><code>minHours</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>2</code></span> <span class="rule">≥ 0.5</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>maxHours</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>8</code></span> <span class="rule">≤ 24</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>hourStep</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0.5</code></span> <span class="rule">≥ 0.25</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>minCleaners</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>1</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>maxCleaners</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>4</code></span> <span class="rule">≤ 10</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>fromPrice</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n">&quot;From ৳350&quot; on cards</td></tr>
+<tr class="d1"><td class="f"><code>fromPriceUnit</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n">&quot;/ hour&quot;, &quot;/ seat&quot;, &quot;/ month&quot;</td></tr>
+<tr class="d0"><td class="f"><code>sizeOptions</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Home sizes by bedrooms and sq ft; offices by sq ft</td></tr>
+<tr class="d1"><td class="f"><code>propertyType</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>apartment</code> <code>duplex</code> <code>office</code> <code>commercial</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>code</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n">'3bed', 'upto-1000sqft'</td></tr>
+<tr class="d1"><td class="f"><code>label</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>bedrooms</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>maxSqft</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>recommendedHours</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 0.5</span> <span class="rule">≤ 24</span></td><td class="n">Pre-selects the duration in step 4</td></tr>
+<tr class="d1"><td class="f"><code>recommendedCleaners</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>1</code></span> <span class="rule">≥ 1</span> <span class="rule">≤ 10</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>fixedPrice</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n">Used when pricing.model is 'fixed'</td></tr>
+<tr class="d0"><td class="f"><code>unitOptions</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Priced items: sofa seats, bathrooms, water tanks</td></tr>
+<tr class="d1"><td class="f"><code>code</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>label</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>price</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>minutesPerUnit</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>30</code></span> <span class="rule">≥ 0</span></td><td class="n">Sizes the time slot</td></tr>
+<tr class="d1"><td class="f"><code>maxQuantity</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>10</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>faqs</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Shown on the service page</td></tr>
+<tr class="d1"><td class="f"><code>question</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>answer</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>seo</code></td><td class="t">Object</td><td class="r"></td><td class="n">Meta title and description per language</td></tr>
+<tr class="d1"><td class="f"><code>title</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 70 chars</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>description</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 170 chars</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>ogImage</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>isActive</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n">&quot;Remove&quot; = deactivate; old bookings keep their link</td></tr>
+<tr class="d0"><td class="f"><code>sortOrder</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ slug: 1 }</code> <span class="pill">unique</span> <span class="idx-note">Service page URL</span></li><li><code>{ isActive: 1, sortOrder: 1 }</code> <span class="idx-note">Services menu and grid</span></li></ul>
+</article>
+<article class="coll" id="c-addons">
+<header class="coll-head">
+<h3><code>addons</code><span class="model">Addon.js</span></h3>
+<p class="purpose">Extras picked in booking step 6: ceiling fans, window grills, inside the fridge, kitchen hood, cleaning supplies.</p>
+<p class="meta"><span>11 fields</span><span>2 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-bookings"><code>bookings.addons[].addon</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>code</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="pill uq">unique</span> <span class="rule">lowercase</span></td><td class="n">Stable key, e.g. 'ceiling-fan'</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>description</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 200 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>icon</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>priceType</code></td><td class="t">String</td><td class="r"><span class="enum"><code>fixed</code> <code>per_hour</code> <code>per_unit</code></span> <span class="rule">default <code>'fixed'</code></span></td><td class="n">fixed = once · per_hour = × booked hours · per_unit = × quantity</td></tr>
+<tr class="d0"><td class="f"><code>price</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>extraMinutes</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n">Added to the job length, per unit</td></tr>
+<tr class="d0"><td class="f"><code>maxQuantity</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>1</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>services</code></td><td class="t"><a class="ref" href="#c-services">→ services</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Empty = offered with every service</td></tr>
+<tr class="d0"><td class="f"><code>isActive</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>sortOrder</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ code: 1 }</code> <span class="pill">unique</span> <span class="idx-note">Stable key</span></li><li><code>{ isActive: 1, services: 1 }</code> <span class="idx-note">Add-ons for a service</span></li></ul>
+</article>
+<article class="coll" id="c-serviceAreas">
+<header class="coll-head">
+<h3><code>serviceAreas</code><span class="model">ServiceArea.js</span></h3>
+<p class="purpose">Neighbourhoods served, such as Gulshan 2, Banani and Dhanmondi: map boundary, post codes, travel fee and landing page.</p>
+<p class="meta"><span>15 fields</span><span>4 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-users"><code>users.addresses[].area</code></a> <a href="#c-cleaners"><code>cleaners.serviceAreas</code></a> <a href="#c-bookings"><code>bookings.serviceArea</code></a> <a href="#c-bookings"><code>bookings.address.area</code></a> <a href="#c-promotions"><code>promotions.serviceAreas</code></a> <a href="#c-contactMessages"><code>contactMessages.area</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n">{ en: &quot;Gulshan 2&quot;, bn: &quot;গুলশান ২&quot; }</td></tr>
+<tr class="d0"><td class="f"><code>slug</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="pill uq">unique</span> <span class="rule">lowercase</span></td><td class="n">Area landing page: /areas/gulshan-2</td></tr>
+<tr class="d0"><td class="f"><code>city</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">default <code>'Dhaka'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>zone</code></td><td class="t">String</td><td class="r"></td><td class="n">Operations zone, e.g. North Dhaka</td></tr>
+<tr class="d0"><td class="f"><code>boundary</code></td><td class="t"><a href="#shared">GeoJSON Polygon</a></td><td class="r"></td><td class="n">Drawn on the admin map; a pin inside matches the area</td></tr>
+<tr class="d0"><td class="f"><code>center</code></td><td class="t"><a href="#shared">GeoJSON Point</a></td><td class="r"></td><td class="n">Label position on the map</td></tr>
+<tr class="d0"><td class="f"><code>postCodes</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="rule">4 digits</span></td><td class="n">Optional extra match, e.g. '1212'</td></tr>
+<tr class="d0"><td class="f"><code>travelFee</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n">Added to bookings in this area</td></tr>
+<tr class="d0"><td class="f"><code>minimumOrder</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>services</code></td><td class="t"><a class="ref" href="#c-services">→ services</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Empty = every service</td></tr>
+<tr class="d0"><td class="f"><code>intro</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n">Landing-page text (local SEO)</td></tr>
+<tr class="d0 grp"><td class="f"><code>seo</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>title</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 70 chars</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>description</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 170 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>isActive</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>sortOrder</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ slug: 1 }</code> <span class="pill">unique</span> <span class="idx-note">Area landing page</span></li><li><code>{ boundary: '2dsphere' }</code> <span class="pill">geo</span> <span class="idx-note">Map pin → area (step 1)</span></li><li><code>{ city: 1, isActive: 1, sortOrder: 1 }</code> <span class="idx-note">Area list in step 1</span></li><li><code>{ postCodes: 1 }</code> <span class="idx-note">Post code → area</span></li></ul>
+</article>
+<article class="coll" id="c-users">
+<header class="coll-head">
+<h3><code>users</code><span class="model">User.js</span></h3>
+<p class="purpose">Customers (guests included), admins and optional cleaner logins. The mobile number is the identity; email is optional.</p>
+<p class="meta"><span>23 fields</span><span>3 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-cleaners"><code>cleaners.user</code></a> <a href="#c-bookings"><code>bookings.customer</code></a> <a href="#c-bookings"><code>bookings.statusHistory[].by</code></a> <a href="#c-bookings"><code>bookings.cancellation.by</code></a> <a href="#c-payments"><code>payments.customer</code></a> <a href="#c-payments"><code>payments.refunds[].by</code></a> <a href="#c-reviews"><code>reviews.customer</code></a> <a href="#c-reviews"><code>reviews.reply.by</code></a> <a href="#c-contactMessages"><code>contactMessages.assignedTo</code></a> <a href="#c-notifications"><code>notifications.user</code></a> <a href="#c-settings"><code>settings.updatedBy</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>role</code></td><td class="t">String</td><td class="r"><span class="enum"><code>customer</code> <code>admin</code> <code>cleaner</code></span> <span class="rule">default <code>'customer'</code></span></td><td class="n">customer · admin · cleaner (app login)</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 100 chars</span></td><td class="n">Full name as the person writes it</td></tr>
+<tr class="d0"><td class="f"><code>phone</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="pill uq">unique</span> <span class="rule">+8801XXXXXXXXX</span></td><td class="n">Login and SMS: +8801XXXXXXXXX</td></tr>
+<tr class="d0"><td class="f"><code>phoneVerifiedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n">Set when an SMS code is confirmed</td></tr>
+<tr class="d0"><td class="f"><code>email</code></td><td class="t">String</td><td class="r"><span class="rule">email</span> <span class="rule">lowercase</span></td><td class="n">Optional; many customers use phone only</td></tr>
+<tr class="d0"><td class="f"><code>isGuest</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>false</code></span></td><td class="n">Created by guest checkout; false once they log in</td></tr>
+<tr class="d0"><td class="f"><code>passwordHash</code></td><td class="t">String</td><td class="r"><span class="pill">hidden</span></td><td class="n">Staff only; never returned by queries</td></tr>
+<tr class="d0 grp"><td class="f"><code>otp</code></td><td class="t">Object</td><td class="r"></td><td class="n">Hashed 6-digit SMS code, expiry and attempts</td></tr>
+<tr class="d1"><td class="f"><code>codeHash</code></td><td class="t">String</td><td class="r"><span class="pill">hidden</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>expiresAt</code></td><td class="t">Date</td><td class="r"><span class="pill">hidden</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>attempts</code></td><td class="t">Number</td><td class="r"><span class="pill">hidden</span> <span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>stripeCustomerId</code></td><td class="t">String</td><td class="r"></td><td class="n">cus_…, reuses a saved card</td></tr>
+<tr class="d0"><td class="f"><code>bin</code></td><td class="t">String</td><td class="r"><span class="rule">9–13 digits</span></td><td class="n">VAT BIN of business customers, for invoices</td></tr>
+<tr class="d0"><td class="f"><code>preferredLanguage</code></td><td class="t">String</td><td class="r"><span class="enum"><code>en</code> <code>bn</code></span> <span class="rule">default <code>'en'</code></span></td><td class="n">Language for SMS, email and the site</td></tr>
+<tr class="d0"><td class="f"><code>addresses</code></td><td class="t"><a href="#shared">Address[ ]</a></td><td class="r"></td><td class="n">Saved address book</td></tr>
+<tr class="d0"><td class="f"><code>marketingConsentAt</code></td><td class="t">Date</td><td class="r"></td><td class="n">Opted in to offers; empty = no marketing</td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>active</code> <code>blocked</code></span> <span class="rule">default <code>'active'</code></span></td><td class="n">Blocked users cannot log in or book</td></tr>
+<tr class="d0"><td class="f"><code>lastLoginAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>adminNotes</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 2000 chars</span></td><td class="n">Internal, never shown to the customer</td></tr>
+<tr class="d0 grp"><td class="f"><code>stats</code></td><td class="t">Object</td><td class="r"></td><td class="n">Kept in sync for the admin customer list</td></tr>
+<tr class="d1"><td class="f"><code>bookings</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>totalSpent</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>lastBookingAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>passwordReset</code></td><td class="t">Object</td><td class="r"></td><td class="n">Hashed reset token and its expiry</td></tr>
+<tr class="d1"><td class="f"><code>tokenHash</code></td><td class="t">String</td><td class="r"><span class="pill">hidden</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>expiresAt</code></td><td class="t">Date</td><td class="r"><span class="pill">hidden</span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ phone: 1 }</code> <span class="pill">unique</span> <span class="idx-note">Login by mobile number; one account per number</span></li><li><code>{ email: 1 }</code> <span class="pill">unique</span> <span class="pill">partial</span> <span class="idx-note">Optional email, unique when given</span></li><li><code>{ role: 1, createdAt: -1 }</code> <span class="idx-note">Admin customer list</span></li></ul>
+</article>
+<article class="coll" id="c-cleaners">
+<header class="coll-head">
+<h3><code>cleaners</code><span class="model">Cleaner.js</span></h3>
+<p class="purpose">Staff profiles: gender, services they are trained for, areas, weekly hours, time off and NID / police checks.</p>
+<p class="meta"><span>29 fields</span><span>3 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-bookings"><code>bookings.preferredCleaner</code></a> <a href="#c-bookings"><code>bookings.assignedCleaners</code></a> <a href="#c-payments"><code>payments.cashCollection.collectedBy</code></a> <a href="#c-reviews"><code>reviews.cleaners</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>user</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n">Optional login for a cleaner app</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 100 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>phone</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">+8801XXXXXXXXX</span></td><td class="n">Bangladeshi mobile number</td></tr>
+<tr class="d0"><td class="f"><code>gender</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>female</code> <code>male</code></span></td><td class="n">Matches &quot;female cleaners only&quot; requests</td></tr>
+<tr class="d0"><td class="f"><code>photoUrl</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>languages</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="rule">default <code>['bn']</code></span></td><td class="n">Languages spoken (bn, en)</td></tr>
+<tr class="d0"><td class="f"><code>services</code></td><td class="t"><a class="ref" href="#c-services">→ services</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Services they are trained for</td></tr>
+<tr class="d0"><td class="f"><code>serviceAreas</code></td><td class="t"><a class="ref" href="#c-serviceAreas">→ serviceAreas</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Areas they work in</td></tr>
+<tr class="d0"><td class="f"><code>weeklyAvailability</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Working windows; several per day allowed</td></tr>
+<tr class="d1"><td class="f"><code>day</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 0</span> <span class="rule">≤ 6</span></td><td class="n">0 = Sunday … 5 = Friday, 6 = Saturday</td></tr>
+<tr class="d1"><td class="f"><code>start</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">HH:MM</span></td><td class="n">Dhaka time</td></tr>
+<tr class="d1"><td class="f"><code>end</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>timeOff</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">Leave and Eid holidays; <code>to</code> is exclusive</td></tr>
+<tr class="d1"><td class="f"><code>from</code></td><td class="t">Date</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>to</code></td><td class="t">Date</td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>reason</code></td><td class="t">String</td><td class="r"><span class="enum"><code>leave</code> <code>eid</code> <code>sick</code> <code>other</code></span> <span class="rule">default <code>'leave'</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>note</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 200 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>maxHoursPerDay</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>8</code></span> <span class="rule">≥ 1</span> <span class="rule">≤ 12</span></td><td class="n">Caps daily assignments</td></tr>
+<tr class="d0"><td class="f"><code>employmentType</code></td><td class="t">String</td><td class="r"><span class="enum"><code>employee</code> <code>contract</code></span> <span class="rule">default <code>'employee'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>hourlyCost</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span></td><td class="n">What the company pays; for margin reports</td></tr>
+<tr class="d0 grp"><td class="f"><code>verification</code></td><td class="t">Object</td><td class="r"></td><td class="n">Trust checks shown to customers</td></tr>
+<tr class="d1"><td class="f"><code>nidLast4</code></td><td class="t">String</td><td class="r"><span class="rule">4 digits</span></td><td class="n">Only the last 4 NID digits are kept</td></tr>
+<tr class="d1"><td class="f"><code>nidVerifiedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>policeClearanceAt</code></td><td class="t">Date</td><td class="r"></td><td class="n">Police verification certificate checked</td></tr>
+<tr class="d1"><td class="f"><code>trainingCompletedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>rating</code></td><td class="t">Object</td><td class="r"></td><td class="n">Average of approved reviews</td></tr>
+<tr class="d1"><td class="f"><code>average</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span> <span class="rule">≤ 5</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>count</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>active</code> <code>on_leave</code> <code>inactive</code></span> <span class="rule">default <code>'active'</code></span></td><td class="n">Only active cleaners get new jobs</td></tr>
+<tr class="d0"><td class="f"><code>joinedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>adminNotes</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 2000 chars</span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ status: 1, services: 1 }</code> <span class="idx-note">Cleaners trained for a service</span></li><li><code>{ serviceAreas: 1 }</code> <span class="idx-note">Cleaners working in an area</span></li><li><code>{ user: 1 }</code> <span class="pill">unique</span> <span class="pill">partial</span> <span class="idx-note">One profile per login</span></li></ul>
+</article>
+<article class="coll" id="c-payments">
+<header class="coll-head">
+<h3><code>payments</code><span class="model">Payment.js</span></h3>
+<p class="purpose">Every payment attempt (Stripe card, bKash, Nagad, or cash after the job), refunds, and cash still held by cleaners.</p>
+<p class="meta"><span>23 fields</span><span>4 indexes</span><span>createdAt · updatedAt</span></p>
+
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>booking</code></td><td class="t"><a class="ref" href="#c-bookings">→ bookings</a></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>customer</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>amount</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span></td><td class="n">Whole Taka; Stripe receives it × 100 (poisha)</td></tr>
+<tr class="d0"><td class="f"><code>currency</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'BDT'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>method</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>card</code> <code>bkash</code> <code>nagad</code> <code>cash</code> <code>bank_transfer</code></span></td><td class="n">How the money actually arrived</td></tr>
+<tr class="d0"><td class="f"><code>provider</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>stripe</code> <code>bkash</code> <code>nagad</code> <code>manual</code></span></td><td class="n">stripe (cards, Apple Pay, Google Pay) · bkash · nagad · manual (cash, transfer)</td></tr>
+<tr class="d0"><td class="f"><code>livemode</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>false</code></span></td><td class="n">false = Stripe or wallet sandbox (test money)</td></tr>
+<tr class="d0"><td class="f"><code>gatewayRef</code></td><td class="t">String</td><td class="r"></td><td class="n">Stripe pi_…, bKash paymentID, Nagad paymentRefId</td></tr>
+<tr class="d0"><td class="f"><code>gatewayTrxId</code></td><td class="t">String</td><td class="r"></td><td class="n">What the customer sees, e.g. bKash TrxID</td></tr>
+<tr class="d0"><td class="f"><code>payerAccount</code></td><td class="t">String</td><td class="r"></td><td class="n">&quot;Visa •••• 4242&quot; or &quot;017•••••678&quot;</td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>initiated</code> <code>pending</code> <code>succeeded</code> <code>failed</code> <code>cancelled</code> <code>expired</code> <code>refunded</code> <code>partially_refunded</code></span> <span class="rule">default <code>'initiated'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>paidAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>failureReason</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>refunds</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>amount</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="pill req">required</span> <span class="rule">whole Taka</span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>reason</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>gatewayRefundId</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>at</code></td><td class="t">Date</td><td class="r"><span class="rule">default <code>now</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>by</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>cashCollection</code></td><td class="t">Object</td><td class="r"></td><td class="n">Cash paid to the team after the job</td></tr>
+<tr class="d1"><td class="f"><code>collectedBy</code></td><td class="t"><a class="ref" href="#c-cleaners">→ cleaners</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>collectedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>depositedAt</code></td><td class="t">Date</td><td class="r"></td><td class="n">Empty = the cash is still with the cleaner</td></tr>
+<tr class="d0"><td class="f"><code>gatewayEvents</code></td><td class="t">String <span class="dim">list</span></td><td class="r"></td><td class="n">Webhook and callback ids already handled</td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ booking: 1, createdAt: -1 }</code> <span class="idx-note">Payments of a booking</span></li><li><code>{ status: 1, paidAt: -1 }</code> <span class="idx-note">Sales reports</span></li><li><code>{ provider: 1, gatewayRef: 1 }</code> <span class="pill">unique</span> <span class="pill">partial</span> <span class="idx-note">A repeated webhook finds the same payment</span></li><li><code>{ cashCollection.collectedBy: 1, cashCollection.depositedAt: 1 }</code> <span class="idx-note">Cash each cleaner still has to hand in</span></li></ul>
+</article>
+<article class="coll" id="c-promotions">
+<header class="coll-head">
+<h3><code>promotions</code><span class="model">Promotion.js</span></h3>
+<p class="purpose">Coupons and automatic offers, with their limits and conditions.</p>
+<p class="meta"><span>20 fields</span><span>2 indexes</span><span>createdAt · updatedAt</span></p>
+<p class="refs"><span class="lbl">Referenced by</span> <a href="#c-bookings"><code>bookings.promotion</code></a></p>
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>kind</code></td><td class="t">String</td><td class="r"><span class="enum"><code>coupon</code> <code>automatic</code></span> <span class="rule">default <code>'coupon'</code></span></td><td class="n">coupon = needs a code · automatic = applies itself</td></tr>
+<tr class="d0"><td class="f"><code>code</code></td><td class="t">String</td><td class="r"><span class="rule">A–Z 0–9, 3–20</span> <span class="rule">uppercase</span></td><td class="n">Required for coupons; stored uppercase</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="pill req">required</span></td><td class="n">Shown on banners and in the price summary</td></tr>
+<tr class="d0"><td class="f"><code>description</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"><span class="rule">≤ 300 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>percentOff</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 1</span> <span class="rule">≤ 100</span></td><td class="n">Set this or amountOff, not both</td></tr>
+<tr class="d0"><td class="f"><code>amountOff</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>maxDiscount</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">≥ 1</span></td><td class="n">Cap for percentage discounts</td></tr>
+<tr class="d0"><td class="f"><code>minOrder</code></td><td class="t">Number <span class="dim">৳</span></td><td class="r"><span class="rule">whole Taka</span> <span class="rule">default <code>0</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>startsAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>endsAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>usageLimit</code></td><td class="t">Number</td><td class="r"><span class="rule">≥ 1</span></td><td class="n">Total uses; empty = unlimited</td></tr>
+<tr class="d0"><td class="f"><code>perCustomerLimit</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>1</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>usedCount</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>services</code></td><td class="t"><a class="ref" href="#c-services">→ services</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Empty = all services</td></tr>
+<tr class="d0"><td class="f"><code>serviceAreas</code></td><td class="t"><a class="ref" href="#c-serviceAreas">→ serviceAreas</a> <span class="dim">list</span></td><td class="r"></td><td class="n">Empty = all areas</td></tr>
+<tr class="d0"><td class="f"><code>frequencies</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="enum"><code>once</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></span></td><td class="n">e.g. weekly plans only</td></tr>
+<tr class="d0"><td class="f"><code>firstBookingOnly</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>false</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>showOnWebsite</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>false</code></span></td><td class="n">Banner on the home and service pages</td></tr>
+<tr class="d0"><td class="f"><code>bannerImage</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>isActive</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ code: 1 }</code> <span class="pill">unique</span> <span class="pill">partial</span> <span class="idx-note">Coupon lookup at checkout</span></li><li><code>{ isActive: 1, kind: 1, endsAt: 1 }</code> <span class="idx-note">Offers running now</span></li></ul>
+</article>
+<article class="coll" id="c-reviews">
+<header class="coll-head">
+<h3><code>reviews</code><span class="model">Review.js</span></h3>
+<p class="purpose">Ratings left after a completed booking. Featured ones become home-page testimonials.</p>
+<p class="meta"><span>13 fields</span><span>4 indexes</span><span>createdAt · updatedAt</span></p>
+
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>booking</code></td><td class="t"><a class="ref" href="#c-bookings">→ bookings</a></td><td class="r"><span class="pill req">required</span></td><td class="n">One review per booking</td></tr>
+<tr class="d0"><td class="f"><code>customer</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>service</code></td><td class="t"><a class="ref" href="#c-services">→ services</a></td><td class="r"><span class="pill req">required</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>cleaners</code></td><td class="t"><a class="ref" href="#c-cleaners">→ cleaners</a> <span class="dim">list</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>authorName</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 60 chars</span></td><td class="n">Public name, e.g. &quot;Nusrat J.&quot;</td></tr>
+<tr class="d0"><td class="f"><code>rating</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 1</span> <span class="rule">≤ 5</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>comment</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 2000 chars</span></td><td class="n">In English or Bangla</td></tr>
+<tr class="d0"><td class="f"><code>language</code></td><td class="t">String</td><td class="r"><span class="enum"><code>en</code> <code>bn</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>pending</code> <code>approved</code> <code>rejected</code></span> <span class="rule">default <code>'pending'</code></span></td><td class="n">Moderated in the admin panel</td></tr>
+<tr class="d0"><td class="f"><code>isFeatured</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>false</code></span></td><td class="n">Testimonial on the home page</td></tr>
+<tr class="d0 grp"><td class="f"><code>reply</code></td><td class="t">Object</td><td class="r"></td><td class="n">Public reply from the company</td></tr>
+<tr class="d1"><td class="f"><code>text</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 1000 chars</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>at</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>by</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ booking: 1 }</code> <span class="pill">unique</span> <span class="idx-note">One review per booking</span></li><li><code>{ status: 1, isFeatured: -1, createdAt: -1 }</code> <span class="idx-note">Testimonials</span></li><li><code>{ service: 1, status: 1, createdAt: -1 }</code> <span class="idx-note">Reviews on a service page</span></li><li><code>{ cleaners: 1, status: 1 }</code> <span class="idx-note">Cleaner ratings</span></li></ul>
+</article>
+<article class="coll" id="c-contactMessages">
+<header class="coll-head">
+<h3><code>contactMessages</code><span class="model">ContactMessage.js</span></h3>
+<p class="purpose">Contact-form messages and quote requests, handled in the admin inbox.</p>
+<p class="meta"><span>16 fields</span><span>1 indexes</span><span>createdAt · updatedAt</span></p>
+
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>kind</code></td><td class="t">String</td><td class="r"><span class="enum"><code>contact</code> <code>quote</code></span> <span class="rule">default <code>'contact'</code></span></td><td class="n">quote = large offices, building handovers</td></tr>
+<tr class="d0"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 100 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>phone</code></td><td class="t">String</td><td class="r"><span class="rule">+8801XXXXXXXXX</span></td><td class="n">A phone or an email is required</td></tr>
+<tr class="d0"><td class="f"><code>email</code></td><td class="t">String</td><td class="r"><span class="rule">email</span> <span class="rule">lowercase</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>service</code></td><td class="t"><a class="ref" href="#c-services">→ services</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>area</code></td><td class="t"><a class="ref" href="#c-serviceAreas">→ serviceAreas</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>message</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">≤ 5000 chars</span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>preferredContact</code></td><td class="t">String</td><td class="r"><span class="enum"><code>phone</code> <code>whatsapp</code> <code>messenger</code> <code>email</code></span> <span class="rule">default <code>'phone'</code></span></td><td class="n">phone · whatsapp · messenger · email</td></tr>
+<tr class="d0"><td class="f"><code>language</code></td><td class="t">String</td><td class="r"><span class="enum"><code>en</code> <code>bn</code></span> <span class="rule">default <code>'en'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>consentAt</code></td><td class="t">Date</td><td class="r"><span class="pill req">required</span></td><td class="n">Privacy policy accepted</td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>new</code> <code>in_progress</code> <code>closed</code> <code>spam</code></span> <span class="rule">default <code>'new'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>assignedTo</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n">Admin handling it</td></tr>
+<tr class="d0"><td class="f"><code>adminNotes</code></td><td class="t">String</td><td class="r"><span class="rule">≤ 2000 chars</span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>meta</code></td><td class="t">Object</td><td class="r"></td><td class="n">Page, IP and browser, for spam checks</td></tr>
+<tr class="d1"><td class="f"><code>page</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>ip</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>userAgent</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ status: 1, createdAt: -1 }</code> <span class="idx-note">Admin inbox</span></li></ul>
+</article>
+<article class="coll" id="c-notifications">
+<header class="coll-head">
+<h3><code>notifications</code><span class="model">Notification.js</span></h3>
+<p class="purpose">Log of SMS codes, confirmations, reminders and emails. Deleted automatically after a year.</p>
+<p class="meta"><span>11 fields</span><span>3 indexes</span><span>createdAt · updatedAt</span></p>
+
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>channel</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>sms</code> <code>email</code> <code>whatsapp</code></span></td><td class="n">SMS first; email when given</td></tr>
+<tr class="d0"><td class="f"><code>template</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="enum"><code>login_code</code> <code>booking_received</code> <code>booking_confirmed</code> <code>payment_receipt</code> <code>payment_failed</code> <code>booking_reminder</code> <code>booking_rescheduled</code> <code>booking_cancelled</code> <code>cleaner_assigned</code> <code>review_request</code> <code>contact_auto_reply</code> <code>password_reset</code></span></td><td class="n">Which message was sent</td></tr>
+<tr class="d0"><td class="f"><code>to</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span></td><td class="n">Phone number or email address</td></tr>
+<tr class="d0"><td class="f"><code>language</code></td><td class="t">String</td><td class="r"><span class="enum"><code>en</code> <code>bn</code></span> <span class="rule">default <code>'en'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>booking</code></td><td class="t"><a class="ref" href="#c-bookings">→ bookings</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>user</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>status</code></td><td class="t">String</td><td class="r"><span class="enum"><code>queued</code> <code>sent</code> <code>failed</code></span> <span class="rule">default <code>'queued'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>attempts</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0</code></span> <span class="rule">≥ 0</span></td><td class="n">Retries after a failure</td></tr>
+<tr class="d0"><td class="f"><code>providerMessageId</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>error</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>sentAt</code></td><td class="t">Date</td><td class="r"></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"><li><code>{ booking: 1, template: 1 }</code> <span class="idx-note">Was this message already sent?</span></li><li><code>{ status: 1, createdAt: 1 }</code> <span class="idx-note">Retry queue</span></li><li><code>{ createdAt: 1 }</code> <span class="pill">TTL 365 days</span> <span class="idx-note">Deletes logs after a year</span></li></ul>
+</article>
+<article class="coll" id="c-settings">
+<header class="coll-head">
+<h3><code>settings</code><span class="model">Setting.js</span></h3>
+<p class="purpose">One document of site-wide settings: business details, booking rules for Dhaka, payment methods and integrations.</p>
+<p class="meta"><span>58 fields</span><span>0 indexes</span><span>createdAt · updatedAt</span></p>
+
+</header>
+<div class="scroll"><table class="fields">
+<thead><tr><th>Field</th><th>Type</th><th>Rules</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="d0"><td class="f"><code>_id</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'site'</code></span></td><td class="n">Always 'site': there is one document</td></tr>
+<tr class="d0 grp"><td class="f"><code>business</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>name</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>legalName</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>tradeLicence</code></td><td class="t">String</td><td class="r"></td><td class="n">Trade licence number</td></tr>
+<tr class="d1"><td class="f"><code>bin</code></td><td class="t">String</td><td class="r"><span class="rule">9–13 digits</span></td><td class="n">VAT business identification number</td></tr>
+<tr class="d1"><td class="f"><code>email</code></td><td class="t">String</td><td class="r"><span class="rule">email</span> <span class="rule">lowercase</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>hotline</code></td><td class="t">String</td><td class="r"></td><td class="n">Shown in the header, e.g. a 16XXX short code</td></tr>
+<tr class="d1"><td class="f"><code>whatsapp</code></td><td class="t">String</td><td class="r"><span class="rule">+8801XXXXXXXXX</span></td><td class="n">Number behind the WhatsApp button</td></tr>
+<tr class="d1"><td class="f"><code>messengerUrl</code></td><td class="t">String</td><td class="r"></td><td class="n">https://m.me/&lt;page&gt; for the Messenger button</td></tr>
+<tr class="d1"><td class="f"><code>facebookPageUrl</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>address</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>openingHours</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>day</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 0</span> <span class="rule">≤ 6</span></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>open</code></td><td class="t">String</td><td class="r"><span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>close</code></td><td class="t">String</td><td class="r"><span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d1 grp"><td class="f"><code>socials</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>facebook</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>instagram</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>youtube</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>linkedin</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>languages</code></td><td class="t">String <span class="dim">list</span></td><td class="r"><span class="rule">default <code>['en', 'bn']</code></span></td><td class="n">Enabled languages, in menu order</td></tr>
+<tr class="d0"><td class="f"><code>defaultLanguage</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'en'</code></span></td><td class="n">English; Bangla is the second language</td></tr>
+<tr class="d0"><td class="f"><code>currency</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'BDT'</code></span></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>timezone</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'Asia/Dhaka'</code></span></td><td class="n">Asia/Dhaka (UTC+6, no daylight saving)</td></tr>
+<tr class="d0"><td class="f"><code>vatRate</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>0.15</code></span> <span class="rule">≥ 0</span> <span class="rule">≤ 1</span></td><td class="n">Standard VAT; confirm the rate for the service</td></tr>
+<tr class="d0"><td class="f"><code>pricesIncludeVat</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>booking</code></td><td class="t">Object</td><td class="r"></td><td class="n">Rules used by the time-slot picker</td></tr>
+<tr class="d1"><td class="f"><code>slotMinutes</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>30</code></span> <span class="rule">≥ 15</span></td><td class="n">Time-slot grid</td></tr>
+<tr class="d1"><td class="f"><code>minLeadHours</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>12</code></span> <span class="rule">≥ 0</span></td><td class="n">Earliest start, counted from now</td></tr>
+<tr class="d1"><td class="f"><code>maxAdvanceDays</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>30</code></span> <span class="rule">≥ 1</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>bufferMinutes</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>60</code></span> <span class="rule">≥ 0</span></td><td class="n">Travel between two jobs in Dhaka traffic</td></tr>
+<tr class="d1"><td class="f"><code>dayStart</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'08:00'</code></span> <span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>dayEnd</code></td><td class="t">String</td><td class="r"><span class="rule">default <code>'20:00'</code></span> <span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>workingDays</code></td><td class="t">Number <span class="dim">list</span></td><td class="r"><span class="rule">default <code>[0, 1, 2, 3, 4, 5, 6]</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>breaks</code></td><td class="t">Object <span class="dim">list</span></td><td class="r"></td><td class="n">No jobs during these, e.g. Friday Jumu'ah</td></tr>
+<tr class="d2"><td class="f"><code>day</code></td><td class="t">Number</td><td class="r"><span class="pill req">required</span> <span class="rule">≥ 0</span> <span class="rule">≤ 6</span></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>start</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>end</code></td><td class="t">String</td><td class="r"><span class="pill req">required</span> <span class="rule">HH:MM</span></td><td class="n"></td></tr>
+<tr class="d2"><td class="f"><code>label</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>blockedDates</code></td><td class="t">Date <span class="dim">list</span></td><td class="r"></td><td class="n">Eid and other public holidays, set each year</td></tr>
+<tr class="d1"><td class="f"><code>freeCancellationHours</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>12</code></span> <span class="rule">≥ 0</span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>holdMinutes</code></td><td class="t">Number</td><td class="r"><span class="rule">default <code>15</code></span> <span class="rule">≥ 5</span></td><td class="n">Slot held while paying online</td></tr>
+<tr class="d0 grp"><td class="f"><code>payments</code></td><td class="t">Object</td><td class="r"></td><td class="n">Payment methods offered at checkout</td></tr>
+<tr class="d1"><td class="f"><code>mode</code></td><td class="t">String</td><td class="r"><span class="enum"><code>test</code> <code>live</code></span> <span class="rule">default <code>'test'</code></span></td><td class="n">test = Stripe sandbox and wallet sandboxes</td></tr>
+<tr class="d1"><td class="f"><code>card</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>bkash</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>nagad</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>cash</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>cashNeedsVerifiedPhone</code></td><td class="t">Boolean</td><td class="r"><span class="rule">default <code>true</code></span></td><td class="n">SMS code before a cash booking is accepted</td></tr>
+<tr class="d0 grp"><td class="f"><code>integrations</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>googleAnalyticsId</code></td><td class="t">String</td><td class="r"><span class="rule">G-XXXX</span></td><td class="n">GA4 measurement id</td></tr>
+<tr class="d1"><td class="f"><code>metaPixelId</code></td><td class="t">String</td><td class="r"><span class="rule">digits</span></td><td class="n">Facebook / Meta Pixel for ads</td></tr>
+<tr class="d1"><td class="f"><code>googlePlaceId</code></td><td class="t">String</td><td class="r"></td><td class="n">Google rating, read live from the Places API</td></tr>
+<tr class="d1"><td class="f"><code>facebookPageId</code></td><td class="t">String</td><td class="r"></td><td class="n">Facebook rating, read live from the Graph API</td></tr>
+<tr class="d1"><td class="f"><code>mapsProvider</code></td><td class="t">String</td><td class="r"><span class="enum"><code>google</code> <code>barikoi</code></span> <span class="rule">default <code>'google'</code></span></td><td class="n">Google Maps or Barikoi (Bangladeshi maps)</td></tr>
+<tr class="d0 grp"><td class="f"><code>homepage</code></td><td class="t">Object</td><td class="r"></td><td class="n">Hero text per language</td></tr>
+<tr class="d1"><td class="f"><code>heroTitle</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>heroSubtitle</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>heroImage</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0 grp"><td class="f"><code>seo</code></td><td class="t">Object</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>defaultTitle</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>defaultDescription</code></td><td class="t">Text <span class="dim">{en, bn}</span></td><td class="r"></td><td class="n"></td></tr>
+<tr class="d1"><td class="f"><code>ogImage</code></td><td class="t">String</td><td class="r"></td><td class="n"></td></tr>
+<tr class="d0"><td class="f"><code>updatedBy</code></td><td class="t"><a class="ref" href="#c-users">→ users</a></td><td class="r"></td><td class="n"></td></tr>
+</tbody></table></div>
+<ul class="idx"></ul>
+</article>
+
+  <div class="shared" id="shared">
+    <div class="card">
+      <h3>Address</h3>
+      <p><code>house</code>*, <code>road</code>, <code>block</code> ("Sector 7"), <code>flat</code> ("Flat 7B, 7th floor"), <code>area</code> → serviceAreas, <code>city</code> ('Dhaka'), <code>postCode</code> (optional), <code>landmark</code> ("Near Gulshan 2 circle"), <code>location</code>. Used in <code>users.addresses</code> and <code>bookings.address</code>.</p>
+    </div>
+    <div class="card">
+      <h3>GeoJSON Point and Polygon</h3>
+      <p>Point: <code>{ type: 'Point', coordinates: [lng, lat] }</code>, the map pin from Google Maps or Barikoi (maps give latitude first, MongoDB wants longitude first). Polygon: an area boundary drawn on the admin map; a pin inside it matches the area.</p>
+    </div>
+    <div class="card">
+      <h3>Text {en, bn}</h3>
+      <p>A map from language code to text, e.g. <code>{ en: 'Deep cleaning', bn: '<span class="bn">ডিপ ক্লিনিং</span>' }</code>. English is required and is the default; missing Bangla falls back to English. A new language needs no migration.</p>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>From booking step to stored data</h2>
+  <p>The booking wizard has eight steps (see the wireframes). Each one reads a few collections and fills part of a single <code>bookings</code> document. Nothing is written until step 8. The price summary next to the steps recalculates after every change.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="plain flow">
+    <thead><tr><th>Step</th><th>The customer…</th><th>Reads</th><th>Fills on the booking</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Location</b></td><td>picks an area (e.g. Gulshan 2) or drops a pin on the map</td><td><code>serviceAreas.search()</code>, <code>serviceAreas.findByPoint()</code></td><td><code>serviceArea</code>, <code>address.location</code></td></tr>
+      <tr><td><b>2 · Service</b></td><td>picks a service and how often (daily for a part-time maid)</td><td><code>services</code> offered in that area</td><td><code>service</code>, <code>serviceName</code>, <code>pricingModel</code>, <code>frequency</code></td></tr>
+      <tr><td><b>3 · Property</b></td><td>chooses flat or duplex, bedrooms, sq ft, floor and lift</td><td><code>services.propertyTypes</code>, <code>services.sizeOptions</code></td><td><code>property.*</code></td></tr>
+      <tr><td><b>4 · Team &amp; duration</b></td><td>sets cleaners and hours, pre-filled from the size</td><td><code>services.pricing</code> limits, <code>sizeOptions.recommendedHours</code></td><td><code>cleanersCount</code>, <code>durationHours</code> or <code>units</code></td></tr>
+      <tr><td><b>5 · Date &amp; time</b></td><td>picks a free slot</td><td><code>cleaners</code> (skills, areas, hours, leave), clashing <code>bookings</code>, <code>settings.booking</code></td><td><code>startAt</code>, <code>endAt</code></td></tr>
+      <tr><td><b>6 · Extras</b></td><td>adds fans, grills, supplies; asks for female cleaners; writes notes</td><td><code>addons</code> for that service</td><td><code>addons[]</code> (copied), <code>cleanerGender</code>, <code>specialRequests</code>, <code>preferredCleaner</code></td></tr>
+      <tr><td><b>7 · Your details</b></td><td>enters name and mobile (confirmed by SMS code), house, road, flat, landmark</td><td><code>users</code> by phone, saved <code>addresses</code></td><td><code>customer</code>, <code>contact</code>, <code>address</code>, <code>accessNotes</code></td></tr>
+      <tr><td><b>8 · Review &amp; pay</b></td><td>applies a code, chooses card, bKash, Nagad or cash, confirms</td><td><code>promotions</code>, <code>settings.payments</code></td><td><code>promotion</code>, <code>price</code>, <code>paymentMethod</code>, <code>status</code>, <code>holdExpiresAt</code>. Creates a <code>payments</code> and a <code>notifications</code> document.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="price">
+  <h2>How the price is calculated</h2>
+  <p>The browser shows a live estimate, but the API recalculates the price from the database when the booking is submitted, so a price edited in the browser is never saved. Prices include VAT, so VAT is reported as part of the total rather than added on top.</p>
+  <div class="grid2">
+<pre class="formula"><code><span class="k">base</span>      <span class="c">hourly  </span>  hourlyRate × hours × cleaners
+          <span class="c">fixed   </span>  sizeOption.fixedPrice
+          <span class="c">per_unit</span>  Σ unit price × quantity
+<span class="k">addons</span>    <span class="c">fixed   </span>  price
+          <span class="c">per_hour</span>  price × hours
+          <span class="c">per_unit</span>  price × quantity
+<span class="k">subtotal</span>  base + addons + area.travelFee
+<span class="k">discount</span>  promotion.discountFor(subtotal)
+<span class="k">total</span>     subtotal − discount        <span class="c">whole Taka</span>
+<span class="k">VAT</span>       total − total ÷ (1 + 0.15)
+<span class="k">Stripe</span>    total × 100                <span class="c">poisha</span></code></pre>
+    <div>
+      <table class="plain receipt">
+        <caption>Worked example: weekly home cleaning, 3-bed flat in Gulshan 2</caption>
+        <tbody>
+          <tr><td>2 cleaners × 3 h × ৳350</td><td>৳2,100</td></tr>
+          <tr><td>Ceiling fans, 3 × ৳100 (+30 min)</td><td>৳300</td></tr>
+          <tr><td>Cleaning supplies</td><td>৳200</td></tr>
+          <tr><td>Travel fee, Gulshan 2</td><td>৳0</td></tr>
+          <tr class="sub"><td>Subtotal</td><td>৳2,600</td></tr>
+          <tr><td>WELCOME10 (10%)</td><td>−৳260</td></tr>
+          <tr class="total"><td>Total</td><td>৳2,340</td></tr>
+          <tr><td>of which VAT (15%)</td><td>৳305</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:12px">Stored as whole Taka: <code>base 2100</code>, <code>addonsTotal 500</code>, <code>discount 260</code>, <code>total 2340</code>, <code>vat 305</code>. Stripe is sent <code>234000</code> poisha. The job runs 10:00 AM–1:30 PM (3 h plus 30 min for the fans). Sample prices; this exact booking is one of the automated checks.</p>
+    </div>
+  </div>
+</section>
+
+<section id="slots">
+  <h2>Which time slots are offered</h2>
+  <p>There is no slots collection. Free times are worked out from the cleaners' hours and the existing bookings, so they never go stale.</p>
+  <ol class="steps">
+    <li>Build the day's grid from <code>settings.booking</code>: <code>dayStart</code> to <code>dayEnd</code> every <code>slotMinutes</code>, skipping <code>blockedDates</code> (Eid and other holidays), the Friday <code>breaks</code> for Jumu'ah, and anything sooner than <code>minLeadHours</code> from now.</li>
+    <li>Work out the job length: <code>durationHours</code> plus each add-on's <code>extraMinutes</code> (for per-unit services, <code>minutesPerUnit × quantity</code>).</li>
+    <li>Find candidate cleaners: <code>status: 'active'</code>, trained for the service, working in the area, not on <code>timeOff</code>, and female when the customer asked for female cleaners.</li>
+    <li>For each start time, count the candidates whose <code>weeklyAvailability</code> covers the job and who have no booking within <code>bufferMinutes</code> of it (60 minutes for Dhaka traffic, <code>Booking.findClashes</code>).</li>
+    <li>Offer the slot when that count reaches <code>cleanersCount</code>. The check runs again on submit, and an online payment holds the slot for 15 minutes (<code>status: 'pending'</code> with <code>holdExpiresAt</code>).</li>
+  </ol>
+  <figure class="fig">
+    <div class="scroll">
+<svg class="tl" viewBox="0 0 1000 212" role="img" aria-label="Timeline of one cleaner's Saturday. Working hours 8 AM to 5 PM, an existing job 10:00 AM to 1:30 PM with 60-minute travel buffers either side. A new job starting at 2:00 PM overlaps the buffer and is not offered; one starting at 2:30 PM is offered.">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="hatch-bg" width="6" height="6"/>
+      <line class="hatch" x1="0" y1="0" x2="0" y2="6"/>
+    </pattern>
+  </defs>
+  <text x="70" y="16">Shirin A. · Saturday 21 Nov (Dhaka time)</text>
+  <g>
+    <line class="tick" x1="70" y1="38" x2="70" y2="96"/><text class="hour" x="70" y="34" text-anchor="middle">8 AM</text>
+    <line class="tick" x1="170" y1="38" x2="170" y2="96"/><text class="hour" x="170" y="34" text-anchor="middle">9 AM</text>
+    <line class="tick" x1="270" y1="38" x2="270" y2="96"/><text class="hour" x="270" y="34" text-anchor="middle">10 AM</text>
+    <line class="tick" x1="370" y1="38" x2="370" y2="96"/><text class="hour" x="370" y="34" text-anchor="middle">11 AM</text>
+    <line class="tick" x1="470" y1="38" x2="470" y2="96"/><text class="hour" x="470" y="34" text-anchor="middle">12 PM</text>
+    <line class="tick" x1="570" y1="38" x2="570" y2="96"/><text class="hour" x="570" y="34" text-anchor="middle">1 PM</text>
+    <line class="tick" x1="670" y1="38" x2="670" y2="96"/><text class="hour" x="670" y="34" text-anchor="middle">2 PM</text>
+    <line class="tick" x1="770" y1="38" x2="770" y2="96"/><text class="hour" x="770" y="34" text-anchor="middle">3 PM</text>
+    <line class="tick" x1="870" y1="38" x2="870" y2="96"/><text class="hour" x="870" y="34" text-anchor="middle">4 PM</text>
+    <line class="tick" x1="970" y1="38" x2="970" y2="96"/><text class="hour" x="970" y="34" text-anchor="middle">5 PM</text>
+  </g>
+  <rect class="avail" x="70" y="46" width="900" height="40" rx="4"/>
+  <text class="note" x="960" y="70" text-anchor="end">works 8 AM–5 PM</text>
+  <rect class="buf" x="170" y="46" width="100" height="40"/>
+  <rect class="buf" x="620" y="46" width="100" height="40"/>
+  <rect class="job" x="270" y="46" width="350" height="40" rx="4"/>
+  <text class="jobtxt" x="445" y="70" text-anchor="middle">BK-7KQ2-9MX4 · 10:00 AM–1:30 PM</text>
+  <text class="note" x="670" y="104" text-anchor="middle">60 min travel buffer</text>
+  <line class="guide" x1="720" y1="96" x2="720" y2="204"/>
+  <rect class="bad" x="670" y="118" width="200" height="32" rx="4"/>
+  <text class="badtxt" x="658" y="139" text-anchor="end">✕ 2:00 PM start: inside the travel buffer</text>
+  <rect class="ok" x="720" y="164" width="200" height="32" rx="4"/>
+  <text class="oktxt" x="708" y="185" text-anchor="end">✓ 2:30 PM start: offered</text>
+</svg>
+    </div>
+    <figcaption>Shirin already has a job from 10:00 AM to 1:30 PM in Gulshan. With the 60-minute travel buffer from <code>settings.booking.bufferMinutes</code>, a new two-hour job can start at 2:30 PM but not at 2:00 PM.</figcaption>
+  </figure>
+</section>
+
+<section id="lifecycle">
+  <h2>Booking status lifecycle</h2>
+  <p>Each change is appended to <code>statusHistory</code> with who made it. Admins move bookings through these states in the booking detail screen.</p>
+  <figure class="fig">
+    <div class="scroll">
+<svg class="lc" viewBox="0 0 1130 280" role="img" aria-label="Booking status lifecycle. A new booking is pending. It becomes confirmed when the online payment succeeds, or for cash once the phone is verified, then in_progress when the team starts, then completed. A pending booking whose hold expires is cancelled; a confirmed booking can be cancelled or marked no_show.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <circle class="dot" cx="40" cy="90" r="7"/>
+  <text x="40" y="122" text-anchor="middle">booked</text>
+  <line class="edge" x1="48" y1="90" x2="88" y2="90" marker-end="url(#arrow)"/>
+
+  <rect class="st live" x="90" y="67" width="150" height="46" rx="23"/>
+  <text class="name" x="165" y="95" text-anchor="middle">pending</text>
+  <rect class="st live" x="380" y="67" width="150" height="46" rx="23"/>
+  <text class="name" x="455" y="95" text-anchor="middle">confirmed</text>
+  <rect class="st live" x="670" y="67" width="150" height="46" rx="23"/>
+  <text class="name" x="745" y="95" text-anchor="middle">in_progress</text>
+  <rect class="st done" x="960" y="67" width="150" height="46" rx="23"/>
+  <text class="name" x="1035" y="95" text-anchor="middle">completed</text>
+  <rect class="st stop" x="235" y="207" width="150" height="46" rx="23"/>
+  <text class="name" x="310" y="235" text-anchor="middle">cancelled</text>
+  <rect class="st stop" x="670" y="207" width="150" height="46" rx="23"/>
+  <text class="name" x="745" y="235" text-anchor="middle">no_show</text>
+
+  <line class="edge" x1="240" y1="90" x2="378" y2="90" marker-end="url(#arrow)"/>
+  <text x="310" y="62" text-anchor="middle">online payment</text>
+  <text x="310" y="77" text-anchor="middle">or cash + SMS code</text>
+  <line class="edge" x1="530" y1="90" x2="668" y2="90" marker-end="url(#arrow)"/>
+  <text x="600" y="77" text-anchor="middle">team starts</text>
+  <line class="edge" x1="820" y1="90" x2="958" y2="90" marker-end="url(#arrow)"/>
+  <text x="890" y="62" text-anchor="middle">job finished</text>
+  <text x="890" y="77" text-anchor="middle">review request sent</text>
+
+  <polyline class="edge" points="150,113 150,230 233,230" marker-end="url(#arrow)"/>
+  <text x="158" y="160">hold expires</text>
+  <text x="158" y="175">unpaid</text>
+  <polyline class="edge" points="440,113 440,230 387,230" marker-end="url(#arrow)"/>
+  <text x="432" y="160" text-anchor="end">customer or</text>
+  <text x="432" y="175" text-anchor="end">admin cancels</text>
+  <polyline class="edge" points="510,113 510,230 668,230" marker-end="url(#arrow)"/>
+  <text x="589" y="222" text-anchor="middle">nobody home</text>
+</svg>
+    </div>
+    <figcaption>Green states are active and still occupy a cleaner's time; the bordered states at the end are final. <code>paymentStatus</code> moves on its own track: <code>unpaid → pending → paid</code>, or <code>failed</code>, <code>refunded</code> or <code>partially_refunded</code>. Cash bookings stay <code>unpaid</code> until the team hands the cash in.</figcaption>
+  </figure>
+</section>
+
+<section id="coverage">
+  <h2>Requirement coverage</h2>
+  <p>Every item in the brief, adapted for Bangladesh, with the data that supports it and the wireframes that show it.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="plain cover">
+    <thead><tr><th>Requirement</th><th>Data</th><th>Wireframes</th></tr></thead>
+    <tbody>
+      <tr><td>10 services, each with its own page, pricing and booking</td><td><code>services</code> (slug, text in English and Bangla, pricing, sizes, units, FAQs)</td><td>Services, Service page, Admin · Services &amp; pricing</td></tr>
+      <tr><td>Select location or service area</td><td><code>serviceAreas</code> (search, map boundary) → <code>bookings.serviceArea</code></td><td>1 · Location</td></tr>
+      <tr><td>Choose service; property type and size</td><td><code>services.propertyTypes</code>, <code>sizeOptions</code> (bedrooms, sq ft) → <code>bookings.property</code></td><td>2 · Service, 3 · Property</td></tr>
+      <tr><td>Number of cleaners and duration</td><td><code>services.pricing</code> limits → <code>cleanersCount</code>, <code>durationHours</code></td><td>4 · Team &amp; duration</td></tr>
+      <tr><td>Date and available time slots</td><td><code>cleaners.weeklyAvailability</code>, <code>timeOff</code>, <code>settings.booking</code> (Friday break, Eid, 60-min buffer)</td><td>5 · Date &amp; time, Mobile · Date &amp; time</td></tr>
+      <tr><td>Extra services and special requests</td><td><code>addons</code> → <code>bookings.addons</code>, <code>cleanerGender</code>, <code>specialRequests</code></td><td>6 · Extras</td></tr>
+      <tr><td>Automatic price calculation</td><td><code>services.pricing</code>, <code>addons</code>, <code>serviceAreas.travelFee</code>, <code>promotions</code> → <code>bookings.price</code></td><td>Booking summary (every step), 8 · Review &amp; pay</td></tr>
+      <tr><td>Contact and property details; confirm online</td><td><code>users</code> (phone, SMS code), <code>bookings.contact</code>, <code>address</code>, <code>status</code></td><td>7 · Your details, 8 · Review &amp; pay, Booking confirmed</td></tr>
+      <tr><td>Manage bookings; upcoming and completed</td><td><code>bookings</code> (status, startAt, statusHistory)</td><td>Admin · Bookings, Admin · Booking detail, Admin · Dashboard</td></tr>
+      <tr><td>Manage customers</td><td><code>users</code> (stats, adminNotes, addresses)</td><td>Admin · Customers</td></tr>
+      <tr><td>Add, edit, remove services; prices and hourly rates</td><td><code>services</code>, <code>addons</code> (isActive for removal)</td><td>Admin · Services &amp; pricing</td></tr>
+      <tr><td>Manage service areas</td><td><code>serviceAreas</code> (boundary, post codes, travel fee)</td><td>Admin · Service areas</td></tr>
+      <tr><td>Cleaner availability and schedules; assign cleaners</td><td><code>cleaners</code> (gender, verification), <code>bookings.assignedCleaners</code></td><td>Admin · Cleaners, Admin · Schedule, Admin · Booking detail</td></tr>
+      <tr><td>Discounts and promotional offers</td><td><code>promotions</code> (coupon or automatic)</td><td>Admin · Promotions, Home banner, 8 · Review &amp; pay</td></tr>
+      <tr><td>Sales and booking reports</td><td>Aggregations over <code>payments</code> and <code>bookings</code>; cash still with cleaners</td><td>Admin · Reports, Admin · Dashboard</td></tr>
+      <tr><td>WhatsApp and Messenger</td><td><code>settings.business.whatsapp</code>, <code>messengerUrl</code></td><td>Floating buttons on every page, Contact</td></tr>
+      <tr><td>Online payments</td><td><code>payments</code>: Stripe sandbox for cards, bKash, Nagad; cash after the job</td><td>8 · Review &amp; pay, Booking confirmed, Admin · Settings</td></tr>
+      <tr><td>Automatic booking confirmations</td><td><code>notifications</code> (SMS first, email when given)</td><td>Booking confirmed, Admin · Booking detail</td></tr>
+      <tr><td>Reviews, testimonials, Google and Facebook ratings</td><td><code>reviews</code>; <code>settings.integrations</code> (Place ID, Facebook page)</td><td>Home, Service page, My bookings, Admin · Reviews</td></tr>
+      <tr><td>Maps</td><td>GeoJSON boundaries and pins; Google Maps or Barikoi</td><td>1 · Location, Contact, Admin · Service areas</td></tr>
+      <tr><td>Contact forms</td><td><code>contactMessages</code> (phone or email, preferred channel)</td><td>Contact, Admin · Messages</td></tr>
+      <tr><td>SEO and analytics</td><td>Service and area slugs, <code>seo</code> text per language; GA4 and Meta Pixel ids</td><td>Admin · Services &amp; pricing, Admin · Settings</td></tr>
+      <tr><td>English (default) and Bangla</td><td>Text {en, bn} maps, <code>LANGUAGES</code>, <code>settings.languages</code></td><td>EN / বাংলা switch in every header, Mobile · Home in Bangla</td></tr>
+      <tr><td>Secure customer data</td><td>Hashed passwords and SMS codes, only 4 NID digits, consent dates, logs with a TTL, keys in environment variables</td><td>Log in, Admin · Settings</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="decisions">
+  <h2>Design decisions</h2>
+  <div class="cards">
+    <div class="card"><h3>Embed or reference</h3><p>Data that belongs to one document and is read with it is embedded: a booking's address, add-ons and price, a cleaner's weekly hours. Shared or growing data is referenced: customers, services, cleaners, payments.</p></div>
+    <div class="card"><h3>Snapshots at booking time</h3><p>A booking copies the service name, add-on names and prices, the address and the price breakdown. Changing a price later never alters an existing booking or what the customer paid.</p></div>
+    <div class="card"><h3>Whole Taka</h3><p>All amounts are whole Taka (<code>2340</code> = ৳2,340), since poisha aren't used in practice. Stripe wants the smallest unit, so <code>stripeAmount()</code> multiplies by 100 at the API boundary.</p></div>
+    <div class="card"><h3>English first, Bangla second</h3><p>Customer-facing text is stored as <code>{ en, bn }</code>. English is required and is the fallback. URLs keep one English slug, with <code>/bn/</code> in front for the Bangla pages.</p></div>
+    <div class="card"><h3>Phone-first accounts</h3><p>The mobile number is the login; customers confirm it with a 6-digit SMS code and email is optional. Guest checkout creates the account, so logging in later shows the bookings.</p></div>
+    <div class="card"><h3>Dhaka time and traffic</h3><p>Dates are stored in UTC and shown in Asia/Dhaka (UTC+6, no daylight saving). A 60-minute buffer between jobs absorbs traffic, Friday prayer time is blocked, and Eid dates are closed each year.</p></div>
+    <div class="card"><h3>Cash you can trace</h3><p>Cash bookings need a verified phone. When a cleaner takes cash after the job, the payment records who has it until it is handed in at the office.</p></div>
+    <div class="card"><h3>Sandbox first, retries safe</h3><p>Stripe and the wallets run in sandbox (<code>livemode: false</code>) during development. Gateway ids are unique per provider and handled webhook ids are recorded, so a repeated webhook can't confirm or message twice.</p></div>
+    <div class="card"><h3>Privacy and secrets</h3><p>Password hashes and SMS codes are never selected by default, only the last 4 NID digits are stored, consent times are kept, and message logs delete themselves after a year. API keys live in environment variables.</p></div>
+  </div>
+</section>
+
+<section id="files">
+  <h2>Files in the project</h2>
+  <ul class="files">
+    <li><code>server/models/index.js</code>: import every model from one place, e.g. <code>import { Booking, Service } from './models/index.js'</code></li>
+    <li><code>server/models/shared.js</code>: languages, Dhaka time zone, the Address, Point and Polygon sub-schemas, <code>localized()</code>, <code>money()</code>, <code>stripeAmount()</code> and <code>normaliseBdMobile()</code></li>
+    <li><code>server/models/*.js</code>: one file per collection, with validation, indexes and helpers such as <code>ServiceArea.findByPoint</code>, <code>Addon.forService</code>, <code>Booking.findClashes</code> and <code>promotion.discountFor</code></li>
+    <li><code>docs/database-schema.md</code>: this reference as Markdown, with the diagram in Mermaid so it renders on GitHub</li>
+  </ul>
+  <p>Verified: 40 automated checks pass against MongoDB 8.2.6 with Mongoose 9.12.1. They cover building every index, the validation rules, the price example above, the travel-buffer clash check and a revenue report.</p>
+</section>
+</main>
+<footer class="wrap foot">Cleaning services booking platform for Bangladesh · CSE391 · The tables on this page are generated from the Mongoose models.</footer>

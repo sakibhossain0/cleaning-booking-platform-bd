@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking summary</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<aside class="wf card raise col" style="font-family:Inter,'Hind Siliguri',system-ui,sans-serif;color:#13201a;padding:20px;gap:14px" aria-label="Your booking">
+  <div class="row between nowrap"><h2 class="h4">Your booking</h2><span class="badge ok">● Live price</span></div>
+  <div class="col" style="gap:9px">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <div class="row between nowrap" style="gap:12px;align-items:flex-start"><span class="sm muted" style="flex:none">{{r.label}}</span><span class="{{r.cls}}">{{r.value}}</span></div>
+    </sc-for>
+  </div>
+  <hr class="divider">
+  <div class="col" style="gap:8px">
+    <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+      <div class="row between nowrap sm" style="gap:12px"><span>{{l.label}}</span><span class="b">{{l.amount}}</span></div>
+    </sc-for>
+  </div>
+  <hr class="divider">
+  <div class="row between nowrap"><span class="b">Total <span class="xs muted" style="font-weight:500">VAT included</span></span><span style="font-size:26px;font-weight:800;color:var(--accd)">{{total}}</span></div>
+  <p class="xs muted">{{note}}</p>
+  <div class="panel row nowrap" style="padding:10px 12px;gap:8px"><span class="pm lt">Card</span><span class="pm bk">bKash</span><span class="pm ng">Nagad</span><span class="sm">or cash after the job</span></div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"upto":{"editor":"int","min":1,"max":8,"default":1},"$preview":{"width":360,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = Number(this.props.upto ?? 1);
+    const pick = (step, value) => (n >= step
+      ? { value, cls: 'sumv' }
+      : { value: 'Not chosen yet', cls: 'sumv muted' });
+    const rows = [
+      ['Location', pick(1, 'Gulshan 2, Dhaka')],
+      ['Service', pick(2, 'Home cleaning, weekly')],
+      ['Property', pick(3, 'Flat · 3 bed · 1,600 sft')],
+      ['Team', pick(4, '2 cleaners × 3 h')],
+      ['When', pick(5, 'Sat 21 Nov · 10:00 AM')],
+      ['Extras', pick(6, '3 fans, supplies')]
+    ].map(([label, v]) => ({ label, ...v }));
+    const lines = [];
+    if (n >= 4) lines.push({ label: '2 cleaners × 3 h × ৳350', amount: '৳2,100' });
+    if (n >= 6) lines.push({ label: 'Extras', amount: '৳500' });
+    lines.push({ label: 'Travel fee · Gulshan 2', amount: '৳0' });
+    if (n >= 8) lines.push({ label: 'WELCOME10 · 10% off', amount: '−৳260' });
+    const total = n >= 8 ? '৳2,340' : n >= 6 ? '৳2,600' : n >= 4 ? '৳2,100' : 'from ৳700';
+    const note = n >= 8
+      ? 'Includes ৳305 VAT (15%). We recheck the price and the time when you confirm.'
+      : 'Updates as you choose. Free changes up to 12 hours before.';
+    return { rows, lines, total, note };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin messages</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="messages" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Messages</h1><label class="field" style="width:260px"><span class="label" style="position:absolute;left:-9999px">Search messages</span><input class="input" style="height:38px" placeholder="Search name, mobile or text"></label></header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <nav class="card col" style="flex:1 1 300px;max-width:350px;padding:10px;gap:4px" aria-label="Inbox">
+          <div class="row" style="gap:6px;padding:4px 4px 8px"><button class="chip on" type="button">New (2)</button><button class="chip" type="button">Open (3)</button><button class="chip" type="button">Closed</button><button class="chip" type="button">Spam</button></div>
+          <sc-for list="{{inbox}}" as="m" hint-placeholder-count="6">
+            <a class="col" href="#" style="padding:10px;border-radius:8px;gap:3px;background:{{m.bg}}">
+              <span class="row between nowrap"><span class="row nowrap" style="gap:6px"><sc-if value="{{m.unread}}" hint-placeholder-val="{{true}}"><span class="dot"></span></sc-if><span class="sm b">{{m.name}}</span></span><span class="xs muted">{{m.when}}</span></span>
+              <span class="row nowrap" style="gap:6px"><span class="{{m.badge}}">{{m.kind}}</span><span class="xs muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{m.subject}}</span></span>
+            </a>
+          </sc-for>
+        </nav>
+
+        <section class="main card col" style="padding:22px;gap:14px">
+          <div class="row between" style="align-items:flex-start">
+            <div class="col" style="gap:4px"><div class="row" style="gap:8px"><h2 class="h3">Arif M.</h2><span class="badge acc">Quote request</span></div><span class="sm muted">+880 1XXX-XXX623 · arif@[company].com · prefers WhatsApp · English</span></div>
+            <span class="xs muted">Today, 9:12 AM</span>
+          </div>
+          <div class="row" style="gap:6px"><span class="badge">Office cleaning</span><span class="badge">Motijheel</span><span class="badge">2,500 sq ft</span><span class="badge ok">Consent given 16 Nov, 9:12 AM</span></div>
+          <div class="panel col" style="padding:16px;gap:8px"><span class="ln" style="width:96%"></span><span class="ln" style="width:90%"></span><span class="ln" style="width:94%"></span><span class="ln" style="width:52%"></span></div>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+            <label class="field"><span class="label">Assigned to</span><select class="input"><option>[Admin name]</option></select></label>
+            <label class="field"><span class="label">Status</span><select class="input"><option>New</option><option>In progress</option><option>Closed</option><option>Spam</option></select></label>
+          </div>
+          <label class="field"><span class="label">Reply</span><textarea class="input" placeholder="Write a reply. It goes out by SMS or email and is saved here."></textarea></label>
+          <div class="row" style="gap:8px"><button class="btn pri sm" type="button">Send by SMS</button><button class="btn ghost sm" type="button">Send by email</button><a class="btn wa sm" href="#">Reply on WhatsApp</a><a class="btn ms sm" href="#">Reply on Messenger</a><a class="btn ghost sm" href="AdminBookingDetail.dc.html">Create booking from this</a></div>
+          <label class="field"><span class="label">Internal notes</span><textarea class="input" placeholder="Only admins see this" style="height:70px"></textarea></label>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Arif M.', '9:12 AM', 'Quote', 'Office, 2,500 sq ft, Motijheel', true],
+      ['Sharmin A.', '8:40 AM', 'Question', 'Do you clean water tanks on Fridays?', true],
+      ['Habib R.', 'Yesterday', 'Quote', 'Post-construction, 3 bed flat in Uttara', false],
+      ['Tania F.', 'Yesterday', 'Question', 'নতুন সময়ে বুকিং বদলানো যাবে?', false],
+      ['Kamrul A.', 'Fri', 'Question', 'VAT invoice with our BIN', false],
+      ['Rumana D.', 'Thu', 'Quote', 'Daily cleaning for a clinic in Dhanmondi', false]
+    ];
+    return {
+      inbox: raw.map(([name, when, kind, subject, unread], i) => ({
+        name, when, kind, subject, unread,
+        bg: i === 0 ? 'var(--acc2)' : 'transparent',
+        badge: kind === 'Quote' ? 'badge acc' : 'badge'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

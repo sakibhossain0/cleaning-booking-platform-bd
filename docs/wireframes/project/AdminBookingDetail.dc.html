@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin booking detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="bookings" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <div class="col grow" style="gap:4px">
+        <nav class="xs muted" aria-label="Breadcrumb"><a href="AdminBookings.dc.html">Bookings</a> / BK-7KQ2-9MX4</nav>
+        <div class="row" style="gap:8px"><h1 class="h3">Home cleaning · Sat 21 Nov, 10:00 AM</h1><span class="badge ok">Confirmed</span><span class="badge">Card · paid</span><span class="badge warn">Test mode</span></div>
+      </div>
+      <a class="btn wa sm" href="#">WhatsApp customer</a>
+      <a class="btn ghost sm" href="#">Call</a>
+      <button class="btn ghost sm" type="button">Resend SMS</button>
+      <button class="btn ghost sm danger" type="button">Cancel</button>
+    </header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <div class="main" style="gap:16px">
+          <section class="card col" style="padding:18px;gap:10px">
+            <div class="row between"><h2 class="h4">Customer</h2><a class="sm b accent" href="AdminCustomers.dc.html">View profile</a></div>
+            <div class="row nowrap"><span class="avatar">NS</span><span class="col" style="gap:0"><span class="b">Nadia S. <span class="badge acc">New customer</span></span><span class="sm muted">+880 1XXX-XXXXXX (verified) · no email · prefers English</span></span></div>
+            <span class="xs muted">1st booking · weekly plan · signed up 16 Nov 2026 · SMS offers off</span>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:12px">
+            <h2 class="h4">Home and access</h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+              <div class="col" style="gap:6px"><span class="sm">Flat · 3 bed · 1,600 sq ft · 3 bathrooms · 7th floor, lift</span><span class="sm">House 12, Road 45, Flat 7B, Gulshan 2, Dhaka 1212</span><span class="row" style="gap:6px"><span class="badge">Area: Gulshan 2</span><span class="badge acc">Female cleaners only</span></span><span class="sm muted">Access: “Tell the guard: Flat 7B. The lift is on the left of the lobby.”</span></div>
+              <div class="img" style="height:130px"><span>Map pin · Gulshan 2</span></div>
+            </div>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:10px">
+            <h2 class="h4">Service and schedule</h2>
+            <div class="row between sm"><span>Home cleaning · weekly plan (visit 1)</span><span class="b">2 cleaners × 3 h</span></div>
+            <div class="row between sm"><span>Sat 21 Nov 2026 · 10:00 AM to 1:30 PM (Dhaka)</span><a class="b accent" href="AdminSchedule.dc.html">Change time</a></div>
+            <div class="row" style="gap:6px"><span class="badge">3 ceiling fans · +30 min</span><span class="badge">Cleaning supplies</span></div>
+            <div class="panel sm" style="padding:10px 12px">“Please focus on the kitchen and the balcony grill.”</div>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:8px">
+            <h2 class="h4">Price and payment</h2>
+            <div class="row between sm"><span>2 cleaners × 3 h × ৳350</span><span>৳2,100</span></div>
+            <div class="row between sm"><span>Extras · 3 fans, supplies</span><span>৳500</span></div>
+            <div class="row between sm"><span>Travel fee · Gulshan 2</span><span>৳0</span></div>
+            <div class="row between sm"><span>WELCOME10 (10%)</span><span>−৳260</span></div>
+            <hr class="divider">
+            <div class="row between"><span class="b">Total · VAT ৳305 included</span><span class="b" style="font-size:18px">৳2,340</span></div>
+            <div class="panel col" style="padding:12px;gap:4px;margin-top:6px"><span class="row" style="gap:8px"><span class="pm">Card</span><span class="sm b">Visa •••• 4242 · paid 16 Nov, 10:46 AM</span></span><span class="xs muted">Stripe payment pi_3Q… · sandbox (livemode: false) · confirmed by webhook</span></div>
+            <div class="row" style="gap:8px;margin-top:4px"><button class="btn ghost sm" type="button">+ Price adjustment</button><button class="btn ghost sm" type="button">Record cash payment</button><button class="btn ghost sm" type="button">Refund</button></div>
+          </section>
+        </div>
+
+        <div class="side" style="gap:16px">
+          <section class="card col" style="padding:18px;gap:12px;border:2px solid var(--warn)">
+            <div class="row between"><h2 class="h4">Assign cleaners</h2><span class="badge warn">0 of 2</span></div>
+            <span class="xs muted">Female, free 10:00 AM to 1:30 PM plus the 60-min travel buffer, trained for home cleaning, working in Gulshan.</span>
+            <sc-for list="{{cleaners}}" as="c" hint-placeholder-count="4">
+              <div class="row nowrap" style="gap:10px"><span class="avatar">{{c.initials}}</span><span class="col grow" style="gap:0"><span class="sm b">{{c.name}}</span><span class="xs muted">{{c.note}}</span></span><button class="{{c.btn}}" type="button" disabled="{{c.blocked}}">{{c.action}}</button></div>
+            </sc-for>
+            <a class="sm b accent" href="AdminSchedule.dc.html">Open the day schedule →</a>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:10px">
+            <h2 class="h4">Status history</h2>
+            <div class="row nowrap sm" style="align-items:flex-start;gap:10px"><span class="dot" style="margin-top:6px"></span><span class="col" style="gap:0"><span class="b">Confirmed</span><span class="xs muted">16 Nov, 10:46 AM · card payment succeeded (Stripe webhook)</span></span></div>
+            <div class="row nowrap sm" style="align-items:flex-start;gap:10px"><span class="dot" style="margin-top:6px;background:var(--acc3)"></span><span class="col" style="gap:0"><span class="b">Pending</span><span class="xs muted">16 Nov, 10:42 AM · created by the customer on the website</span></span></div>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:8px">
+            <h2 class="h4">Messages</h2>
+            <div class="row between sm"><span>Booking confirmed · SMS</span><span class="badge ok">Sent 10:46 AM</span></div>
+            <div class="row between sm"><span>Receipt link · SMS</span><span class="badge ok">Sent 10:46 AM</span></div>
+            <div class="row between sm"><span>Cleaner names · SMS</span><span class="badge">Fri 20 Nov, 7 PM</span></div>
+            <div class="row between sm"><span>Reminder · SMS</span><span class="badge">Sat 21 Nov, 8 AM</span></div>
+          </section>
+
+          <section class="card col" style="padding:18px;gap:10px">
+            <label class="field"><span class="label">Internal notes</span><textarea class="input" placeholder="Only admins see this"></textarea></label>
+            <button class="btn ghost sm" type="button" style="align-self:flex-start">Save note</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cleaners: [
+        { initials: 'RA', name: 'Rina A. ★ 4.9', note: 'Free all day · NID and police check done', action: 'Assign', btn: 'btn pri sm', blocked: false },
+        { initials: 'SK', name: 'Shathi K. ★ 4.8', note: 'Free from 9:00 AM · cleaned in Gulshan this week', action: 'Assign', btn: 'btn pri sm', blocked: false },
+        { initials: 'MR', name: 'Mitu R. ★ 4.9', note: 'Job in Banani until 11:00 AM, inside the buffer', action: 'Busy', btn: 'btn ghost sm', blocked: true },
+        { initials: 'SB', name: 'Sumi B. ★ 4.7', note: 'On leave 18 to 22 Nov', action: 'Away', btn: 'btn ghost sm', blocked: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

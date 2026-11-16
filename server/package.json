@@ -1,0 +1,13 @@
+{
+  "name": "cleaning-platform-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API for the cleaning services booking platform (CSE391, MERN)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongoose": "^9.12.1"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 2: service</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="2" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 2 of 8</span><h1 class="h2">What do you need?</h1><p class="lead">All of these are available in Gulshan 2. Prices are starting prices, VAT included.</p></div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px" role="radiogroup" aria-label="Service">
+          <sc-for list="{{services}}" as="s" hint-placeholder-count="10">
+            <button class="{{s.cls}}" type="button" style="flex-direction:row;align-items:center;gap:12px">
+              <span class="ico">{{s.icon}}</span>
+              <span class="col grow" style="gap:2px"><span class="b">{{s.name}}</span><span class="xs muted">{{s.desc}}</span></span>
+              <span class="sm b accent" style="white-space:nowrap">{{s.price}}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div class="card col" style="padding:20px;gap:10px">
+          <span class="label">How often?</span>
+          <div class="row" style="gap:8px"><button class="chip" type="button">Just once</button><button class="chip on" type="button">Weekly · 5% off</button><button class="chip" type="button">Every 2 weeks</button><button class="chip" type="button">Monthly</button><button class="chip" type="button">Daily (part-time maid)</button></div>
+          <p class="xs muted">Regular plans keep the same cleaner whenever possible. Pause or cancel any time.</p>
+        </div>
+
+        <div class="row between"><a class="btn ghost" href="Book1Location.dc.html">← Back</a><a class="btn pri lg" href="Book3Property.dc.html">Continue</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="2" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['H', 'Home cleaning', 'Regular upkeep, priced per hour', 'from ৳350/h'],
+      ['D', 'Deep cleaning', 'Top to bottom, by home size', 'from ৳3,500'],
+      ['K', 'Kitchen cleaning', 'Hood, stove, tiles and cabinets', 'from ৳1,800'],
+      ['B', 'Bathroom cleaning', 'Descaling, priced per bathroom', 'from ৳800'],
+      ['S', 'Sofa & carpet shampoo', 'Machine shampoo, per seat or sq ft', 'from ৳300'],
+      ['W', 'Water tank cleaning', 'Rooftop or underground, per tank', 'from ৳1,500'],
+      ['O', 'Office cleaning', 'Before or after working hours', 'from ৳400/h'],
+      ['M', 'Move-in / move-out', 'Empty flat when you shift home', 'from ৳4,000'],
+      ['P', 'Post-construction', 'Dust and paint after renovation', 'from ৳12/sq ft'],
+      ['R', 'Part-time maid', '2 hours a day, six days a week', 'from ৳3,500/mo']
+    ];
+    return {
+      services: list.map(([icon, name, desc, price], i) => ({ icon, name, desc, price, cls: i === 0 ? 'opt on' : 'opt' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

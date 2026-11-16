@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin cleaners</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="cleaners" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Cleaners</h1><button class="btn pri sm" type="button">+ Add cleaner</button></header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <nav class="card col" style="flex:1 1 250px;max-width:290px;padding:10px;gap:4px" aria-label="Cleaners">
+          <div class="row" style="gap:6px;padding:4px 4px 8px"><button class="chip on" type="button">Active</button><button class="chip" type="button">On leave</button><button class="chip" type="button">Female</button><button class="chip" type="button">All</button></div>
+          <sc-for list="{{team}}" as="t" hint-placeholder-count="8">
+            <a class="row nowrap" href="#" style="padding:8px 10px;border-radius:8px;gap:10px;background:{{t.bg}}"><span class="avatar" style="width:30px;height:30px;font-size:11px">{{t.initials}}</span><span class="col grow" style="gap:0"><span class="sm b">{{t.name}}</span><span class="xs muted">{{t.meta}}</span></span><span class="{{t.badge}}">{{t.state}}</span></a>
+          </sc-for>
+        </nav>
+
+        <section class="main card col" style="padding:22px;gap:18px">
+          <div class="row between" style="align-items:flex-start">
+            <div class="row nowrap" style="gap:14px"><span class="avatar lg">RA</span><span class="col" style="gap:4px"><span class="h3">Rina A.</span><span class="row" style="gap:6px"><span class="badge ok">Active</span><span class="badge">Employee</span><span class="badge acc">Female</span><span class="badge">Bangla, some English</span></span><span class="sm muted">★ 4.9 from 52 reviews · +880 1XXX-XXXXXX</span></span></div>
+            <div class="row" style="gap:8px"><a class="btn wa sm" href="#">WhatsApp</a><a class="btn ghost sm" href="#">Call</a><button class="btn ghost sm" type="button">Edit profile</button></div>
+          </div>
+
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px">
+            <div class="panel col" style="padding:10px 12px;gap:2px"><span class="xs muted b">NATIONAL ID</span><span class="sm b">✓ ••••4821</span><span class="xs muted">Checked 2 Mar 2026 · last 4 digits kept</span></div>
+            <div class="panel col" style="padding:10px 12px;gap:2px"><span class="xs muted b">POLICE CLEARANCE</span><span class="sm b">✓ 10 Mar 2026</span><span class="xs muted">Certificate on file</span></div>
+            <div class="panel col" style="padding:10px 12px;gap:2px"><span class="xs muted b">TRAINING</span><span class="sm b">✓ 15 Mar 2026</span><span class="xs muted">Home, deep, kitchen</span></div>
+            <div class="panel col" style="padding:10px 12px;gap:2px"><span class="xs muted b">COST · ADMINS ONLY</span><span class="sm b">৳150 per hour</span><span class="xs muted">Used for profit reports</span></div>
+          </div>
+
+          <div class="tabs" role="tablist"><button class="on" type="button">Availability</button><button type="button">Jobs</button><button type="button">Reviews</button><button type="button">Details</button></div>
+
+          <div class="col" style="gap:8px">
+            <div class="row between"><span class="label">Weekly working hours (Dhaka time)</span><button class="btn ghost sm" type="button">Edit hours</button></div>
+            <div class="card" style="overflow:hidden">
+              <div class="row nowrap xs b muted" style="gap:0;background:var(--bg);border-bottom:1px solid var(--line2)"><span style="width:60px;flex:none;padding:6px 10px">DAY</span><span class="grow row between nowrap" style="padding:6px 8px"><span>8 AM</span><span>11 AM</span><span>2 PM</span><span>5 PM</span><span>8 PM</span></span></div>
+              <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+                <div class="row nowrap" style="gap:0;height:36px;border-bottom:1px solid var(--line2)">
+                  <span class="sm b" style="width:60px;flex:none;padding:0 10px">{{d.day}}</span>
+                  <div style="position:relative;flex:1;height:100%">
+                    <sc-for list="{{d.blocks}}" as="b" hint-placeholder-count="1">
+                      <span class="xs b" style="position:absolute;top:7px;bottom:7px;left:{{b.left}};width:{{b.width}};background:var(--acc2);border:1.5px solid var(--acc);border-radius:6px;color:var(--accd);padding:2px 6px;white-space:nowrap;overflow:hidden">{{b.label}}</span>
+                    </sc-for>
+                    <sc-if value="{{d.off}}" hint-placeholder-val="{{false}}"><span class="xs muted" style="position:absolute;left:8px;top:10px">Day off · weekend</span></sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div class="grid g2" style="gap:16px">
+            <div class="col" style="gap:8px">
+              <div class="row between"><span class="label">Time off</span><button class="btn ghost sm" type="button">+ Add time off</button></div>
+              <div class="panel row between sm" style="padding:10px 12px"><span>9–13 Mar 2027 · Eid-ul-Fitr</span><span class="badge ok">approved</span></div>
+              <div class="panel row between sm" style="padding:10px 12px"><span>2 Feb 2027 · Sick leave</span><span class="badge ok">approved</span></div>
+            </div>
+            <div class="col" style="gap:8px">
+              <span class="label">This week</span>
+              <div class="row between sm"><span>11 jobs</span><span class="b">34 of 44 h</span></div>
+              <span class="track"><span class="hbar" style="width:77%"></span></span>
+              <span class="xs muted">Maximum 8 h per day · 60 min travel between jobs</span>
+            </div>
+          </div>
+
+          <div class="col" style="gap:8px"><span class="label">Trained for</span><div class="row" style="gap:8px"><span class="chip on">✓ Home</span><span class="chip on">✓ Deep</span><span class="chip on">✓ Kitchen</span><span class="chip on">✓ Bathroom</span><span class="chip on">✓ Move-in / out</span><span class="chip">Sofa &amp; carpet</span><span class="chip">Water tank</span><span class="chip">Post-construction</span><span class="chip">Office</span></div></div>
+          <div class="col" style="gap:8px"><span class="label">Works in</span><div class="row" style="gap:8px"><span class="chip on">✓ Gulshan 1</span><span class="chip on">✓ Gulshan 2</span><span class="chip on">✓ Banani</span><span class="chip">Baridhara</span><span class="chip">Bashundhara R/A</span></div></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const toH = (t) => Number(t.slice(0, 2)) + Number(t.slice(3)) / 60;
+    const part = (t) => {
+      const H = Number(t.slice(0, 2));
+      const m = t.slice(3);
+      const h = H % 12 || 12;
+      return { txt: m === '00' ? String(h) : `${h}:${m}`, ap: H >= 12 ? 'PM' : 'AM' };
+    };
+    const range = (a, b) => {
+      const x = part(a);
+      const y = part(b);
+      return x.ap === y.ap ? `${x.txt}–${y.txt} ${y.ap}` : `${x.txt} ${x.ap}–${y.txt} ${y.ap}`;
+    };
+    const block = (start, end) => ({
+      label: range(start, end),
+      left: `${((toH(start) - 8) / 12) * 100}%`,
+      width: `${((toH(end) - toH(start)) / 12) * 100}%`
+    });
+    const team = [
+      ['RA', 'Rina A.', 'Gulshan, Banani · ★ 4.9', 'Active'],
+      ['SK', 'Shathi K.', 'Gulshan, Baridhara · ★ 4.8', 'Active'],
+      ['MR', 'Mitu R.', 'Banani · ★ 4.9', 'Active'],
+      ['KU', 'Kamal U.', 'Motijheel, Dhanmondi · ★ 4.7', 'Active'],
+      ['JH', 'Jamal H.', 'Uttara, Mirpur · ★ 4.8', 'Active'],
+      ['RS', 'Rubel S.', 'Uttara · ★ 4.6', 'Active'],
+      ['SB', 'Sumi B.', 'Dhanmondi · ★ 4.7', 'On leave'],
+      ['TA', 'Taslima A.', 'Bashundhara · new', 'Checks pending']
+    ];
+    return {
+      team: team.map(([initials, name, meta, state], i) => ({
+        initials, name, meta, state,
+        bg: i === 0 ? 'var(--acc2)' : 'transparent',
+        badge: state === 'Active' ? 'badge ok' : 'badge warn'
+      })),
+      week: [
+        { day: 'Sat', off: false, blocks: [block('08:00', '17:00')] },
+        { day: 'Sun', off: false, blocks: [block('08:00', '17:00')] },
+        { day: 'Mon', off: false, blocks: [block('08:00', '13:00')] },
+        { day: 'Tue', off: false, blocks: [block('08:00', '17:00')] },
+        { day: 'Wed', off: false, blocks: [block('13:00', '20:00')] },
+        { day: 'Thu', off: false, blocks: [block('08:00', '17:00')] },
+        { day: 'Fri', off: true, blocks: [] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin customers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="customers" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <h1 class="h3 grow">Customers</h1>
+      <label class="field" style="width:280px"><span class="label" style="position:absolute;left:-9999px">Search customers</span><input class="input" style="height:38px" placeholder="Name, mobile, email or BIN"></label>
+      <button class="btn ghost sm" type="button">Export CSV</button>
+    </header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <div class="main" style="gap:14px">
+          <div class="row" style="gap:8px"><button class="chip on" type="button">All (418)</button><button class="chip" type="button">With account</button><button class="chip" type="button">Guests</button><button class="chip" type="button">On a plan</button><button class="chip" type="button">Companies (BIN)</button><button class="chip" type="button">Blocked</button></div>
+          <section class="card" style="overflow:hidden">
+            <div class="scroll-x">
+              <table class="tbl">
+                <thead><tr><th>Customer</th><th>Area</th><th>Bookings</th><th>Spent</th><th>Last booking</th><th>Type</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                    <tr class="{{r.cls}}"><td><span class="col" style="gap:0"><span class="b">{{r.name}}</span><span class="xs muted">{{r.contact}}</span></span></td><td>{{r.area}}</td><td>{{r.n}}</td><td class="b">{{r.spent}}</td><td class="sm">{{r.last}}</td><td><span class="{{r.badge}}">{{r.type}}</span></td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side card col" style="padding:20px;gap:14px">
+          <div class="row nowrap" style="gap:12px"><span class="avatar lg">NS</span><span class="col" style="gap:4px"><span class="h4">Nadia S.</span><span class="row" style="gap:6px"><span class="badge acc">Account</span><span class="badge acc">Weekly plan</span><span class="badge">EN</span></span></span></div>
+          <div class="col sm" style="gap:6px"><span>+880 1XXX-XXX201 <span class="badge ok">✓ verified</span></span><span class="muted">No email · BIN not given · SMS offers: no</span></div>
+          <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div class="panel col" style="padding:10px;gap:0"><span class="xs muted">Bookings</span><span class="b">1</span></div>
+            <div class="panel col" style="padding:10px;gap:0"><span class="xs muted">Spent</span><span class="b">৳2,340</span></div>
+            <div class="panel col" style="padding:10px;gap:0"><span class="xs muted">Since</span><span class="b">Nov 2026</span></div>
+          </div>
+          <div class="col" style="gap:6px"><span class="label">Saved addresses</span><span class="sm">Home · House 12, Road 45, Flat 7B, Gulshan 2, Dhaka 1212</span></div>
+          <div class="col" style="gap:6px"><span class="label">Bookings</span>
+            <a class="row between sm" href="AdminBookingDetail.dc.html"><span>Sat 21 Nov · Home cleaning</span><span class="badge ok">Confirmed</span></a>
+            <a class="row between sm" href="AdminBookingDetail.dc.html"><span>Sat 28 Nov · Home cleaning</span><span class="badge">Scheduled</span></a>
+          </div>
+          <label class="field"><span class="label">Internal notes</span><textarea class="input" placeholder="Only admins see this"></textarea></label>
+          <div class="row" style="gap:8px"><a class="btn wa sm" href="#">WhatsApp</a><a class="btn ghost sm" href="#">Call</a><button class="btn ghost sm" type="button">Send SMS</button><a class="btn pri sm" href="AdminBookingDetail.dc.html">New booking</a></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Nadia S.', '201', 'Gulshan 2', 1, '৳2,340', 'Sat 21 Nov', 'Account'],
+      ['Rafiq I.', '318', 'Banani', 7, '৳24,800', 'Sat 21 Nov', 'Account'],
+      ['Tanvir H.', '442', 'Gulshan 1', 12, '৳16,800', 'Sun 22 Nov', 'Account'],
+      ['Farhana K.', '507', 'Dhanmondi', 2, '৳4,600', 'Sat 21 Nov', 'Guest'],
+      ['Arif M. · [Company]', '623', 'Motijheel', 21, '৳96,000', 'Sun 22 Nov', 'Company'],
+      ['Sabrina R.', '734', 'Uttara', 5, '৳12,500', 'Sun 22 Nov', 'Account'],
+      ['Imran C.', '815', 'Mirpur DOHS', 1, '৳4,000', 'Mon 23 Nov', 'Guest'],
+      ['Nusrat J.', '926', 'Bashundhara R/A', 9, '৳21,300', 'Mon 23 Nov', 'Account'],
+      ['Kamrul A.', '138', 'Baridhara', 1, '৳21,600', 'Tue 24 Nov', 'Account'],
+      ['Lubna Q.', '259', 'Mohammadpur', 18, '৳38,400', 'Tue 24 Nov', 'Account']
+    ];
+    return {
+      rows: raw.map(([name, tail, area, n, spent, last, type], i) => ({
+        name, area, n, spent, last, type,
+        contact: `+880 1XXX-XXX${tail}`,
+        cls: i === 0 ? 'sel' : '',
+        badge: type === 'Guest' ? 'badge' : type === 'Company' ? 'badge warn' : 'badge acc'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

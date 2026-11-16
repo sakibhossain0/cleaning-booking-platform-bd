@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin service areas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="areas" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Service areas · Dhaka</h1><button class="btn ghost sm" type="button">Import GeoJSON</button><button class="btn pri sm" type="button">+ Add area</button></header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <div class="main" style="gap:16px">
+          <div style="position:relative">
+            <div class="img" style="height:340px"><span>Map (Google Maps or Barikoi): each area's boundary drawn as a polygon; click one to edit</span></div>
+            <div class="card row nowrap" style="position:absolute;left:12px;bottom:12px;padding:8px 12px;gap:10px"><span class="row nowrap xs" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--acc3);border:1.5px solid var(--acc)"></span>Active</span><span class="row nowrap xs" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--fill2);border:1.5px dashed var(--mute)"></span>Paused</span></div>
+          </div>
+          <section class="card" style="overflow:hidden">
+            <div class="scroll-x">
+              <table class="tbl">
+                <thead><tr><th>Area</th><th>Zone</th><th>Post codes</th><th>Travel fee</th><th>Min. order</th><th>Cleaners</th><th>Active</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{areas}}" as="a" hint-placeholder-count="9">
+                    <tr class="{{a.cls}}"><td><span class="col" style="gap:0"><span class="b">{{a.name}}</span><span class="xs muted bn">{{a.bn}}</span></span></td><td class="sm">{{a.zone}}</td><td class="sm">{{a.codes}}</td><td>{{a.fee}}</td><td>{{a.min}}</td><td>{{a.team}}</td><td><input class="switch" type="checkbox" checked="{{a.on}}" aria-label="Area active"></td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="side card col" style="padding:20px;gap:14px">
+          <div class="row between"><h2 class="h4">Edit area: Gulshan 2</h2><input class="switch" type="checkbox" checked aria-label="Gulshan 2 active"></div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+            <label class="field"><span class="label">Name · EN</span><input class="input" value="Gulshan 2"></label>
+            <label class="field"><span class="label">Name · বাংলা</span><input class="input bn" value="গুলশান ২"></label>
+            <label class="field"><span class="label">City</span><input class="input" value="Dhaka"></label>
+            <label class="field"><span class="label">Zone</span><select class="input"><option>North</option></select></label>
+          </div>
+          <label class="field"><span class="label">Slug</span><input class="input" value="gulshan-2"><span class="hint">Area page /areas/gulshan-2 and /bn/areas/gulshan-2</span></label>
+          <div class="field"><span class="label">Boundary</span>
+            <div class="panel row between nowrap" style="padding:10px 12px"><span class="sm"><b>Polygon · 14 points</b> <span class="muted">drawn on the map</span></span><button class="btn ghost sm" type="button">Edit on map</button></div>
+            <span class="hint">Booking step 1 checks whether the customer's map pin falls inside this boundary.</span>
+          </div>
+          <div class="field"><span class="label">Post codes (for the search box)</span>
+            <div class="row card" style="padding:8px;gap:6px"><span class="chip">1212 ✕</span><input class="input" style="height:34px;width:90px;border:0" placeholder="Add"></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+            <label class="field"><span class="label">Travel fee (৳)</span><input class="input" value="0"></label>
+            <label class="field"><span class="label">Minimum order (৳)</span><input class="input" value="1,000"></label>
+          </div>
+          <label class="field"><span class="label">Map centre</span><input class="input" value="23.7925, 90.4078"></label>
+          <label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox" checked>Offer every service here</label>
+          <label class="field"><span class="label">Area page intro · EN / বাংলা</span><textarea class="input" placeholder="Home cleaning in Gulshan 2… / গুলশান ২-এ বাসা পরিষ্কার…"></textarea></label>
+          <div class="row" style="gap:8px"><button class="btn pri sm" type="button">Save area</button><button class="btn ghost sm" type="button">Cancel</button></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Gulshan 1', 'গুলশান ১', 'North', '1212', '৳0', '৳1,000', '9', true],
+      ['Gulshan 2', 'গুলশান ২', 'North', '1212', '৳0', '৳1,000', '9', true],
+      ['Banani', 'বনানী', 'North', '1213', '৳0', '৳1,000', '7', true],
+      ['Baridhara', 'বারিধারা', 'North', '1212', '৳0', '৳1,000', '5', true],
+      ['Bashundhara R/A', 'বসুন্ধরা আ/এ', 'North', '1229', '৳100', '৳1,200', '6', true],
+      ['Dhanmondi', 'ধানমন্ডি', 'Central', '1205, 1209', '৳100', '৳1,200', '8', true],
+      ['Uttara', 'উত্তরা', 'North', '1230', '৳150', '৳1,500', '6', true],
+      ['Mirpur DOHS', 'মিরপুর ডিওএইচএস', 'North', '1216', '৳150', '৳1,500', '4', true],
+      ['Savar', 'সাভার', 'Outer', '1340', '৳300', '৳2,500', '0', false]
+    ];
+    return {
+      areas: rows.map(([name, bn, zone, codes, fee, min, team, on], i) => ({ name, bn, zone, codes, fee, min, team, on, cls: i === 1 ? 'sel' : '' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

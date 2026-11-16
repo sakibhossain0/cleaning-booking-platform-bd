@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="settings" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Settings</h1><button class="btn pri sm" type="button">Save changes</button></header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <nav class="card col" style="flex:1 1 190px;max-width:220px;padding:10px;gap:2px" aria-label="Settings sections">
+          <a class="navlink on" href="#business">Business details</a>
+          <a class="navlink" href="#rules">Booking rules</a>
+          <a class="navlink" href="#payments">Payments</a>
+          <a class="navlink" href="#languages">Languages</a>
+          <a class="navlink" href="#sms">SMS and email</a>
+          <a class="navlink" href="#integrations">Integrations</a>
+          <a class="navlink" href="#">Admin users</a>
+        </nav>
+
+        <div class="main" style="gap:16px">
+          <section id="business" class="card col" style="padding:22px;gap:14px">
+            <h2 class="h4">Business details</h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
+              <label class="field"><span class="label">Trading name</span><input class="input" placeholder="[Brand]"></label>
+              <label class="field"><span class="label">Legal name</span><input class="input" placeholder="[Company] Ltd."></label>
+              <label class="field"><span class="label">Trade licence number</span><input class="input" placeholder="[Trade licence]"></label>
+              <label class="field"><span class="label">BIN (VAT registration)</span><input class="input" placeholder="13 digits"></label>
+              <label class="field"><span class="label">Email</span><input class="input" placeholder="hello@[brand].com.bd"></label>
+              <label class="field"><span class="label">Hotline</span><input class="input" value="16XXX"></label>
+              <label class="field"><span class="label">WhatsApp number</span><input class="input" placeholder="+880 1XXX-XXXXXX"><span class="hint">Used by every WhatsApp button on the site.</span></label>
+              <label class="field"><span class="label">Messenger link</span><input class="input" placeholder="m.me/[brand]"></label>
+              <label class="field"><span class="label">Opening hours</span><input class="input" value="Every day, 8 AM–8 PM"></label>
+            </div>
+            <label class="field"><span class="label">Office address</span><input class="input" placeholder="[House, Road], Gulshan 1, Dhaka 1212"></label>
+          </section>
+
+          <section id="rules" class="card col" style="padding:22px;gap:14px">
+            <h2 class="h4">Booking rules</h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px">
+              <label class="field"><span class="label">Time-slot grid</span><select class="input"><option>Every 30 min</option></select></label>
+              <label class="field"><span class="label">Earliest booking</span><select class="input"><option>12 h ahead</option></select></label>
+              <label class="field"><span class="label">Book up to</span><select class="input"><option>30 days ahead</option></select></label>
+              <label class="field"><span class="label">Travel time between jobs</span><select class="input"><option>60 min</option></select><span class="hint">Leave room for Dhaka traffic.</span></label>
+              <label class="field"><span class="label">Day starts</span><input class="input" value="8:00 AM"></label>
+              <label class="field"><span class="label">Day ends</span><input class="input" value="8:00 PM"></label>
+              <label class="field"><span class="label">Free cancellation until</span><select class="input"><option>12 h before</option></select></label>
+              <label class="field"><span class="label">Hold an unpaid slot for</span><select class="input"><option>15 min</option></select></label>
+            </div>
+            <div class="col" style="gap:8px"><span class="label">Working days</span><div class="row" style="gap:6px"><span class="chip on">Sat</span><span class="chip on">Sun</span><span class="chip on">Mon</span><span class="chip on">Tue</span><span class="chip on">Wed</span><span class="chip on">Thu</span><span class="chip on">Fri</span></div></div>
+            <div class="col" style="gap:8px"><span class="label">Breaks with no start times</span><div class="row" style="gap:6px"><span class="chip on">Friday · 12:30–2:30 PM · Jumu'ah ✕</span><span class="chip">+ Add break</span></div></div>
+            <div class="col" style="gap:8px"><span class="label">Closed dates</span><div class="row" style="gap:6px"><span class="chip">Eid-ul-Fitr · about 9–12 Mar 2027 ✕</span><span class="chip">Eid-ul-Adha · about 16–19 May 2027 ✕</span><span class="chip">+ Add dates</span></div><span class="hint">Eid dates depend on the moon sighting; adjust them a few days before.</span></div>
+          </section>
+
+          <section id="payments" class="card col" style="padding:22px;gap:12px">
+            <div class="row between"><h2 class="h4">Payments</h2><div class="seg"><button class="on" type="button">Test (sandbox)</button><button type="button">Live</button></div></div>
+            <div class="row nowrap" style="gap:10px;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--warn);background:var(--warn2)"><span class="b" style="color:var(--warn)">!</span><span class="sm">Sandbox mode: no real money moves. Customers see a test-mode banner at checkout.</span></div>
+            <label class="row between"><span class="sm"><span class="pm">Card</span> <b>Stripe</b> <span class="muted">· Visa, Mastercard, Amex · charged in BDT</span></span><input class="switch" type="checkbox" checked></label>
+            <div class="panel row nowrap" style="padding:10px 12px;gap:10px"><span class="badge ok">Connected · test keys</span><span class="sm">Keys (pk_test_…, sk_test_…) and the webhook secret are set on the server, not stored here.</span></div>
+            <label class="row between"><span class="sm"><span class="pm bk">bKash</span> <b>bKash checkout</b> <span class="muted">· sandbox credentials</span></span><input class="switch" type="checkbox" checked></label>
+            <label class="row between"><span class="sm"><span class="pm ng">Nagad</span> <b>Nagad checkout</b> <span class="muted">· sandbox credentials</span></span><input class="switch" type="checkbox" checked></label>
+            <label class="row between"><span class="sm"><span class="pm lt">৳ Cash</span> <b>Cash after the job</b> <span class="muted">· the cleaner collects, then deposits</span></span><input class="switch" type="checkbox" checked></label>
+            <label class="row nowrap sm" style="gap:10px;padding-left:4px"><input class="chk" type="checkbox" checked><span>Cash only for customers with a verified mobile number</span></label>
+            <div class="row between sm"><span><b>VAT</b> <span class="muted">· 15%, included in all prices</span></span><span class="badge">BDT ৳</span></div>
+          </section>
+
+          <section id="languages" class="card col" style="padding:22px;gap:12px">
+            <h2 class="h4">Languages</h2>
+            <div class="row between"><span class="sm"><b>English</b> <span class="badge acc">Default</span></span><input class="switch" type="checkbox" checked aria-label="English enabled"></div>
+            <div class="row between"><span class="sm"><b class="bn">বাংলা</b> <span class="muted">· Bangla</span></span><input class="switch" type="checkbox" checked aria-label="Bangla enabled"></div>
+            <span class="hint">Every editor has an English and a বাংলা tab. Bangla pages show English text until it is translated, and use Bangla digits for prices and dates.</span>
+          </section>
+
+          <section id="sms" class="card col" style="padding:22px;gap:14px">
+            <h2 class="h4">SMS and email</h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
+              <label class="field"><span class="label">SMS gateway</span><select class="input"><option>[Bangladeshi SMS provider]</option></select></label>
+              <label class="field"><span class="label">Sender ID</span><input class="input" placeholder="[BRAND]"></label>
+            </div>
+            <div class="row between sm"><span><b>SMS</b> <span class="muted">· login codes, confirmations, cleaner details, reminders</span></span><span class="badge ok">Working</span></div>
+            <div class="row between sm"><span><b>Email</b> <span class="muted">· receipts for customers who give an email</span></span><span class="badge ok">Working</span></div>
+          </section>
+
+          <section id="integrations" class="card col" style="padding:22px;gap:14px">
+            <h2 class="h4">Integrations</h2>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+              <label class="field"><span class="label">Google Analytics 4 measurement ID</span><input class="input" placeholder="G-XXXXXXXXXX"><span class="hint">Loads only after cookie consent.</span></label>
+              <label class="field"><span class="label">Meta Pixel ID</span><input class="input" placeholder="[pixel id]"><span class="hint">For Facebook and Instagram ads. Also waits for consent.</span></label>
+              <label class="field"><span class="label">Google Place ID (for reviews)</span><input class="input" placeholder="ChIJ…"><span class="hint">Rating and latest reviews are read live.</span></label>
+              <label class="field"><span class="label">Facebook Page ID</span><input class="input" placeholder="[page id]"><span class="hint">Page recommendations are read live.</span></label>
+            </div>
+            <div class="col" style="gap:8px"><span class="label">Maps and address search</span><div class="seg" style="align-self:flex-start"><button class="on" type="button">Google Maps</button><button type="button">Barikoi</button></div><span class="hint">Barikoi is a Bangladeshi map provider with local address search. Keys are set on the server.</span></div>
+            <div class="row between sm"><span><b>WhatsApp</b> <span class="muted">· click-to-chat with the number above</span></span><span class="badge ok">Working</span></div>
+            <div class="row between sm"><span><b>Messenger</b> <span class="muted">· m.me link above</span></span><span class="badge ok">Working</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

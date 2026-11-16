@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin reviews</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="reviews" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Reviews</h1><button class="btn ghost sm" type="button">Ask recent customers by SMS</button></header>
+    <div class="content">
+      <div class="grid g4">
+        <div class="card kpi"><span class="sm muted">Website rating</span><span class="v">4.8 ★</span><span class="xs muted">46 approved reviews</span></div>
+        <div class="card kpi"><span class="sm muted">Google · read only</span><span class="v">[4.8] ★</span><span class="xs muted">[1,200] reviews, read live from Google</span></div>
+        <div class="card kpi"><span class="sm muted">Facebook · read only</span><span class="v">[96%]</span><span class="xs muted">recommend us, read live from the page</span></div>
+        <div class="card kpi" style="border-color:var(--warn)"><span class="sm muted">Waiting for you</span><span class="v" style="color:var(--warn)">4</span><span class="xs muted">new reviews to approve or reject</span></div>
+      </div>
+
+      <div class="tabs" role="tablist"><button class="on" type="button">To moderate (4)</button><button type="button">Approved</button><button type="button">Featured on home page</button><button type="button">Rejected</button></div>
+
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+        <article class="card col" style="padding:18px;gap:10px">
+          <div class="row between"><div class="row" style="gap:10px"><span class="stars">{{r.stars}}</span><span class="sm b">{{r.author}}</span><span class="xs muted">{{r.meta}}</span></div><span class="xs muted">{{r.when}}</span></div>
+          <sc-if value="{{r.isBn}}" hint-placeholder-val="{{false}}"><p class="bn" style="font-size:15px">{{r.text}}</p></sc-if>
+          <sc-if value="{{r.isEn}}" hint-placeholder-val="{{true}}"><div class="col" style="gap:7px"><span class="ln" style="width:96%"></span><span class="ln" style="width:84%"></span><span class="ln" style="width:{{r.last}}"></span></div></sc-if>
+          <div class="row" style="gap:8px"><button class="btn pri sm" type="button">Approve</button><button class="btn ghost sm" type="button">Reject</button><button class="btn ghost sm" type="button">★ Feature on home page</button><button class="btn ghost sm" type="button">Reply</button></div>
+        </article>
+      </sc-for>
+
+      <article class="card col" style="padding:18px;gap:10px;border-color:var(--acc)">
+        <div class="row between"><div class="row" style="gap:10px"><span class="stars">★★★☆☆</span><span class="sm b">Farhana K.</span><span class="xs muted">Sofa &amp; carpet shampoo · Rubel S. · EN</span></div><span class="xs muted">15 Nov</span></div>
+        <div class="col" style="gap:7px"><span class="ln" style="width:92%"></span><span class="ln" style="width:60%"></span></div>
+        <label class="field"><span class="label">Public reply</span><textarea class="input">Thank you for the feedback. We've called you to arrange a free second shampoo of the sofa.</textarea></label>
+        <div class="row" style="gap:8px"><button class="btn pri sm" type="button">Approve with reply</button><button class="btn ghost sm" type="button">Cancel</button></div>
+      </article>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      { stars: '★★★★★', author: 'Nusrat J.', meta: 'Deep cleaning · Rina A., Shathi K. · EN', when: '16 Nov', last: '70%' },
+      { stars: '★★★★★', author: 'Tanvir H.', meta: 'Home cleaning · Mitu R. · বাংলা', when: '16 Nov', text: 'খুব যত্ন করে কাজ করেছেন, সময়মতো এসেছেন। আবার বুক করব।' },
+      { stars: '★★★★☆', author: 'Arif M.', meta: 'Office cleaning · Kamal U. · EN', when: '15 Nov', last: '62%' }
+    ];
+    return {
+      reviews: list.map((r) => ({ ...r, isBn: Boolean(r.text), isEn: !r.text, text: r.text || '', last: r.last || '50%' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

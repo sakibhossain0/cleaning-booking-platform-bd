@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 1: location</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="1" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 1 of 8</span><h1 class="h2">Where should we clean?</h1><p class="lead">Pick your area or drop a pin. We check that we cover it and match you with the nearest team.</p></div>
+
+        <div class="card col" style="padding:24px;gap:14px">
+          <label class="field"><span class="label">Your area</span><input class="input" style="height:52px;font-size:15px" value="Gulsh"></label>
+          <ul class="card raise col" style="padding:6px;gap:2px" aria-label="Matching areas">
+            <li class="row nowrap" style="padding:10px 12px;border-radius:9px;background:var(--acc2)"><span class="ico sm">A</span><span class="col grow" style="gap:0"><span class="sm b">Gulshan 2</span><span class="xs muted">Dhaka · 1212</span></span><span class="badge ok">No travel fee</span></li>
+            <li class="row nowrap" style="padding:10px 12px"><span class="ico sm">A</span><span class="col grow" style="gap:0"><span class="sm b">Gulshan 1</span><span class="xs muted">Dhaka · 1212</span></span><span class="badge ok">No travel fee</span></li>
+            <li class="row nowrap" style="padding:10px 12px"><span class="ico sm">A</span><span class="col grow" style="gap:0"><span class="sm b">Gulshan Avenue</span><span class="xs muted">Part of Gulshan 1</span></span></li>
+          </ul>
+          <div class="row nowrap" style="gap:12px"><hr class="divider grow"><span class="xs muted b">OR DROP A PIN</span><hr class="divider grow"></div>
+          <div style="position:relative">
+            <div class="img" style="height:230px"><span>Map (Google Maps or Barikoi) with the Gulshan 2 boundary</span></div>
+            <button class="btn ghost sm" type="button" style="position:absolute;right:12px;top:12px;background:#fff">◎ Use my location</button>
+          </div>
+          <div class="row nowrap" style="gap:10px;padding:12px 14px;border-radius:11px;background:var(--ok2);color:var(--ok)"><span class="b">✓</span><span class="sm b">We clean in Gulshan 2. No travel fee for this area.</span></div>
+        </div>
+
+        <div class="card row nowrap" style="padding:14px 16px;gap:12px;border-style:dashed"><span class="ico">?</span><span class="col grow" style="gap:2px"><span class="sm b">Not in our areas yet?</span><span class="xs muted">Message us and we'll tell you when we reach your area.</span></span><a class="btn wa sm" href="#">WhatsApp</a><a class="btn ms sm" href="#">Messenger</a></div>
+
+        <div class="row between"><a class="btn ghost" href="Main.dc.html">← Back</a><a class="btn pri lg" href="Book2Service.dc.html">Continue</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="1" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

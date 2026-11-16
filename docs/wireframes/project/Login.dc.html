@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in or sign up</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="SiteHeader" active="none" hint-size="100%,112px"></dc-import>
+  <div class="container row" style="padding-block:56px;justify-content:center">
+    <div class="card raise" style="width:100%;max-width:900px;display:flex;flex-wrap:wrap;overflow:hidden">
+      <div class="col" style="flex:1 1 320px;padding:34px;gap:18px;background:linear-gradient(160deg,var(--acc),var(--accd));color:#fff">
+        <span class="eyebrow" style="color:#bdf0d6">Your account</span>
+        <h1 class="h2" style="color:#fff">Log in with your mobile number</h1>
+        <p style="color:#d6f2e4">No password to remember. We text you a 6-digit code.</p>
+        <ul class="col" style="gap:12px">
+          <sc-for list="{{perks}}" as="p" hint-placeholder-count="4">
+            <li class="row nowrap" style="gap:10px"><span class="ico sm" style="background:rgba(255,255,255,.18);color:#fff">✓</span><span class="sm">{{p}}</span></li>
+          </sc-for>
+        </ul>
+        <div class="row nowrap" style="gap:8px;margin-top:auto;padding-top:12px"><span class="stars">★★★★★</span><span class="xs" style="color:#d6f2e4">[4.8] from [1,200] Google reviews</span></div>
+      </div>
+
+      <div class="col" style="flex:1 1 380px;padding:34px;gap:16px">
+        <div class="col" style="gap:4px"><h2 class="h3">Log in or sign up</h2><p class="sm muted">New here? The same code creates your account.</p></div>
+        <div class="field">
+          <span class="label">Mobile number</span>
+          <div class="row nowrap" style="gap:8px"><span class="input" style="width:auto;flex:none;display:flex;align-items:center;background:var(--bg);font-weight:700">+880</span><input class="input" value="1XXX-XXXXXX" aria-label="Mobile number"><button class="btn ghost" type="button">Change</button></div>
+          <span class="hint">Code sent by SMS · resend in 0:42</span>
+        </div>
+        <div class="field">
+          <span class="label">6-digit code</span>
+          <div class="row nowrap" style="gap:8px">
+            <sc-for list="{{code}}" as="c" hint-placeholder-count="6">
+              <input class="input" value="{{c.v}}" aria-label="{{c.aria}}" style="width:48px;height:54px;padding:0;text-align:center;font-size:20px;font-weight:800;border-color:{{c.border}}">
+            </sc-for>
+          </div>
+          <span class="hint">The code works for 5 minutes.</span>
+        </div>
+        <label class="row nowrap sm" style="gap:10px"><input class="chk" type="checkbox" checked><span>Keep me logged in on this device</span></label>
+        <a class="btn pri lg block" href="MyBookings.dc.html">Verify and log in</a>
+        <div class="row nowrap" style="gap:12px"><hr class="divider grow"><span class="xs muted b">OR</span><hr class="divider grow"></div>
+        <a class="btn ghost block" href="#">Use email and password</a>
+        <p class="xs muted" style="text-align:center">Staff log in with email and password and go straight to the <a href="AdminDashboard.dc.html" class="accent" style="text-decoration:underline">admin panel</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const digits = ['4', '8', '1', '9', '', ''];
+    return {
+      perks: ['See upcoming visits and your cleaners', 'Reschedule, skip or cancel in a tap', 'Pay by card, bKash or Nagad and keep receipts', 'Rebook your favourite cleaner'],
+      code: digits.map((v, i) => ({ v, aria: 'Digit ' + (i + 1), border: i === 4 ? 'var(--acc)' : 'var(--line)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

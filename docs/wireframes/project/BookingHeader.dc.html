@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking header</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header class="wf" style="font-family:Inter,'Hind Siliguri',system-ui,sans-serif;color:#13201a;border-bottom:1.5px solid var(--line2)">
+  <div class="container row between nowrap" style="min-height:72px;gap:16px">
+    <a class="logo" href="Main.dc.html"><i></i>LOGO</a>
+    <nav class="steps hide-sm" aria-label="Booking steps">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+        <span class="{{s.cls}}"><b>{{s.mark}}</b>{{s.label}}</span>
+      </sc-for>
+    </nav>
+    <div class="row nowrap" style="gap:10px"><span class="sm muted hide-sm">Help: <b style="color:var(--ink)">16XXX</b></span><a class="btn wa sm" href="#">WhatsApp</a></div>
+  </div>
+  <div style="height:4px;background:var(--fill2)"><div style="height:4px;background:var(--acc);width:{{progress}}"></div></div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"int","min":1,"max":9,"default":1},"$preview":{"width":1280,"height":76}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const step = Number(this.props.step ?? 1);
+    const labels = ['Location', 'Service', 'Property', 'Team', 'Date & time', 'Extras', 'Details', 'Pay'];
+    return {
+      steps: labels.map((label, i) => {
+        const n = i + 1;
+        if (n < step) return { label, mark: '✓', cls: 'step done' };
+        if (n === step) return { label, mark: String(n), cls: 'step on' };
+        return { label, mark: String(n), cls: 'step' };
+      }),
+      progress: `${Math.round((Math.min(step, 8) / 8) * 100)}%`
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin schedule</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="schedule" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <h1 class="h3 grow">Schedule</h1>
+      <div class="row nowrap" style="gap:6px"><button class="btn ghost sm" type="button" aria-label="Previous day">‹</button><span class="b" style="min-width:150px;text-align:center">Fri 20 Nov 2026</span><button class="btn ghost sm" type="button" aria-label="Next day">›</button><button class="btn ghost sm" type="button">Today</button></div>
+      <div class="seg"><button class="on" type="button">Day</button><button type="button">Week</button></div>
+      <label class="field" style="width:170px"><span class="label" style="position:absolute;left:-9999px">Area</span><select class="input" style="height:36px"><option>All Dhaka areas</option></select></label>
+    </header>
+    <div class="content">
+      <section class="card col" style="padding:14px 16px;gap:10px;border-color:var(--warn)">
+        <div class="row between"><h2 class="h4">Without a cleaner (3)</h2><span class="xs muted">Drag a job onto a cleaner's row. Clashes, the 60-min travel buffer and the Friday prayer break are checked.</span></div>
+        <div class="row" style="gap:10px">
+          <sc-for list="{{unassigned}}" as="u" hint-placeholder-count="3">
+            <a class="card row nowrap" href="AdminBookingDetail.dc.html" style="padding:10px 12px;gap:10px;border-style:dashed;border-color:var(--warn);background:var(--warn2)"><span class="col" style="gap:0"><span class="sm b">{{u.time}} · {{u.service}}</span><span class="xs muted">{{u.where}}</span></span><span class="badge warn">needs {{u.need}}</span></a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="card" style="overflow:hidden">
+        <div class="scroll-x">
+          <div style="min-width:880px">
+            <div class="row nowrap" style="gap:0;border-bottom:1.5px solid var(--line2);background:var(--bg)">
+              <div class="xs b muted" style="width:180px;flex:none;padding:8px 12px">CLEANER</div>
+              <div class="grow" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr))">
+                <sc-for list="{{hours}}" as="h" hint-placeholder-count="12"><span class="xs b muted" style="padding:8px 4px;border-left:1px solid var(--line2);white-space:nowrap">{{h}}</span></sc-for>
+              </div>
+            </div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+              <div class="row nowrap" style="gap:0;border-bottom:1px solid var(--line2);height:60px">
+                <div class="row nowrap" style="width:180px;flex:none;padding:0 12px;gap:8px"><span class="avatar" style="width:30px;height:30px;font-size:11px">{{r.initials}}</span><span class="col" style="gap:0"><span class="sm b">{{r.name}}</span><span class="xs muted">{{r.meta}}</span></span></div>
+                <div style="position:relative;height:100%;flex:1;min-width:0;background-image:repeating-linear-gradient(to right,var(--line2) 0 1px,transparent 1px calc(100% / 12))">
+                  <span style="position:absolute;top:0;bottom:0;left:37.5%;width:16.6667%;background:repeating-linear-gradient(45deg,rgba(153,90,0,.12) 0 6px,rgba(252,239,215,.55) 6px 12px)"></span>
+                  <span class="xs b" style="position:absolute;left:37.5%;width:16.6667%;top:22px;text-align:center;color:var(--warn)">{{r.brk}}</span>
+                  <sc-for list="{{r.jobs}}" as="j" hint-placeholder-count="2">
+                    <a href="AdminBookingDetail.dc.html" class="col" style="position:absolute;top:7px;bottom:7px;left:{{j.left}};width:{{j.width}};gap:0;padding:4px 8px;border-radius:7px;overflow:hidden;background:{{j.bg}};border-left:4px solid {{j.bar}}"><span class="xs b" style="white-space:nowrap">{{j.time}}</span><span class="xs" style="white-space:nowrap">{{j.label}}</span></a>
+                  </sc-for>
+                  <sc-if value="{{r.away}}" hint-placeholder-val="{{false}}"><span class="hatch" style="position:absolute;left:0;right:0;top:7px;bottom:7px;border-radius:7px"></span><span class="sm b" style="position:absolute;left:12px;top:20px;color:var(--ink2)">On leave · 18–22 Nov</span></sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <div class="row xs muted" style="gap:18px">
+        <span class="row nowrap" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:var(--acc2);border-left:3px solid var(--acc)"></span>Paid or confirmed</span>
+        <span class="row nowrap" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#e8effd;border-left:3px solid var(--ms)"></span>Cash after the job</span>
+        <span class="row nowrap" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:var(--warn2);border-left:3px solid var(--warn)"></span>Waiting for payment</span>
+        <span class="row nowrap" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(45deg,rgba(153,90,0,.25) 0 3px,var(--warn2) 3px 6px)"></span>Jumu'ah break, Fridays 12:30–2:30 PM</span>
+        <span class="row nowrap" style="gap:6px"><span class="hatch" style="width:14px;height:10px;border-radius:3px"></span>Time off</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tone = {
+      ok: ['var(--acc2)', 'var(--acc)'],
+      cash: ['#e8effd', 'var(--ms)'],
+      pay: ['var(--warn2)', 'var(--warn)']
+    };
+    const part = (t) => {
+      const H = Number(t.slice(0, 2));
+      const m = t.slice(3);
+      const h = H % 12 || 12;
+      return { txt: m === '00' ? String(h) : `${h}:${m}`, ap: H >= 12 ? 'PM' : 'AM' };
+    };
+    const range = (a, b) => {
+      const x = part(a);
+      const y = part(b);
+      return x.ap === y.ap ? `${x.txt}–${y.txt} ${y.ap}` : `${x.txt} ${x.ap}–${y.txt} ${y.ap}`;
+    };
+    const job = (start, end, label, kind = 'ok') => {
+      const toH = (t) => Number(t.slice(0, 2)) + Number(t.slice(3)) / 60;
+      const s = toH(start);
+      const e = toH(end);
+      return {
+        time: range(start, end),
+        label,
+        left: `${((s - 8) / 12) * 100}%`,
+        width: `${((e - s) / 12) * 100}%`,
+        bg: tone[kind][0],
+        bar: tone[kind][1]
+      };
+    };
+    return {
+      hours: ['8 AM', '9', '10', '11', '12 PM', '1', '2', '3', '4', '5', '6', '7'],
+      unassigned: [
+        { time: '9:00 AM', service: 'Deep cleaning', where: 'Bashundhara R/A · 4 h', need: 2 },
+        { time: '3:00 PM', service: 'Home cleaning', where: 'Dhanmondi · 3 h · female only', need: 1 },
+        { time: '4:00 PM', service: 'Water tank', where: 'Mirpur DOHS · 2 h', need: 2 }
+      ],
+      rows: [
+        { initials: 'RA', name: 'Rina A.', meta: 'Gulshan, Banani', brk: "Jumu'ah", away: false, jobs: [job('08:00', '11:00', 'Home · Banani'), job('15:00', '18:00', 'Home · Gulshan 1', 'cash')] },
+        { initials: 'SK', name: 'Shathi K.', meta: 'Gulshan, Baridhara', brk: '', away: false, jobs: [job('09:00', '12:00', 'Deep · Baridhara'), job('15:30', '18:30', 'Home · Gulshan 2')] },
+        { initials: 'MR', name: 'Mitu R.', meta: 'Banani', brk: '', away: false, jobs: [job('08:30', '10:30', 'Kitchen · Banani'), job('14:30', '17:30', 'Home · Banani', 'pay')] },
+        { initials: 'KU', name: 'Kamal U.', meta: 'Motijheel, Dhanmondi', brk: '', away: false, jobs: [job('10:00', '12:00', 'Office · Motijheel', 'cash')] },
+        { initials: 'JH', name: 'Jamal H.', meta: 'Uttara, Mirpur', brk: '', away: false, jobs: [job('08:00', '10:00', 'Water tank · Uttara'), job('15:00', '17:00', 'Water tank · Uttara')] },
+        { initials: 'RS', name: 'Rubel S.', meta: 'Uttara', brk: '', away: false, jobs: [job('08:00', '10:00', 'Water tank · Uttara'), job('15:00', '17:00', 'Sofa · Uttara', 'pay')] },
+        { initials: 'SB', name: 'Sumi B.', meta: 'Dhanmondi', brk: '', away: true, jobs: [] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

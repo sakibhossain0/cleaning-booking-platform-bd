@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin services and pricing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="services" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar"><h1 class="h3 grow">Services &amp; pricing</h1><button class="btn pri sm" type="button">+ Add service</button></header>
+    <div class="content">
+      <div class="split" style="gap:20px">
+        <nav class="card col" style="flex:1 1 240px;max-width:280px;padding:10px;gap:4px" aria-label="Services">
+          <label class="field" style="padding:4px 4px 8px"><span class="label" style="position:absolute;left:-9999px">Filter services</span><input class="input" style="height:36px" placeholder="Filter"></label>
+          <sc-for list="{{services}}" as="s" hint-placeholder-count="10">
+            <a class="row between nowrap" href="#" style="padding:9px 10px;border-radius:8px;gap:8px;background:{{s.bg}}"><span class="col" style="gap:0"><span class="sm b">{{s.name}}</span><span class="xs muted">{{s.model}}</span></span><span class="{{s.badge}}">{{s.state}}</span></a>
+          </sc-for>
+        </nav>
+
+        <section class="main card col" style="padding:22px;gap:18px">
+          <div class="row between"><div class="row" style="gap:10px"><h2 class="h3">Deep cleaning</h2><span class="badge ok">Active</span></div><div class="row" style="gap:8px"><a class="btn ghost sm" href="ServiceDetail.dc.html">Preview page ↗</a><button class="btn pri sm" type="button">Save changes</button></div></div>
+          <div class="tabs" role="tablist"><button type="button">Content</button><button class="on" type="button">Pricing</button><button type="button">Home sizes</button><button type="button">Extras</button><button type="button">SEO</button></div>
+
+          <div class="col" style="gap:8px"><span class="label">Pricing model</span><div class="seg" style="align-self:flex-start"><button type="button">Hourly</button><button class="on" type="button">Fixed by home size</button><button type="button">Per item</button></div><span class="hint">Hourly: rate × hours × cleaners. Fixed: one price per home size. Per item: price × quantity (bathrooms, sofa seats, water tanks).</span></div>
+
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px">
+            <label class="field"><span class="label">"From" price on cards (৳)</span><input class="input" value="3,500"></label>
+            <label class="field"><span class="label">"From" label · EN</span><input class="input" value="for a 1-bed flat"></label>
+            <label class="field"><span class="label">"From" label · বাংলা</span><input class="input bn" value="১ বেডের ফ্ল্যাটের জন্য"></label>
+            <label class="field"><span class="label">Min cleaners</span><input class="input" value="2"></label>
+            <label class="field"><span class="label">Max cleaners</span><input class="input" value="4"></label>
+            <label class="field"><span class="label">VAT</span><select class="input"><option>Included (15%)</option></select></label>
+          </div>
+
+          <div class="col" style="gap:8px"><span class="label">Plans offered</span><div class="row" style="gap:18px"><label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox" checked>Just once</label><label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox">Weekly</label><label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox">Every 2 weeks</label><label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox" checked>Monthly</label><label class="row nowrap sm" style="gap:8px"><input class="chk" type="checkbox">Daily</label></div></div>
+
+          <div class="col" style="gap:8px">
+            <div class="row between"><span class="label">Home sizes, prices and suggested team</span><button class="btn ghost sm" type="button">+ Add size</button></div>
+            <div class="card scroll-x">
+              <table class="tbl">
+                <thead><tr><th>Type</th><th>Code</th><th>Label EN</th><th>Label বাংলা</th><th>Up to</th><th>Team</th><th>Price</th><th></th></tr></thead>
+                <tbody>
+                  <sc-for list="{{sizes}}" as="z" hint-placeholder-count="6">
+                    <tr><td>{{z.type}}</td><td class="b">{{z.code}}</td><td>{{z.en}}</td><td class="bn">{{z.bn}}</td><td class="sm">{{z.sqft}}</td><td class="sm">{{z.team}}</td><td class="b">{{z.price}}</td><td class="muted">⋯</td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col" style="gap:8px"><span class="label">Extras offered with this service</span>
+            <div class="row" style="gap:8px"><span class="chip on">✓ Ceiling fans</span><span class="chip on">✓ Window &amp; grill</span><span class="chip on">✓ Inside the fridge</span><span class="chip on">✓ Kitchen hood</span><span class="chip on">✓ Balcony</span><span class="chip on">✓ Cleaning supplies</span><span class="chip">Change bed sheets</span><a class="sm b accent" href="#">Manage extras →</a></div>
+          </div>
+
+          <div class="col" style="gap:10px">
+            <span class="label">Name and web address (from the Content and SEO tabs)</span>
+            <div class="grid g2" style="gap:14px">
+              <label class="field"><span class="label">Name · EN</span><input class="input" value="Deep cleaning"></label>
+              <label class="field"><span class="label">Name · বাংলা</span><input class="input bn" value="ডিপ ক্লিনিং"></label>
+              <label class="field"><span class="label">Slug</span><input class="input" value="deep-cleaning"><span class="hint">English page /services/deep-cleaning · Bangla page /bn/services/deep-cleaning</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['Home cleaning', 'Hourly · ৳350 per cleaner', 'Active'],
+      ['Deep cleaning', 'Fixed by home size · from ৳3,500', 'Active'],
+      ['Kitchen cleaning', 'Fixed · ৳1,800', 'Active'],
+      ['Bathroom cleaning', 'Per bathroom · ৳800', 'Active'],
+      ['Sofa & carpet shampoo', 'Per seat or sq ft · from ৳300', 'Active'],
+      ['Water tank cleaning', 'Per tank · ৳1,500', 'Active'],
+      ['Office cleaning', 'Hourly · ৳400 per cleaner', 'Active'],
+      ['Move-in / move-out', 'Fixed by home size · from ৳4,000', 'Active'],
+      ['Post-construction', 'Per sq ft · ৳12', 'Active'],
+      ['Part-time maid', 'Monthly package · from ৳3,500', 'Hidden']
+    ];
+    return {
+      services: list.map(([name, model, state], i) => ({
+        name, model, state,
+        bg: i === 1 ? 'var(--acc2)' : 'transparent',
+        badge: state === 'Active' ? 'badge ok' : 'badge'
+      })),
+      sizes: [
+        { type: 'Flat', code: '1bed', en: '1 bed flat', bn: '১ বেডের ফ্ল্যাট', sqft: '700 sq ft', team: '2 × 3 h', price: '৳3,500' },
+        { type: 'Flat', code: '2bed', en: '2 bed flat', bn: '২ বেডের ফ্ল্যাট', sqft: '1,100 sq ft', team: '2 × 4 h', price: '৳4,500' },
+        { type: 'Flat', code: '3bed', en: '3 bed flat', bn: '৩ বেডের ফ্ল্যাট', sqft: '1,600 sq ft', team: '3 × 4 h', price: '৳6,000' },
+        { type: 'Flat', code: '4bed', en: '4 bed flat', bn: '৪ বেডের ফ্ল্যাট', sqft: '2,400 sq ft', team: '3 × 5 h', price: '৳8,000' },
+        { type: 'Duplex', code: 'duplex', en: 'Duplex or house', bn: 'ডুপ্লেক্স বা বাড়ি', sqft: '4,000 sq ft', team: '4 × 6 h', price: 'from ৳10,000' },
+        { type: 'Office', code: 'upto-1000sqft', en: 'Office up to 1,000 sq ft', bn: '১,০০০ বর্গফুট পর্যন্ত অফিস', sqft: '1,000 sq ft', team: '2 × 3 h', price: '৳4,000' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

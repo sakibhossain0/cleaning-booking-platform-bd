@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Mobile booking in Bangla: date and time</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf bn" style="width:390px;height:844px;overflow:hidden;position:relative;background:var(--bg);display:flex;flex-direction:column;font-family:'Hind Siliguri',Inter,sans-serif">
+  <header style="background:#fff;border-bottom:1.5px solid var(--line2);flex:none">
+    <div class="row between nowrap" style="height:56px;padding:0 12px">
+      <a class="ico" href="MobileHome.dc.html" aria-label="পেছনে যান" style="font-size:16px">‹</a>
+      <span class="col" style="gap:0;align-items:center"><span class="xs muted b">ধাপ ৫/৮</span><span class="b">তারিখ ও সময়</span></span>
+      <a class="ico" href="MobileHome.dc.html" aria-label="বুকিং বন্ধ করুন" style="font-size:14px">✕</a>
+    </div>
+    <div style="height:4px;background:var(--fill2)"><div style="height:4px;width:62%;background:var(--acc)"></div></div>
+  </header>
+
+  <section class="col" style="padding:16px;gap:10px;flex:none">
+    <div class="row between nowrap"><span class="b">নভেম্বর ২০২৬</span><a class="sm b accent" href="#">ক্যালেন্ডার</a></div>
+    <div class="row nowrap" style="gap:8px;overflow:hidden">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+        <button class="{{d.cls}}" type="button" disabled="{{d.full}}" style="flex:none;width:52px;height:64px;flex-direction:column;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:0"><span class="xs" style="font-weight:600">{{d.wd}}</span><span style="font-size:17px;font-weight:700">{{d.n}}</span></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="col" style="padding:4px 16px 130px;gap:14px;flex:1;overflow:hidden">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div class="col" style="gap:8px">
+        <span class="label">{{g.title}}</span>
+        <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <sc-for list="{{g.slots}}" as="s" hint-placeholder-count="6">
+            <button class="{{s.cls}}" type="button" disabled="{{s.disabled}}" style="min-height:44px">{{s.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <span class="hint">২ জন ক্লিনার ৩ ঘণ্টা ফাঁকা আছেন এমন সময় দেখানো হচ্ছে। ঢাকার সময়।</span>
+  </section>
+
+  <div class="col" style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;background:#fff;border-top:1.5px solid var(--line);gap:10px;box-shadow:0 -6px 16px rgba(0,0,0,.06)">
+    <div class="row between nowrap"><span class="col" style="gap:0"><span class="xs muted">২ জন × ৩ ঘণ্টা · শনি ২১, সকাল ১০:০০</span><span class="b" style="font-size:19px;color:var(--accd)">৳২,১০০</span></span><a class="sm b accent" href="#">বিস্তারিত</a></div>
+    <a class="btn pri lg block" href="Book6Extras.dc.html">এগিয়ে যান</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [
+      ['শনি', '২১', 'chip on', false],
+      ['রবি', '২২', 'chip', false],
+      ['সোম', '২৩', 'chip', false],
+      ['মঙ্গল', '২৪', 'chip', false],
+      ['বুধ', '২৫', 'chip', false],
+      ['বৃহঃ', '২৬', 'chip', true]
+    ].map(([wd, n, cls, full]) => ({ wd, n, cls, full }));
+    const taken = ['১১:০০', '১২:০০'];
+    const slot = (t) => ({ label: t, cls: t === '১০:০০' ? 'chip on' : 'chip', disabled: taken.includes(t) });
+    return {
+      days,
+      groups: [
+        { title: 'সকাল', slots: ['৮:০০', '৮:৩০', '৯:০০', '৯:৩০', '১০:০০', '১০:৩০', '১১:০০', '১১:৩০', '১২:০০'].map(slot) },
+        { title: 'দুপুর ও বিকাল', slots: ['১২:৩০', '১:০০', '১:৩০', '২:০০', '২:৩০', '৩:০০'].map(slot) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

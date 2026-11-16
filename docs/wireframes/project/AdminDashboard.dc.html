@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf app" style="min-height:100%">
+  <div class="side-wrap"><dc-import name="AdminSidebar" active="dashboard" hint-size="100%,820px"></dc-import></div>
+  <div class="app-main">
+    <header class="topbar">
+      <div class="col grow" style="gap:2px"><span class="xs muted">Monday 16 November 2026 · Dhaka</span><h1 class="h3">Good morning, [Admin name]</h1></div>
+      <label class="field" style="width:300px"><span class="label" style="position:absolute;left:-9999px">Search</span><input class="input" style="height:38px" placeholder="Search bookings, customers, mobile"></label>
+      <a class="btn pri sm" href="AdminBookingDetail.dc.html">+ New booking</a>
+    </header>
+    <div class="content">
+      <div class="grid g4">
+        <div class="card kpi"><span class="sm muted">Bookings today</span><span class="v">14</span><span class="xs" style="color:var(--ok)">▲ 3 more than last Monday</span></div>
+        <div class="card kpi"><span class="sm muted">Revenue this month</span><span class="v">৳3,84,500</span><span class="xs muted">paid · VAT included</span></div>
+        <a class="card kpi" href="AdminBookings.dc.html" style="border-color:var(--warn)"><span class="sm muted">Jobs without cleaners</span><span class="v" style="color:var(--warn)">3</span><span class="xs b" style="color:var(--warn)">Assign now →</span></a>
+        <a class="card kpi" href="AdminReports.dc.html"><span class="sm muted">Cash held by cleaners</span><span class="v">৳18,600</span><span class="xs muted">4 cleaners still to deposit</span></a>
+      </div>
+
+      <div class="grid g2">
+        <section class="card col" style="padding:18px;gap:14px">
+          <div class="row between"><h2 class="h4">Revenue, last 30 days</h2><div class="seg"><button class="on" type="button">Revenue</button><button type="button">Bookings</button></div></div>
+          <div class="row nowrap" style="align-items:flex-end;gap:4px;height:180px;border-bottom:1.5px solid var(--line2)">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+              <span class="{{b.cls}}" style="flex:1;height:{{b.h}}"></span>
+            </sc-for>
+          </div>
+          <div class="row between xs muted"><span>17 Oct</span><span>1 Nov</span><span>16 Nov</span></div>
+        </section>
+        <section class="card col" style="padding:18px;gap:14px">
+          <div class="row between"><h2 class="h4">How customers pay, this month</h2><span class="badge warn">Stripe in test mode</span></div>
+          <sc-for list="{{pay}}" as="p" hint-placeholder-count="4">
+            <div class="col" style="gap:6px"><div class="row between nowrap sm"><span class="row nowrap" style="gap:8px"><span class="{{p.cls}}" style="min-width:58px">{{p.name}}</span><span class="muted">{{p.note}}</span></span><span class="b">{{p.share}}</span></div><span class="track"><span class="hbar" style="width:{{p.share}}"></span></span></div>
+          </sc-for>
+          <span class="xs muted">Card payments stay in the Stripe sandbox until you switch to live in Settings.</span>
+        </section>
+      </div>
+
+      <section class="card" style="overflow:hidden">
+        <div class="row between" style="padding:16px 18px"><h2 class="h4">Today's jobs</h2><a class="btn ghost sm" href="AdminSchedule.dc.html">Open schedule</a></div>
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Area</th><th>Cleaners</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
+                <tr><td class="b">{{j.time}}</td><td>{{j.customer}}</td><td>{{j.service}}</td><td>{{j.area}}</td><td>{{j.team}}</td><td><span class="{{j.badge}}">{{j.status}}</span></td><td><a class="btn ghost sm" href="AdminBookingDetail.dc.html">{{j.action}}</a></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid g3">
+        <section class="card col" style="padding:18px;gap:10px">
+          <h2 class="h4">Needs attention</h2>
+          <a class="row between sm" href="AdminBookings.dc.html"><span>Jobs without cleaners</span><span class="badge warn">3</span></a>
+          <a class="row between sm" href="AdminBookings.dc.html"><span>bKash or Nagad payments not finished</span><span class="badge warn">2</span></a>
+          <a class="row between sm" href="AdminReports.dc.html"><span>Cash to deposit</span><span class="badge warn">4</span></a>
+          <a class="row between sm" href="AdminReviews.dc.html"><span>Reviews to moderate</span><span class="badge">4</span></a>
+          <a class="row between sm" href="AdminMessages.dc.html"><span>New messages and quotes</span><span class="badge acc">5</span></a>
+        </section>
+        <section class="card col" style="padding:18px;gap:8px">
+          <h2 class="h4">Next 7 days</h2>
+          <sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+            <div class="row nowrap sm" style="gap:10px"><span style="width:56px" class="muted">{{w.day}}</span><span class="track grow"><span class="hbar" style="width:{{w.load}}"></span></span><span class="b" style="width:24px;text-align:right">{{w.n}}</span></div>
+          </sc-for>
+        </section>
+        <section class="card col" style="padding:18px;gap:10px">
+          <h2 class="h4">Team today</h2>
+          <div class="row between sm"><span>Working</span><span class="b">18 cleaners (11 female, 7 male)</span></div>
+          <div class="row between sm"><span>On leave</span><span class="b">1 (Sumi B.)</span></div>
+          <div class="row between sm"><span>Hours booked</span><span class="b">96 of 128 h</span></div>
+          <span class="track"><span class="hbar" style="width:75%"></span></span>
+          <a class="btn ghost sm" href="AdminCleaners.dc.html" style="align-self:flex-start">Manage cleaners</a>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const values = [42, 55, 38, 61, 70, 48, 30, 52, 66, 74, 58, 45, 35, 60, 72, 80, 63, 50, 41, 57, 69, 77, 62, 54, 47, 65, 73, 85, 68, 59];
+    return {
+      bars: values.map((v, i) => ({ h: `${v}%`, cls: i === values.length - 1 ? 'bar on' : 'bar' })),
+      pay: [
+        { cls: 'pm', name: 'Card', note: 'Stripe', share: '41%' },
+        { cls: 'pm bk', name: 'bKash', note: 'app or USSD', share: '33%' },
+        { cls: 'pm lt', name: 'Cash', note: 'after the job', share: '15%' },
+        { cls: 'pm ng', name: 'Nagad', note: 'app', share: '11%' }
+      ],
+      jobs: [
+        { time: '8:00 AM', customer: 'Nusrat J.', service: 'Deep cleaning', area: 'Banani', team: 'Rina A., Shathi K.', status: 'In progress', badge: 'badge acc', action: 'Open' },
+        { time: '9:00 AM', customer: 'Tanvir H.', service: 'Home · weekly', area: 'Gulshan 2', team: 'Mitu R.', status: 'Confirmed', badge: 'badge ok', action: 'Open' },
+        { time: '10:30 AM', customer: 'Farhana K.', service: 'Sofa & carpet', area: 'Dhanmondi', team: '—', status: 'No cleaner', badge: 'badge warn', action: 'Assign' },
+        { time: '12:00 PM', customer: 'Arif M.', service: 'Office cleaning', area: 'Motijheel', team: 'Kamal U.', status: 'Confirmed', badge: 'badge ok', action: 'Open' },
+        { time: '2:00 PM', customer: 'Sabrina R.', service: 'Water tank', area: 'Uttara', team: 'Jamal H., Rubel S.', status: 'Cash after job', badge: 'badge', action: 'Open' },
+        { time: '4:00 PM', customer: 'Imran C.', service: 'Move-out', area: 'Mirpur DOHS', team: '—', status: 'No cleaner', badge: 'badge warn', action: 'Assign' }
+      ],
+      week: [
+        { day: 'Tue 17', n: 12, load: '60%' },
+        { day: 'Wed 18', n: 14, load: '70%' },
+        { day: 'Thu 19', n: 16, load: '80%' },
+        { day: 'Fri 20', n: 9, load: '45%' },
+        { day: 'Sat 21', n: 19, load: '95%' },
+        { day: 'Sun 22', n: 15, load: '75%' },
+        { day: 'Mon 23', n: 13, load: '65%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

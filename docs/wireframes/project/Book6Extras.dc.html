@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking step 6: extras</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf" style="background:var(--bg);min-height:100%">
+  <dc-import name="BookingHeader" step="6" hint-size="100%,76px"></dc-import>
+  <div class="container" style="padding-block:32px 48px">
+    <div class="split">
+      <main class="main">
+        <div class="col" style="gap:6px"><span class="eyebrow">Step 6 of 8</span><h1 class="h2">Extras and preferences</h1><p class="lead">Add anything beyond a regular clean. Extras that take longer extend the visit.</p></div>
+
+        <div class="card col" style="padding:24px;gap:14px">
+          <span class="label">Extras for home cleaning</span>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px">
+            <sc-for list="{{extras}}" as="e" hint-placeholder-count="8">
+              <label class="{{e.cls}}" style="flex-direction:row;align-items:center;gap:12px;cursor:pointer">
+                <input class="chk" type="checkbox" checked="{{e.on}}">
+                <span class="col grow" style="gap:2px"><span class="b">{{e.name}}</span><span class="xs muted">{{e.note}}</span></span>
+                <sc-if value="{{e.hasQty}}" hint-placeholder-val="{{false}}"><span class="stepper"><button type="button" aria-label="One fewer" style="width:30px;height:30px;font-size:15px">−</button><span style="min-width:30px;font-size:14px">{{e.qty}}</span><button type="button" aria-label="One more" style="width:30px;height:30px;font-size:15px">+</button></span></sc-if>
+                <span class="sm b" style="white-space:nowrap">{{e.price}}</span>
+              </label>
+            </sc-for>
+          </div>
+          <div class="row nowrap" style="gap:10px;padding:12px 14px;border-radius:11px;background:var(--ok2);color:var(--ok)"><span class="b">✓</span><span class="sm b">3 fans add 30 min. Your 10:00 AM start still fits: the visit now ends at 1:30 PM.</span></div>
+        </div>
+
+        <div class="card col" style="padding:24px;gap:12px">
+          <div class="col" style="gap:4px"><span class="label">Who should come?</span><span class="xs muted">We only offer times when cleaners who match your choice are free.</span></div>
+          <div class="seg" role="radiogroup" aria-label="Cleaner preference" style="align-self:flex-start"><button type="button">Any cleaner</button><button class="on" type="button">Female cleaners only</button><button type="button">Male cleaners only</button></div>
+        </div>
+
+        <div class="card col" style="padding:24px;gap:16px">
+          <label class="field"><span class="label">Special requests</span><textarea class="input" placeholder="e.g. focus on the kitchen; please don't wash the curtains">Please focus on the kitchen and the balcony grill.</textarea><span class="hint">Shared with your cleaners before the visit.</span></label>
+          <label class="row nowrap" style="gap:10px"><input class="chk" type="checkbox"><span class="sm"><b>Same cleaner as last time</b> <span class="muted">· for returning customers, when she or he is free</span></span></label>
+        </div>
+
+        <div class="row between"><a class="btn ghost" href="Book5Time.dc.html">← Back</a><a class="btn pri lg" href="Book7Details.dc.html">Continue</a></div>
+      </main>
+      <aside class="side"><dc-import name="BookingSummary" upto="6" hint-size="100%,560px"></dc-import></aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      { name: 'Ceiling fans', note: '৳100 each · +10 min each', price: '৳300', on: true, qty: 3 },
+      { name: 'Cleaning supplies', note: 'We bring mops, cloths and safe chemicals', price: '৳200', on: true },
+      { name: 'Window & grill', note: '৳80 per window · +10 min each', price: '৳80 each', on: false },
+      { name: 'Inside the fridge', note: '+20 min', price: '৳300', on: false },
+      { name: 'Kitchen hood (chimney)', note: 'Degreasing · +30 min', price: '৳500', on: false },
+      { name: 'Balcony', note: 'Floor, grill and railing · +30 min', price: '৳300', on: false },
+      { name: 'Inside kitchen cabinets', note: 'Empty cabinets only · +40 min', price: '৳400', on: false },
+      { name: 'Change bed sheets', note: 'Per bed · +5 min', price: '৳50 each', on: false }
+    ];
+    return {
+      extras: list.map((e) => ({ ...e, hasQty: Boolean(e.qty), cls: e.on ? 'opt on' : 'opt' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

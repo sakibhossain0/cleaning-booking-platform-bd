@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wf.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wf">
+  <dc-import name="SiteHeader" active="contact" hint-size="100%,112px"></dc-import>
+
+  <section class="hero-band">
+    <div class="container col" style="padding-block:36px;gap:10px">
+      <nav class="sm muted" aria-label="Breadcrumb"><a href="Main.dc.html">Home</a> / Contact</nav>
+      <h1 class="h1" style="font-size:40px">Contact us</h1>
+      <p class="lead" style="max-width:640px">Questions, a quote for a big job, or help with a booking. Call 16XXX, message us on WhatsApp or Messenger, or use the form.</p>
+    </div>
+  </section>
+
+  <section class="container grid g2" style="padding-block:44px 56px;gap:32px;align-items:start">
+    <form class="card col" style="padding:24px;gap:14px">
+      <div class="seg" role="tablist" style="align-self:flex-start"><button class="on" type="button">General question</button><button type="button">Request a quote</button></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+        <label class="field"><span class="label">Name *</span><input class="input" placeholder="Your name"></label>
+        <label class="field"><span class="label">Mobile number *</span><input class="input" placeholder="+880 1XXX-XXXXXX"></label>
+        <label class="field"><span class="label">Email (optional)</span><input class="input" type="email" placeholder="you@example.com"></label>
+        <label class="field"><span class="label">Best way to reach you</span><select class="input"><option>Phone call</option><option>WhatsApp</option><option>Messenger</option><option>Email</option></select></label>
+        <label class="field"><span class="label">Service (optional)</span><select class="input"><option>Choose a service</option><option>Office cleaning</option><option>Post-construction</option></select></label>
+        <label class="field"><span class="label">Area</span><select class="input"><option>Choose your area</option><option>Gulshan 2</option><option>Tejgaon</option></select></label>
+      </div>
+      <label class="field"><span class="label">Message *</span><textarea class="input" placeholder="Tell us what you need, e.g. office size in sq ft"></textarea></label>
+      <label class="row nowrap sm" style="gap:10px;align-items:flex-start"><input class="chk" type="checkbox"><span>I agree to the <a href="#" class="accent" style="text-decoration:underline">privacy policy</a> and to being contacted about this request. *</span></label>
+      <button class="btn pri lg" type="button" style="align-self:flex-start">Send message</button>
+      <p class="xs muted">We reply within one working day, usually much sooner on WhatsApp.</p>
+    </form>
+
+    <div class="col" style="gap:16px">
+      <div class="card raise col" style="padding:20px;gap:12px">
+        <h2 class="h4">Talk to us directly</h2>
+        <div class="row nowrap"><span class="ico">☎</span><span class="col" style="gap:0"><span class="sm b">Hotline 16XXX</span><span class="xs muted">Every day, 8 AM–8 PM</span></span></div>
+        <div class="row nowrap"><span class="ico">W</span><span class="col" style="gap:0"><span class="sm b">WhatsApp +880 1XXX-XXXXXX</span><span class="xs muted">Replies within minutes</span></span></div>
+        <div class="row nowrap"><span class="ico">m</span><span class="col" style="gap:0"><span class="sm b">Messenger m.me/[brand]</span><span class="xs muted">From our Facebook page</span></span></div>
+        <div class="row nowrap"><span class="ico">@</span><span class="col" style="gap:0"><span class="sm b">hello@[brand].com.bd</span><span class="xs muted">For quotes and invoices</span></span></div>
+        <div class="row nowrap"><span class="ico">⌂</span><span class="col" style="gap:0"><span class="sm b">[Road], Gulshan 1, Dhaka 1212</span><span class="xs muted">Office visits by appointment</span></span></div>
+        <div class="row" style="gap:10px;margin-top:4px"><a class="btn pri" href="#">Call 16XXX</a><a class="btn wa" href="#">WhatsApp</a><a class="btn ms" href="#">Messenger</a></div>
+      </div>
+      <div class="img" style="height:300px"><span>Map: our office in Gulshan 1</span></div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
