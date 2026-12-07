@@ -16,7 +16,7 @@ const userSchema = new Schema(
     // Guest checkout creates the user from the booking form (isGuest: true). Logging in later
     // with the same mobile number shows their bookings.
     isGuest: { type: Boolean, default: false },
-    passwordHash: { type: String, select: false }, // staff use a password; customers use SMS codes
+    passwordHash: { type: String, select: false }, // bcrypt hash of the password, never the password itself
     otp: {
       codeHash: { type: String, select: false }, // hashed 6-digit SMS code
       expiresAt: { type: Date, select: false },
