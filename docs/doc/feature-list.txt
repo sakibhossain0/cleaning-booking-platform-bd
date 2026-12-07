@@ -6,12 +6,19 @@ Stack     : MERN (MongoDB, Express, React, Node.js)
 Market    : Dhaka, Bangladesh
 Languages : English (default) and Bangla (বাংলা)
 Payments  : Card through Stripe (sandbox / test mode), bKash, Nagad, cash after the job
-Updated   : 16 November 2026
+Updated   : 8 December 2026
 
 Status
 - Done: database schema (12 MongoDB collections), Mongoose models in server/models (40 checks
   pass on MongoDB 8.2), wireframes for 30 screens in docs/images/wireframes.
-- Not built yet: Express API, React frontend, live payment and SMS integrations.
+- Built (Express API in server/, React website in client/):
+  user management (register, log in, log out, my account, customer and admin roles),
+  services list with a photo on every service and a category filter, and admin service
+  management: add a service, change its price or picture, hide or show it (section 1.2 and 7.5),
+  contact form and admin messages inbox (section 1.4 and 7.11).
+  This version logs in with mobile number + password; SMS-code login comes later.
+- Not built yet: booking flow, payments, reviews, the other admin pages, live payment and SMS
+  integrations.
 
 Every feature below is drawn in the wireframes and backed by the schema
 (docs/schema.html and docs/database-schema.md).
