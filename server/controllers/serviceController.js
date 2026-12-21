@@ -1,4 +1,4 @@
-import { Service } from '../models/index.js';
+import { Addon, Service, makeSlug } from '../models/index.js';
 
 // GET /api/services?category=home
 // Everyone can see the visible services. The category filter is optional.
@@ -18,6 +18,13 @@ export async function getAllServices(req, res) {
   res.json(services);
 }
 
+// GET /api/services/addons
+// Extras the customer can add on the booking page: ceiling fans, inside the fridge ...
+export async function getAddons(req, res) {
+  const addons = await Addon.find({ isActive: true }).sort({ sortOrder: 1 });
+  res.json(addons);
+}
+
 // POST /api/services  (admin)
 // Adds a service with a price per hour and an optional picture. The 10 starting services come from seed.js.
 export async function createService(req, res) {
@@ -27,7 +34,7 @@ export async function createService(req, res) {
   }
 
   // The slug is the name used in web addresses: "Window cleaning" -> "window-cleaning"
-  const slug = nameEn.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const slug = makeSlug(nameEn);
   if (await Service.findOne({ slug })) {
     return res.status(400).json({ message: 'A service with this name already exists' });
   }

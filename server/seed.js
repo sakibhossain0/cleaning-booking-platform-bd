@@ -1,10 +1,25 @@
-// Puts starting data in the database: the admin account, the 10 services and 2 sample messages.
+// Puts starting data in the database: the admin account, the 10 services, the extras, the Dhaka
+// areas, the cleaners, 2 promo codes, the settings and 2 sample messages.
 // Run it with:  npm run seed
-// Careful: it first deletes the services and contact messages that are already there.
+// Careful: it deletes the old data first, bookings, payments and reviews too.
+// Customer accounts are kept.
 import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import { ContactMessage, Service, User } from './models/index.js';
+import {
+  Addon,
+  Booking,
+  Cleaner,
+  ContactMessage,
+  Payment,
+  Promotion,
+  Review,
+  Service,
+  ServiceArea,
+  Setting,
+  User,
+  makeSlug,
+} from './models/index.js';
 
 dotenv.config({ quiet: true });
 
@@ -147,13 +162,100 @@ const messages = [
   },
 ];
 
+// Extras for the booking page. Each one has a fixed price in Taka.
+const addons = [
+  { code: 'ceiling-fans', name: { en: 'Ceiling fans', bn: 'সিলিং ফ্যান' }, price: 300 },
+  { code: 'windows-grills', name: { en: 'Windows and grills', bn: 'জানালা ও গ্রিল' }, price: 500 },
+  { code: 'inside-fridge', name: { en: 'Inside the fridge', bn: 'ফ্রিজের ভেতর' }, price: 400 },
+  { code: 'kitchen-hood', name: { en: 'Kitchen hood', bn: 'কিচেন হুড' }, price: 500 },
+  { code: 'balcony', name: { en: 'Balcony', bn: 'বারান্দা' }, price: 300 },
+  { code: 'inside-cabinets', name: { en: 'Inside the cabinets', bn: 'কেবিনেটের ভেতর' }, price: 400 },
+  { code: 'bed-sheets', name: { en: 'Change the bed sheets', bn: 'বিছানার চাদর বদল' }, price: 200 },
+  { code: 'supplies', name: { en: 'We bring the cleaning supplies', bn: 'পরিষ্কারের জিনিস আমরা আনব' }, price: 300 },
+];
+
+// Dhaka areas we serve. The travel fee is added to every booking in that area.
+const areas = [
+  { name: { en: 'Gulshan 1', bn: 'গুলশান ১' }, travelFee: 0 },
+  { name: { en: 'Gulshan 2', bn: 'গুলশান ২' }, travelFee: 0 },
+  { name: { en: 'Banani', bn: 'বনানী' }, travelFee: 0 },
+  { name: { en: 'Baridhara', bn: 'বারিধারা' }, travelFee: 0 },
+  { name: { en: 'Bashundhara R/A', bn: 'বসুন্ধরা আ/এ' }, travelFee: 100 },
+  { name: { en: 'Dhanmondi', bn: 'ধানমন্ডি' }, travelFee: 100 },
+  { name: { en: 'Mohammadpur', bn: 'মোহাম্মদপুর' }, travelFee: 150 },
+  { name: { en: 'Mirpur', bn: 'মিরপুর' }, travelFee: 150 },
+  { name: { en: 'Motijheel', bn: 'মতিঝিল' }, travelFee: 150 },
+  { name: { en: 'Uttara', bn: 'উত্তরা' }, travelFee: 200 },
+];
+
+// Show the areas and the extras in the order they are written above
+areas.forEach((area, i) => {
+  area.slug = makeSlug(area.name.en); // "Gulshan 2" -> "gulshan-2"
+  area.sortOrder = i + 1;
+});
+addons.forEach((addon, i) => {
+  addon.sortOrder = i + 1;
+});
+
+// The cleaning team. Only the last 4 digits of each NID are stored.
+const cleaners = [
+  { name: 'Rina Akter', phone: '+8801700000001', gender: 'female', nidLast4: '4821' },
+  { name: 'Shathi Khatun', phone: '+8801700000002', gender: 'female', nidLast4: '1937' },
+  { name: 'Mitu Rahman', phone: '+8801700000003', gender: 'female', nidLast4: '6604' },
+  { name: 'Sumi Begum', phone: '+8801700000004', gender: 'female', nidLast4: '2258' },
+  { name: 'Kamal Uddin', phone: '+8801700000005', gender: 'male', nidLast4: '7310' },
+  { name: 'Jamal Hossain', phone: '+8801700000006', gender: 'male', nidLast4: '5149' },
+];
+const checkedOn = new Date('2026-11-01'); // the day their NID and police checks were done
+for (const cleaner of cleaners) {
+  cleaner.verification = { nidLast4: cleaner.nidLast4, nidVerifiedAt: checkedOn, policeClearanceAt: checkedOn };
+  cleaner.joinedAt = checkedOn;
+}
+
+// Promo codes customers can type on the booking page
+const promotions = [
+  {
+    code: 'WELCOME10',
+    name: { en: 'Welcome offer: 10% off', bn: 'স্বাগতম অফার: ১০% ছাড়' },
+    percentOff: 10,
+    maxDiscount: 500,
+    showOnWebsite: true, // shown on the home page
+  },
+  {
+    code: 'SAVE200',
+    name: { en: '৳200 off orders of ৳2,000 or more', bn: '৳২,০০০ বা তার বেশি অর্ডারে ৳২০০ ছাড়' },
+    amountOff: 200,
+    minOrder: 2000,
+  },
+];
+
+// Business details shown on the website. The admin adds the hotline and the WhatsApp number
+// on the Settings page.
+const settings = { _id: 'site', business: { name: 'CleanDhaka', address: 'Gulshan 2, Dhaka 1212' } };
+
 await mongoose.connect(process.env.MONGO_URI);
 
-await Service.deleteMany({});
-await Service.insertMany(services);
+// Bookings point to services and areas, so the old bookings, payments and reviews are removed too,
+// and the customers' booking counts start again from 0
+await Booking.deleteMany({});
+await Payment.deleteMany({});
+await Review.deleteMany({});
+await User.updateMany({ role: 'customer' }, { stats: { bookings: 0, totalSpent: 0 } });
 
-await ContactMessage.deleteMany({});
-await ContactMessage.insertMany(messages);
+// Empty each collection, then fill it with the data above
+const collections = [
+  [Service, services],
+  [Addon, addons],
+  [ServiceArea, areas],
+  [Cleaner, cleaners],
+  [Promotion, promotions],
+  [Setting, [settings]],
+  [ContactMessage, messages],
+];
+for (const [Model, data] of collections) {
+  await Model.deleteMany({});
+  await Model.insertMany(data);
+}
 
 // Create the admin again with a fresh password hash
 await User.deleteOne({ phone: ADMIN.phone });
@@ -164,5 +266,5 @@ await User.create({
   passwordHash: await bcrypt.hash(ADMIN.password, 10),
 });
 
-console.log(`Added ${services.length} services, ${messages.length} messages and the admin account`);
+console.log('Database ready: services, extras, areas, cleaners, promo codes, settings, messages and the admin account');
 await mongoose.disconnect();

@@ -179,17 +179,21 @@ bookingSchema.pre('save', function recordStatus() {
 });
 
 /**
- * Bookings that overlap startAt–endAt for one cleaner, with a travel buffer on both sides
- * (60 minutes by default in Dhaka traffic). Used by the time-slot picker and when assigning cleaners.
+ * Active bookings that overlap startAt–endAt, with a travel buffer on both sides
+ * (60 minutes in Dhaka traffic). With a cleanerId: only that cleaner's jobs (when the admin
+ * assigns cleaners). With null: every job (when a customer books, to count the busy cleaners).
  */
 bookingSchema.statics.findClashes = function findClashes(cleanerId, startAt, endAt, bufferMinutes = 0) {
   const buffer = bufferMinutes * 60 * 1000;
-  return this.find({
-    assignedCleaners: cleanerId,
+  const filter = {
     status: { $in: ACTIVE_STATUSES },
     startAt: { $lt: new Date(endAt.getTime() + buffer) },
     endAt: { $gt: new Date(startAt.getTime() - buffer) },
-  });
+  };
+  if (cleanerId) {
+    filter.assignedCleaners = cleanerId;
+  }
+  return this.find(filter);
 };
 
 bookingSchema.index({ startAt: 1, status: 1 }); // upcoming / completed lists, calendar

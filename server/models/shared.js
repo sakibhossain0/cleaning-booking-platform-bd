@@ -81,6 +81,11 @@ export function normaliseBdMobile(input) {
   return BD_MOBILE.test(e164) ? e164 : null;
 }
 
+/** "Gulshan 2" → "gulshan-2". The slug is the name used in web addresses. */
+export function makeSlug(text) {
+  return String(text).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 // GeoJSON point, [longitude, latitude], from Google Maps or Barikoi.
 export const pointSchema = new Schema(
   {

@@ -50,6 +50,16 @@ promotionSchema.methods.discountFor = function discountFor(subtotal) {
   return Math.min(discount, subtotal);
 };
 
+/** True if the code can be used now: switched on, started, not ended and not used up. */
+promotionSchema.methods.isUsable = function isUsable() {
+  const now = new Date();
+  if (!this.isActive) return false;
+  if (this.startsAt && this.startsAt > now) return false;
+  if (this.endsAt && this.endsAt < now) return false;
+  if (this.usageLimit && this.usedCount >= this.usageLimit) return false;
+  return true;
+};
+
 promotionSchema.index(
   { code: 1 },
   { unique: true, partialFilterExpression: { code: { $type: 'string' } } },
