@@ -6,19 +6,32 @@ Stack     : MERN (MongoDB, Express, React, Node.js)
 Market    : Dhaka, Bangladesh
 Languages : English (default) and Bangla (বাংলা)
 Payments  : Card through Stripe (sandbox / test mode), bKash, Nagad, cash after the job
-Updated   : 8 December 2026
+Updated   : 18 December 2026
 
 Status
 - Done: database schema (12 MongoDB collections), Mongoose models in server/models (40 checks
   pass on MongoDB 8.2), wireframes for 30 screens in docs/images/wireframes.
 - Built (Express API in server/, React website in client/):
-  user management (register, log in, log out, my account, customer and admin roles),
-  services list with a photo on every service and a category filter, and admin service
-  management: add a service, change its price or picture, hide or show it (section 1.2 and 7.5),
-  contact form and admin messages inbox (section 1.4 and 7.11).
-  This version logs in with mobile number + password; SMS-code login comes later.
-- Not built yet: booking flow, payments, reviews, the other admin pages, live payment and SMS
-  integrations.
+  - user management: register, log in, log out, my account, customer and admin roles
+  - home page with a quick-booking box, offers, how it works, areas and approved reviews (1.1)
+  - services list with a photo on every service, a category filter and Book now (1.2)
+  - contact form with the hotline, WhatsApp, office address and a Google map (1.4)
+  - floating WhatsApp button once the admin saves a WhatsApp number (1.1, 6)
+  - English / Bangla switch on every customer page, with Bangla digits (2)
+  - booking page: all 8 steps on one page with a live price worked out by the server,
+    promo codes, the 12-hour lead time, the 30-day window, no Friday 12:30-2:30 PM starts,
+    and a check that enough cleaners are free with a 60-minute travel gap (3)
+  - payments: card through Stripe Checkout in test mode; bKash, Nagad or cash after the
+    job, marked paid by the admin; 15% VAT included and shown (4)
+  - my bookings: pay by card, cancel up to 12 hours before, review a completed cleaning (5)
+  - admin panel: dashboard, bookings (status, assign cleaners, mark paid), services,
+    cleaners, customers (search, block or unblock), areas, promo codes, reviews (approve or
+    reject), messages and settings (7.1-7.3, 7.5-7.11, 7.13)
+  This version logs in with mobile number + password, the customer picks the area from a
+  list instead of a map pin, and the booking steps are on one page.
+- Not built yet: SMS (login codes and notifications), live bKash and Nagad checkout, Stripe
+  webhooks and refunds, Google and Facebook ratings, a page for each service, recurring
+  plans, the schedule view and reports (7.4, 7.12), SEO pages and analytics (8).
 
 Every feature below is drawn in the wireframes and backed by the schema
 (docs/schema.html and docs/database-schema.md).
@@ -263,8 +276,8 @@ Every feature below is drawn in the wireframes and backed by the schema
 
 12. NEXT STEPS
 --------------
-    - Express REST API: SMS login, bookings, free-slot search, payments and webhooks,
-      admin endpoints
-    - React frontend: public site, booking wizard, customer account, admin panel
-    - Stripe sandbox, bKash and Nagad sandbox, and an SMS gateway
+    - SMS gateway: login codes, booking confirmations and reminders
+    - bKash and Nagad sandbox checkout; Stripe webhooks and refunds
+    - A map pin and area polygons on the booking page
+    - Schedule view and reports in the admin panel
     - Deployment
