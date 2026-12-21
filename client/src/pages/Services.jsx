@@ -1,21 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
+import { formatTaka, translate } from '../format.js';
 
-const CATEGORIES = [
-  { value: '', label: 'All' },
-  { value: 'home', label: 'Home' },
-  { value: 'office', label: 'Office' },
-  { value: 'specialised', label: 'Specialised' },
-];
-
-const PRICING_TYPES = { hourly: 'Hourly', fixed: 'Fixed price', per_unit: 'Per item' };
-
-// 3500 -> "৳3,500"  (en-IN puts the commas the Bangladeshi way: ৳1,00,000)
-function formatTaka(amount) {
-  return '৳' + amount.toLocaleString('en-IN');
-}
-
-export default function Services() {
+export default function Services({ t, lang }) {
   const [services, setServices] = useState([]);
   const [category, setCategory] = useState(''); // '' means all categories
   const [error, setError] = useState('');
@@ -27,13 +15,21 @@ export default function Services() {
       .catch((err) => setError(err.message));
   }, [category]);
 
+  // The filter buttons: All, Home, Office, Specialised
+  const categories = [
+    { value: '', label: t.all },
+    { value: 'home', label: t.categories.home },
+    { value: 'office', label: t.categories.office },
+    { value: 'specialised', label: t.categories.specialised },
+  ];
+
   return (
     <>
-      <h1>Our services</h1>
-      <p className="muted">Prices are in Taka and include 15% VAT.</p>
+      <h1>{t.servicesTitle}</h1>
+      <p className="muted">{t.pricesNote}</p>
 
       <div className="chips">
-        {CATEGORIES.map((c) => (
+        {categories.map((c) => (
           <button
             key={c.value}
             className={category === c.value ? 'chip chip-active' : 'chip'}
@@ -51,20 +47,21 @@ export default function Services() {
           <div key={s._id} className="card service-card">
             {/* The picture link is saved in images.thumbnail. Without one we show a plain box. */}
             {s.images?.thumbnail ? (
-              <img className="service-img" src={s.images.thumbnail} alt={s.name.en} />
+              <img className="service-img" src={s.images.thumbnail} alt={translate(s.name, lang)} />
             ) : (
-              <div className="service-img service-img-empty">No picture yet</div>
+              <div className="service-img service-img-empty">{t.noPicture}</div>
             )}
-            <span className="tag">{s.category}</span>
-            <h3>{s.name.en}</h3>
-            {s.name.bn && <p className="bangla muted">{s.name.bn}</p>}
-            <p>{s.shortDescription?.en}</p>
+            <span className="tag">{t.categories[s.category]}</span>
+            <h3>{translate(s.name, lang)}</h3>
+            <p>{translate(s.shortDescription, lang)}</p>
             <div className="service-price">
               <span>
-                From <b>{formatTaka(s.pricing.fromPrice)}</b> {s.pricing.fromPriceUnit?.en}
+                {t.from} <b>{formatTaka(s.pricing.fromPrice, lang)}</b> {translate(s.pricing.fromPriceUnit, lang)}
               </span>
-              <span className="muted small">{PRICING_TYPES[s.pricing.model]}</span>
+              <span className="muted small">{t.pricingModels[s.pricing.model]}</span>
             </div>
+            {/* Opens the booking page with this service already chosen */}
+            <Link to={'/book?service=' + s._id} className="btn btn-full service-book">{t.bookNow}</Link>
           </div>
         ))}
       </div>

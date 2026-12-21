@@ -66,7 +66,7 @@ export default function AdminMessages() {
 
       {messages.map((m) => (
         <div key={m._id} className="card message">
-          <div className="message-top">
+          <div className="card-top">
             <div>
               <b>{m.name}</b>
               <div className="muted small">

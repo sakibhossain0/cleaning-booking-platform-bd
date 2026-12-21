@@ -126,6 +126,7 @@ main.container {
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -149,6 +150,7 @@ main.container {
   font: inherit;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -289,22 +291,32 @@ label.checkbox input {
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  text-transform: capitalize;
   white-space: nowrap;
 }
 
+.badge::first-letter {
+  text-transform: uppercase;
+}
+
 .badge-green,
-.badge-new {
+.badge-new,
+.badge-confirmed,
+.badge-completed,
+.badge-approved {
   background: var(--green-soft);
   color: var(--green-dark);
 }
 
-.badge-in_progress {
+.badge-in_progress,
+.badge-pending {
   background: var(--amber-soft);
   color: var(--amber);
 }
 
-.badge-spam {
+.badge-spam,
+.badge-cancelled,
+.badge-no_show,
+.badge-rejected {
   background: var(--red-soft);
   color: var(--red);
 }
@@ -393,10 +405,6 @@ label.checkbox input {
   margin: 0;
 }
 
-.service-card .bangla {
-  margin: 0;
-}
-
 .tag {
   align-self: flex-start;
   margin-bottom: 10px;
@@ -406,7 +414,6 @@ label.checkbox input {
   color: var(--green-dark);
   font-size: 12px;
   font-weight: 600;
-  text-transform: capitalize;
 }
 
 .service-price {
@@ -558,7 +565,9 @@ label.checkbox input {
   object-fit: cover;
 }
 
-.message-top {
+/* Title on the left, a badge or a button on the right */
+.card-top,
+.page-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -582,6 +591,233 @@ label.checkbox input {
   padding: 6px 10px;
 }
 
+/* ---------- Home page: offers, steps and reviews ---------- */
+.section-title {
+  margin: 36px 0 16px;
+}
+
+.offer {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.stars {
+  color: #e0a100;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.service-book {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* ---------- Booking page ---------- */
+.book-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  align-items: start;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* The price box stays on the screen while the customer scrolls */
+.summary {
+  position: sticky;
+  top: 20px;
+}
+
+.summary-row,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.summary-total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+}
+
+.field-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.promo {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.promo input {
+  margin: 0;
+}
+
+.pay-option {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pay-option-active {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- My bookings ---------- */
+.review-form {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.review-form .rating {
+  width: auto;
+  color: #e0a100;
+}
+
+.review-form textarea {
+  margin-bottom: 12px;
+}
+
+/* ---------- Admin menu, dashboard and bookings ---------- */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.admin-nav {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 14px;
+  background: #0f1c17;
+}
+
+.admin-link {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #b9cbc2;
+  text-decoration: none;
+}
+
+.admin-link:hover {
+  color: #fff;
+}
+
+.admin-link.active {
+  background: var(--green);
+  color: #fff;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stat:hover {
+  border-color: var(--green);
+}
+
+.stat b {
+  font-size: 26px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 90px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  height: 12px;
+  border-radius: 99px;
+  background: var(--green-soft);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--green);
+}
+
+.booking-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.search {
+  max-width: 360px;
+  margin-bottom: 18px;
+}
+
+/* ---------- Contact page map and the WhatsApp button ---------- */
+.map {
+  width: 100%;
+  height: 220px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+}
+
+.whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px 18px;
+  border-radius: 99px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
 /* ---------- Footer ---------- */
 .footer {
   padding: 22px 0;
@@ -601,8 +837,16 @@ label.checkbox input {
   .hero,
   .features,
   .contact-layout,
-  .row-2 {
+  .row-2,
+  .book-layout,
+  .admin-layout {
     grid-template-columns: 1fr;
+  }
+
+  .admin-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .hero h1 {
