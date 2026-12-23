@@ -120,6 +120,17 @@ main.container {
   flex: 1;
 }
 
+/* When the user's name is too long for the navbar, it ends with "..."
+   min-width: 0 lets this part be narrower than the name */
+.nav-user {
+  min-width: 0;
+}
+
+.nav-user .nav-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .nav-link {
   padding: 8px 12px;
   border-radius: 8px;
@@ -519,6 +530,12 @@ label.checkbox input {
   font-weight: 600;
 }
 
+/* The services table has the most columns, so there is less space between them */
+.services-table th,
+.services-table td {
+  padding: 12px 8px;
+}
+
 .row-hidden td {
   background: #fafafa;
   color: var(--muted);
@@ -536,7 +553,7 @@ label.checkbox input {
 }
 
 .price-form .image-input {
-  width: 190px;
+  width: 90px;
 }
 
 /* Small picture next to the service name in the admin table */
@@ -635,10 +652,11 @@ label.checkbox input {
   margin-top: 20px;
 }
 
-/* The price box stays on the screen while the customer scrolls */
+/* The price box stays on the screen while the customer scrolls.
+   84px = 64px for the navbar, which also stays, and 20px of space */
 .summary {
   position: sticky;
-  top: 20px;
+  top: 84px;
 }
 
 .summary-row,
@@ -712,9 +730,16 @@ label.checkbox input {
   gap: 28px;
 }
 
+/* The page next to the menu. min-width: 0 lets it be narrower than a wide table,
+   so the table scrolls inside its own card and does not stretch the page */
+.admin-layout > div {
+  min-width: 0;
+}
+
+/* The menu stays on the screen, below the navbar (64px + 20px) */
 .admin-nav {
   position: sticky;
-  top: 20px;
+  top: 84px;
   display: flex;
   flex-direction: column;
   padding: 10px;
@@ -722,8 +747,9 @@ label.checkbox input {
   background: #0f1c17;
 }
 
+/* 5px keeps the menu short enough for a small laptop screen */
 .admin-link {
-  padding: 9px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #b9cbc2;
   text-decoration: none;
@@ -826,11 +852,24 @@ label.checkbox input {
   font-size: 14px;
 }
 
+/* ---------- Small tablets and phones ---------- */
+/* Smaller links and buttons, so everything in the navbar fits */
+@media (max-width: 960px) {
+  .navbar-inner {
+    gap: 8px;
+  }
+
+  .navbar .nav-link,
+  .navbar .btn {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
 /* ---------- Phones and small screens ---------- */
 @media (max-width: 800px) {
   .navbar-inner {
     flex-wrap: wrap;
-    gap: 8px;
     padding: 10px 20px;
   }
 

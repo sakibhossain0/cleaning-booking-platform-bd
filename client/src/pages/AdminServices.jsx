@@ -110,7 +110,7 @@ export default function AdminServices() {
       </form>
 
       <div className="card table-card">
-        <table className="admin-table">
+        <table className="admin-table services-table">
           <thead>
             <tr>
               <th>Service</th>
