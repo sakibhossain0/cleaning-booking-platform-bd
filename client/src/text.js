@@ -46,7 +46,7 @@ const text = {
     noPicture: 'No picture yet',
 
     // Booking page
-    bookLead: 'Fill in the steps. The price on the right changes as you choose.',
+    bookLead: 'Fill in the steps. The price changes as you choose.',
     steps: ['Your area', 'Service', 'Size of the job', 'Date and time', 'Extras', 'Preferences', 'Your address', 'Promo code and payment'],
     select: 'Choose...',
     cleaners: 'Cleaners',
@@ -196,7 +196,7 @@ const text = {
     noPicture: 'ছবি নেই',
 
     // Booking page
-    bookLead: 'ধাপগুলো পূরণ করুন। আপনি যা বেছে নেবেন, ডান পাশের দাম সেই অনুযায়ী বদলাবে।',
+    bookLead: 'ধাপগুলো পূরণ করুন। আপনি যা বেছে নেবেন, দাম সেই অনুযায়ী বদলাবে।',
     steps: ['আপনার এলাকা', 'সার্ভিস', 'কাজের পরিমাণ', 'তারিখ ও সময়', 'বাড়তি কাজ', 'পছন্দ', 'আপনার ঠিকানা', 'প্রোমো কোড ও পেমেন্ট'],
     select: 'বেছে নিন...',
     cleaners: 'ক্লিনার',
